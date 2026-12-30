@@ -6,6 +6,7 @@ on:
     paths:
       - ".import/part-*.txt"
       - ".github/workflows/import-project.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,11 +15,9 @@ jobs:
   import:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           persist-credentials: true
-
       - name: Extract project
         shell: bash
         run: |
@@ -26,7 +25,6 @@ jobs:
           unzip -o /tmp/ChanelManagement.zip -d .
           rm -rf .import
           rm -f ChanelManagement.csproj.user
-
       - name: Commit source files
         run: |
           git config user.name "github-actions[bot]"
