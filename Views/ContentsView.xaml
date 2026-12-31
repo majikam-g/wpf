@@ -205,7 +205,7 @@
                                             Height="38" Margin="8,0,0,0" Background="#EEF3FA"
                                             Foreground="#3478D4" BorderThickness="0"/>
                                     <TextBox Style="{StaticResource EditorTextBox}" IsReadOnly="True"
-                                             Text="{Binding StoragePath}"/>
+                                             Text="{Binding StoragePath, Mode=OneWay}"/>
                                 </DockPanel>
                             </StackPanel>
 
