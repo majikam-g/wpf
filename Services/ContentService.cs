@@ -164,12 +164,22 @@ public sealed class ContentService
                 .FirstOrDefaultAsync(x => x.Id == contentId.Value, cancellationToken)
                 ?? throw new InvalidOperationException("محتوای موردنظر پیدا نشد.");
 
-            // تا زمان پیاده‌سازی گردش‌کار انتقال پوشه، از تغییر ناامن تهیه‌کننده جلوگیری می‌شود.
-            if (content.ContentProducerId != contentProducerId &&
-                Directory.Exists(content.StoragePath))
+            // انتقال نیمه‌تمام یا پوشه موجود نباید با تغییر ساده مسیر، از دسترس خارج شود.
+            if (content.ContentProducerId != contentProducerId)
             {
-                throw new InvalidOperationException(
-                    "پوشه این محتوا موجود است. برای تغییر تهیه‌کننده باید ابتدا قابلیت انتقال پوشه استفاده شود.");
+                bool hasPendingTransfer = await db.ContentFolderTransfers.AnyAsync(
+                    x => x.ContentId == content.Id && x.Status != "Completed",
+                    cancellationToken);
+
+                if (hasPendingTransfer)
+                    throw new InvalidOperationException(
+                        "برای این محتوا انتقال پوشه ناتمام وجود دارد؛ ابتدا وضعیت انتقال را مشخص کنید.");
+
+                if (Directory.Exists(content.StoragePath))
+                {
+                    throw new InvalidOperationException(
+                        "پوشه این محتوا موجود است. تغییر تهیه‌کننده نیازمند انتقال واقعی پوشه است.");
+                }
             }
         }
         else
@@ -200,7 +210,14 @@ public sealed class ContentService
         content.PrimaryTopicId = primaryTopicId;
         content.SecondaryTopicId = secondaryTopicId;
         content.Description = description;
-        content.StoragePath = Path.Combine(producerFolder, content.Code);
+
+        // در ویرایش عادی، مسیر فعلی حفظ می‌شود تا فایل‌های قدیمی جابه‌جا یا گم نشوند.
+        if (isNew ||
+            content.ContentProducerId != contentProducerId ||
+            string.IsNullOrWhiteSpace(content.StoragePath))
+        {
+            content.StoragePath = Path.Combine(producerFolder, content.Code);
+        }
 
         await db.SaveChangesAsync(cancellationToken);
 
