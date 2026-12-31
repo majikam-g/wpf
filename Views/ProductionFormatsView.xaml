@@ -1,0 +1,79 @@
+<UserControl x:Class="ChanelManagement.Views.ProductionFormatsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft" Background="#F4F6FA">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="Background" Value="#3478D4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="9,6"/>
+            <Setter Property="BorderBrush" Value="#DCE2EA"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid Margin="8">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <DockPanel Margin="6,4,6,14">
+            <Button Content="+ قالب جدید" DockPanel.Dock="Left" Style="{StaticResource ActionButton}" Command="{Binding AddCommand}"/>
+            <StackPanel>
+                <TextBlock Text="مدیریت قالب‌های تولید" FontSize="16" FontWeight="SemiBold" Foreground="#253247"/>
+                <TextBlock Text="تعریف عنوان قالب، واحد مقدار و وضعیت فعال بودن" FontSize="11" Foreground="#8491A5" Margin="0,5,0,0"/>
+            </StackPanel>
+        </DockPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="310"/></Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="White" CornerRadius="12" Padding="16" Margin="5">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <TextBlock Text="فهرست قالب‌ها" FontWeight="SemiBold" Foreground="#253247"/>
+                    <TextBox Grid.Row="1" Margin="0,12,0,10" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="جستجو بر اساس عنوان"/>
+                    <DataGrid Grid.Row="2" ItemsSource="{Binding Formats}" AutoGenerateColumns="False" IsReadOnly="True"
+                              CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              BorderThickness="0" RowHeight="42" Background="White">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="عنوان قالب" Binding="{Binding Title}" Width="*"/>
+                            <DataGridTextColumn Header="واحد مقدار" Binding="{Binding QuantityUnitText}" Width="120"/>
+                            <DataGridTextColumn Header="وضعیت" Binding="{Binding StatusText}" Width="100"/>
+                            <DataGridTemplateColumn Header="عملیات" Width="90">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="ویرایش" Padding="8,4" Background="#EDF4FF" Foreground="#3478D4" BorderThickness="0"
+                                                Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+            <Border Grid.Column="1" Background="White" CornerRadius="12" Padding="16" Margin="5"
+                    Visibility="{Binding IsEditorVisible, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel>
+                    <TextBlock Text="{Binding EditorTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                    <TextBlock Text="عنوان قالب" Foreground="#586579" Margin="0,0,0,6"/>
+                    <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="واحد مقدار" Foreground="#586579" Margin="0,14,0,6"/>
+                    <ComboBox SelectedValue="{Binding QuantityUnit}" SelectedValuePath="Tag" Height="36">
+                        <ComboBoxItem Content="تعدادی" Tag="Count"/>
+                        <ComboBoxItem Content="مدت‌زمان" Tag="Minute"/>
+                    </ComboBox>
+                    <CheckBox Content="قالب فعال است" IsChecked="{Binding IsActive}" Margin="0,15,0,12"/>
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="#B42318" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="ذخیره" Style="{StaticResource ActionButton}" Command="{Binding SaveCommand}"/>
+                        <Button Content="انصراف" Margin="8,0,0,0" Padding="14,8" BorderThickness="0"
+                                Command="{Binding CancelCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
