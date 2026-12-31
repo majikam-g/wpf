@@ -298,7 +298,7 @@ public sealed class LegacyDatabaseUpgradeService
             .ToList();
 
         var definitions = retainedColumns.Select(x => BuildColumnDefinition(x, columns.Count(c => c.PrimaryKeyOrder > 0) == 1
-            && c.PrimaryKeyOrder > 0 && c.Name == x.Name
+            && x.PrimaryKeyOrder > 0
             && x.Type.Equals("INTEGER", StringComparison.OrdinalIgnoreCase)
             && ReadCreateSql(connection, transaction, table).Contains("AUTOINCREMENT", StringComparison.OrdinalIgnoreCase)));
 
