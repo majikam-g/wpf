@@ -4,14 +4,14 @@ using ChanelManagement.ViewModels.Base;
 namespace ChanelManagement.ViewModels;
 
 /// <summary>
-/// مدیریت اطلاعات و عملیات پنجره اصلی برنامه
+/// مدیریت ناوبری پنجره اصلی برنامه
 /// </summary>
 public sealed class MainWindowViewModel : ObservableObject
 {
     private readonly DashboardViewModel _dashboardViewModel;
-    private readonly BranchesViewModel _branchesViewModel;
     private readonly ContentProducersViewModel _contentProducersViewModel;
     private readonly ProducersViewModel _producersViewModel;
+    private readonly SettingsViewModel _settingsViewModel;
 
     private NavigationItem? _selectedItem;
     private object? _currentPageViewModel;
@@ -36,14 +36,14 @@ public sealed class MainWindowViewModel : ObservableObject
 
     public MainWindowViewModel(
         DashboardViewModel dashboardViewModel,
-        BranchesViewModel branchesViewModel,
         ContentProducersViewModel contentProducersViewModel,
-        ProducersViewModel producersViewModel)
+        ProducersViewModel producersViewModel,
+        SettingsViewModel settingsViewModel)
     {
         _dashboardViewModel = dashboardViewModel;
-        _branchesViewModel = branchesViewModel;
         _contentProducersViewModel = contentProducersViewModel;
         _producersViewModel = producersViewModel;
+        _settingsViewModel = settingsViewModel;
 
         NavigationItems = new ObservableCollection<NavigationItem>
         {
@@ -54,8 +54,7 @@ public sealed class MainWindowViewModel : ObservableObject
             new("تهیه‌کنندگان محتوا", "مدیریت ارتباط محتواها با تهیه‌کنندگان", "▣"),
             new("تولیدکنندگان", "مدیریت اطلاعات تولیدکنندگان", "♙"),
             new("موضوعات", "مدیریت موضوعات اصلی و فرعی", "☷"),
-            new("شعب", "مدیریت شعب و وضعیت فعالیت آن‌ها", "⌂"),
-            new("تنظیمات", "تنظیمات و اطلاعات پایه برنامه", "⚙"),
+            new("تنظیمات", "تنظیم مسیرها، اطلاعات پایه و پشتیبان‌گیری", "⚙"),
             new("گزارش‌ها", "مشاهده و تهیه گزارش‌های برنامه", "▥")
         };
 
@@ -75,9 +74,9 @@ public sealed class MainWindowViewModel : ObservableObject
         CurrentPageViewModel = item.Title switch
         {
             "داشبورد" => _dashboardViewModel,
-            "شعب" => _branchesViewModel,
             "تهیه‌کنندگان محتوا" => _contentProducersViewModel,
             "تولیدکنندگان" => _producersViewModel,
+            "تنظیمات" => _settingsViewModel,
             _ => null
         };
 
