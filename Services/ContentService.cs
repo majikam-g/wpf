@@ -156,6 +156,7 @@ public sealed class ContentService
             throw new InvalidOperationException("مسیر ذخیره‌سازی محتوا در تنظیمات برنامه مشخص نشده است.");
 
         bool isNew = !contentId.HasValue;
+        bool producerChanged = false;
         Content content;
 
         if (contentId.HasValue)
@@ -164,8 +165,10 @@ public sealed class ContentService
                 .FirstOrDefaultAsync(x => x.Id == contentId.Value, cancellationToken)
                 ?? throw new InvalidOperationException("محتوای موردنظر پیدا نشد.");
 
+            producerChanged = content.ContentProducerId != contentProducerId;
+
             // انتقال نیمه‌تمام یا پوشه موجود نباید با تغییر ساده مسیر، از دسترس خارج شود.
-            if (content.ContentProducerId != contentProducerId)
+            if (producerChanged)
             {
                 bool hasPendingTransfer = await db.ContentFolderTransfers.AnyAsync(
                     x => x.ContentId == content.Id && x.Status != "Completed",
@@ -213,7 +216,7 @@ public sealed class ContentService
 
         // در ویرایش عادی، مسیر فعلی حفظ می‌شود تا فایل‌های قدیمی جابه‌جا یا گم نشوند.
         if (isNew ||
-            content.ContentProducerId != contentProducerId ||
+            producerChanged ||
             string.IsNullOrWhiteSpace(content.StoragePath))
         {
             content.StoragePath = Path.Combine(producerFolder, content.Code);
