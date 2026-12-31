@@ -71,22 +71,24 @@ public sealed class LegacyDatabaseUpgradeService
                 CopySqliteDatabase(databasePath, emergencyPath);
 
                 rollbackPath = databasePath + $".rollback_{Guid.NewGuid():N}";
-                MoveIfExists(databasePath + "-wal", rollbackPath + "-wal");
-                MoveIfExists(databasePath + "-shm", rollbackPath + "-shm");
-                File.Move(databasePath, rollbackPath);
+                try
+                {
+                    MoveIfExists(databasePath + "-wal", rollbackPath + "-wal");
+                    MoveIfExists(databasePath + "-shm", rollbackPath + "-shm");
+                    File.Move(databasePath, rollbackPath);
+                }
+                catch
+                {
+                    MoveIfExists(rollbackPath + "-wal", databasePath + "-wal");
+                    MoveIfExists(rollbackPath + "-shm", databasePath + "-shm");
+                    throw;
+                }
             }
 
             try
             {
                 File.Move(stagedPath, databasePath);
                 SqliteConnection.ClearAllPools();
-
-                if (rollbackPath is not null)
-                {
-                    DeleteIfExists(rollbackPath);
-                    DeleteIfExists(rollbackPath + "-wal");
-                    DeleteIfExists(rollbackPath + "-shm");
-                }
             }
             catch
             {
@@ -102,6 +104,21 @@ public sealed class LegacyDatabaseUpgradeService
                 }
 
                 throw;
+            }
+
+            // حذف فایل بازگشت فقط پس از جایگزینی موفق انجام می‌شود.
+            if (rollbackPath is not null)
+            {
+                try
+                {
+                    DeleteIfExists(rollbackPath);
+                    DeleteIfExists(rollbackPath + "-wal");
+                    DeleteIfExists(rollbackPath + "-shm");
+                }
+                catch
+                {
+                    // نسخه اضطراری جداگانه موجود است؛ فایل rollback در صورت قفل بودن باقی می‌ماند.
+                }
             }
 
             return emergencyPath ?? string.Empty;
