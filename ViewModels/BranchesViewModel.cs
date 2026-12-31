@@ -10,14 +10,12 @@ namespace ChanelManagement.ViewModels;
 public sealed class BranchesViewModel : ObservableObject
 {
     private readonly BranchService _branchService;
-
     private string _searchText = string.Empty;
     private string _branchTitle = string.Empty;
     private bool _branchIsActive = true;
     private bool _isEditorVisible;
-    private bool _isEditing;
-    private int? _editingBranchId;
     private bool _isBusy;
+    private int? _editingBranchId;
     private string _errorMessage = string.Empty;
     private string _editorTitle = "ثبت شعبه جدید";
 
@@ -49,12 +47,6 @@ public sealed class BranchesViewModel : ObservableObject
     {
         get => _isEditorVisible;
         private set => SetProperty(ref _isEditorVisible, value);
-    }
-
-    public bool IsEditing
-    {
-        get => _isEditing;
-        private set => SetProperty(ref _isEditing, value);
     }
 
     public bool IsBusy
@@ -95,15 +87,12 @@ public sealed class BranchesViewModel : ObservableObject
         RefreshCommand = new RelayCommand(
             _ => _ = LoadBranchesAsync(),
             _ => !IsBusy);
-
         AddCommand = new RelayCommand(_ => BeginAdd());
-        EditCommand = new RelayCommand(
-            parameter =>
-            {
-                if (parameter is BranchListItem item)
-                    BeginEdit(item);
-            });
-
+        EditCommand = new RelayCommand(parameter =>
+        {
+            if (parameter is BranchListItem item)
+                BeginEdit(item);
+        });
         CancelCommand = new RelayCommand(_ => CloseEditor());
         SaveCommand = new RelayCommand(
             _ => _ = SaveAsync(),
@@ -121,7 +110,6 @@ public sealed class BranchesViewModel : ObservableObject
         {
             IsBusy = true;
             ErrorMessage = string.Empty;
-
             var items = await _branchService.GetBranchesAsync(SearchText);
 
             Branches.Clear();
@@ -148,7 +136,6 @@ public sealed class BranchesViewModel : ObservableObject
     private void BeginAdd()
     {
         _editingBranchId = null;
-        IsEditing = false;
         EditorTitle = "ثبت شعبه جدید";
         BranchTitle = string.Empty;
         BranchIsActive = true;
@@ -159,7 +146,6 @@ public sealed class BranchesViewModel : ObservableObject
     private void BeginEdit(BranchListItem item)
     {
         _editingBranchId = item.Id;
-        IsEditing = true;
         EditorTitle = "ویرایش شعبه";
         BranchTitle = item.Title;
         BranchIsActive = item.IsActive;
@@ -192,7 +178,18 @@ public sealed class BranchesViewModel : ObservableObject
                 BranchIsActive);
 
             IsEditorVisible = false;
-            await LoadBranchesAfterSaveAsync();
+            var items = await _branchService.GetBranchesAsync(SearchText);
+
+            Branches.Clear();
+            foreach (var branch in items)
+            {
+                Branches.Add(new BranchListItem
+                {
+                    Id = branch.Id,
+                    Title = branch.Title,
+                    IsActive = branch.IsActive
+                });
+            }
         }
         catch (Exception ex)
         {
@@ -201,22 +198,6 @@ public sealed class BranchesViewModel : ObservableObject
         finally
         {
             IsBusy = false;
-        }
-    }
-
-    private async Task LoadBranchesAfterSaveAsync()
-    {
-        var items = await _branchService.GetBranchesAsync(SearchText);
-
-        Branches.Clear();
-        foreach (var branch in items)
-        {
-            Branches.Add(new BranchListItem
-            {
-                Id = branch.Id,
-                Title = branch.Title,
-                IsActive = branch.IsActive
-            });
         }
     }
 }
