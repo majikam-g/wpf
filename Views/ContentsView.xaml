@@ -132,7 +132,7 @@
         <Border Panel.ZIndex="5" Background="#990F1B2D" CornerRadius="12"
                 Visibility="{Binding IsEditorVisible, Converter={StaticResource BoolToVisibilityConverter}}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <Border Width="760" MaxWidth="95%" Background="White" CornerRadius="14"
+                <Border Width="760" MaxWidth="900" Background="White" CornerRadius="14"
                         Padding="24" Margin="20" HorizontalAlignment="Center"
                         VerticalAlignment="Center">
                     <StackPanel>
