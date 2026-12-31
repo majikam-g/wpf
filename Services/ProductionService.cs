@@ -113,6 +113,19 @@ public sealed class ProductionService
         return await db.ProductionCollections.AsNoTracking().OrderBy(x => x.Title).ToListAsync(cancellationToken);
     }
 
+    public async Task<string> GetStoragePathAsync(int producerId, string code, CancellationToken cancellationToken = default)
+    {
+        await using var db = await _contextFactory.CreateDbContextAsync(cancellationToken);
+        var producer = await db.Producers.AsNoTracking().FirstOrDefaultAsync(x => x.Id == producerId, cancellationToken)
+            ?? throw new InvalidOperationException("تولیدکننده انتخاب‌شده پیدا نشد.");
+        var settings = await db.AppSettings.AsNoTracking().FirstOrDefaultAsync(x => x.Id == 1, cancellationToken)
+            ?? throw new InvalidOperationException("تنظیمات برنامه پیدا نشد.");
+        string producerFolder = !string.IsNullOrWhiteSpace(producer.FolderPath)
+            ? producer.FolderPath
+            : Path.Combine(settings.ProductionRootPath, SanitizeFolderName(producer.FullName));
+        return Path.Combine(producerFolder, code);
+    }
+
     public async Task<string> GetNextCodeAsync(CancellationToken cancellationToken = default)
     {
         await using var db = await _contextFactory.CreateDbContextAsync(cancellationToken);
