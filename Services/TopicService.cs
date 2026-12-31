@@ -35,6 +35,27 @@ public sealed class TopicService
         return await query.OrderBy(x => x.Title).ToListAsync(cancellationToken);
     }
 
+
+    /// <summary>
+    /// فهرست موضوعات قابل انتخاب در ComboBox موضوع اول یا دوم.
+    /// موضوع غیرفعال فقط برای حفظ انتخاب فعلی قابل نمایش است و موضوع انتخاب‌شده در فیلد مقابل حذف می‌شود.
+    /// </summary>
+    public async Task<List<Topic>> GetTopicsForSelectionAsync(
+        int? currentTopicId = null,
+        int? otherSelectedTopicId = null,
+        CancellationToken cancellationToken = default)
+    {
+        await using var db = await _contextFactory.CreateDbContextAsync(cancellationToken);
+
+        var query = db.Topics.AsNoTracking()
+            .Where(x => x.IsActive || (currentTopicId.HasValue && x.Id == currentTopicId.Value));
+
+        if (otherSelectedTopicId.HasValue)
+            query = query.Where(x => x.Id != otherSelectedTopicId.Value);
+
+        return await query.OrderBy(x => x.Title).ToListAsync(cancellationToken);
+    }
+
     public async Task SaveTopicAsync(int? topicId, string title, bool isActive,
         CancellationToken cancellationToken = default)
     {
@@ -70,7 +91,7 @@ public sealed class TopicService
         }
         else
         {
-            topic = new Topic { Title = title, IsActive = true };
+            topic = new Topic { Title = title, IsActive = isActive };
             db.Topics.Add(topic);
         }
 
