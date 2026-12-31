@@ -310,16 +310,15 @@ public sealed class ContentsViewModel : ObservableObject
             return;
         }
 
-        if (SelectedProducer is null || string.IsNullOrWhiteSpace(ContentCode))
+        if (SelectedProducer is null || !_editingContentId.HasValue)
         {
-            StoragePath = string.Empty;
+            StoragePath = "مسیر پس از ذخیره محاسبه می‌شود.";
             return;
         }
 
         string producerFolder = SelectedProducer.FolderPath;
         if (string.IsNullOrWhiteSpace(producerFolder))
         {
-            // مسیر پایه از تنظیمات برنامه در سرویس تعیین می‌شود؛ اینجا فقط پیش‌نمایش نمایش داده می‌شود.
             StoragePath = "مسیر پس از ذخیره محاسبه می‌شود.";
             return;
         }
