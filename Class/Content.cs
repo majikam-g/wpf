@@ -18,9 +18,9 @@ namespace ChanelManagement.Class
 
         public string Title { get; set; } = string.Empty;
 
-        public int MainTopicId { get; set; }
+        public int PrimaryTopicId { get; set; }
 
-        public int? SubTopicId { get; set; }
+        public int? SecondaryTopicId { get; set; }
 
         public string StoragePath { get; set; } = string.Empty;
 
@@ -29,9 +29,9 @@ namespace ChanelManagement.Class
         // روابط
         public ContentProducer ContentProducer { get; set; } = null!;
 
-        public MainTopic MainTopic { get; set; } = null!;
+        public Topic PrimaryTopic { get; set; } = null!;
 
-        public SubTopic? SubTopic { get; set; }
+        public Topic? SecondaryTopic { get; set; }
 
         public ICollection<Production> Productions { get; set; }
             = new List<Production>();
