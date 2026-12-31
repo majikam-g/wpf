@@ -10,6 +10,7 @@ public sealed class MainWindowViewModel : ObservableObject
 {
     private readonly DashboardViewModel _dashboardViewModel;
     private readonly ContentProducersViewModel _contentProducersViewModel;
+    private readonly ContentsViewModel _contentsViewModel;
     private readonly ProducersViewModel _producersViewModel;
     private readonly SettingsViewModel _settingsViewModel;
     private readonly TopicsViewModel _topicsViewModel;
@@ -38,12 +39,14 @@ public sealed class MainWindowViewModel : ObservableObject
     public MainWindowViewModel(
         DashboardViewModel dashboardViewModel,
         ContentProducersViewModel contentProducersViewModel,
+        ContentsViewModel contentsViewModel,
         ProducersViewModel producersViewModel,
         SettingsViewModel settingsViewModel,
         TopicsViewModel topicsViewModel)
     {
         _dashboardViewModel = dashboardViewModel;
         _contentProducersViewModel = contentProducersViewModel;
+        _contentsViewModel = contentsViewModel;
         _producersViewModel = producersViewModel;
         _settingsViewModel = settingsViewModel;
         _topicsViewModel = topicsViewModel;
@@ -95,6 +98,7 @@ public sealed class MainWindowViewModel : ObservableObject
         CurrentPageViewModel = item.Title switch
         {
             "داشبورد" => _dashboardViewModel,
+            "مدیریت محتوا" => _contentsViewModel,
             "تهیه‌کنندگان محتوا" => _contentProducersViewModel,
             "تولیدکنندگان" => _producersViewModel,
             "تنظیمات" => _settingsViewModel,
