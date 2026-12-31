@@ -77,13 +77,18 @@ public sealed class SettingsService
             settings = new AppSetting { Id = 1 };
             db.AppSettings.Add(settings);
         }
-        else if (!confirmChange &&
-                 ((!string.IsNullOrWhiteSpace(settings.ProductionRootPath) &&
-                   !string.Equals(settings.ProductionRootPath, productionPath, StringComparison.OrdinalIgnoreCase)) ||
-                  (!string.IsNullOrWhiteSpace(settings.ContentRootPath) &&
-                   !string.Equals(settings.ContentRootPath, contentPath, StringComparison.OrdinalIgnoreCase))))
+        else
         {
-            throw new InvalidOperationException("برای تغییر مسیرهای ذخیره‌سازی باید تأیید کاربر دریافت شود.");
+            bool productionPathChanged =
+                !string.IsNullOrWhiteSpace(settings.ProductionRootPath) &&
+                !string.Equals(settings.ProductionRootPath, productionPath, StringComparison.OrdinalIgnoreCase);
+
+            bool contentPathChanged =
+                !string.IsNullOrWhiteSpace(settings.ContentRootPath) &&
+                !string.Equals(settings.ContentRootPath, contentPath, StringComparison.OrdinalIgnoreCase);
+
+            if (!confirmChange && (productionPathChanged || contentPathChanged))
+                throw new InvalidOperationException("برای تغییر مسیرهای ذخیره‌سازی باید تأیید کاربر دریافت شود.");
         }
 
         // مطابق نسخه قبلی، فقط مسیر ثبت‌های جدید تغییر می‌کند.
