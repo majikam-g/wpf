@@ -34,11 +34,17 @@ public partial class App : Application
                     services.AddTransient<BranchService>();
                     services.AddTransient<ContentProducerService>();
                     services.AddTransient<ProducerService>();
+                    services.AddTransient<SettingsService>();
+                    services.AddTransient<DatabaseBackupService>();
+                    services.AddSingleton<SettingsFileDialogService>();
+                    services.AddTransient<ProductionFormatService>();
 
                     services.AddSingleton<DashboardViewModel>();
                     services.AddSingleton<BranchesViewModel>();
                     services.AddSingleton<ContentProducersViewModel>();
                     services.AddSingleton<ProducersViewModel>();
+                    services.AddSingleton<ProductionFormatsViewModel>();
+                    services.AddSingleton<SettingsViewModel>();
                     services.AddSingleton<MainWindowViewModel>();
                     services.AddSingleton<MainWindow>();
                 })
