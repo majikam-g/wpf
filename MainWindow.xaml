@@ -23,6 +23,10 @@
         <SolidColorBrush x:Key="TextPrimary" Color="#253247"/>
         <SolidColorBrush x:Key="TextSecondary" Color="#8491A5"/>
 
+        <DataTemplate DataType="{x:Type vm:ContentsViewModel}">
+            <views:ContentsView/>
+        </DataTemplate>
+
         <!-- اتصال صفحه تنظیمات -->
         <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
             <views:SettingsView/>
