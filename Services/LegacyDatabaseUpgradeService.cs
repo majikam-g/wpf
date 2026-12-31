@@ -51,6 +51,7 @@ public sealed class LegacyDatabaseUpgradeService
 
             // فایل ورودی فقط خوانده می‌شود و هیچ تغییری روی آن انجام نمی‌گیرد.
             CopySqliteDatabase(legacyDatabasePath, stagedPath);
+            ValidateLegacySource(stagedPath);
             ConvertLegacySchema(stagedPath);
             ValidateConvertedDatabase(stagedPath);
 
@@ -62,6 +63,7 @@ public sealed class LegacyDatabaseUpgradeService
             {
                 ValidateReplaceableCurrentDatabase(databasePath);
 
+                CheckpointDatabase(databasePath);
                 emergencyPath = Path.Combine(
                     emergencyBackupFolder,
                     $"BeforeLegacyImport_{DateTime.Now:yyyyMMdd_HHmmss_fff}.db");
@@ -113,6 +115,32 @@ public sealed class LegacyDatabaseUpgradeService
         }
     }
 
+
+
+    private static void ValidateLegacySource(string path)
+    {
+        using var connection = OpenReadOnly(path);
+
+        using var integrity = connection.CreateCommand();
+        integrity.CommandText = "PRAGMA integrity_check;";
+        if (!string.Equals(integrity.ExecuteScalar()?.ToString(), "ok", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("فایل دیتابیس قدیمی از نظر ساختار SQLite سالم نیست.");
+
+        using var foreignKeys = connection.CreateCommand();
+        foreignKeys.CommandText = "PRAGMA foreign_key_check;";
+        using var reader = foreignKeys.ExecuteReader();
+        if (reader.Read())
+            throw new InvalidOperationException(
+                $"دیتابیس قدیمی دارای ارتباط نامعتبر در جدول {reader.GetString(0)} است.");
+    }
+
+    private static void CheckpointDatabase(string path)
+    {
+        using var connection = OpenReadWrite(path);
+        using var command = connection.CreateCommand();
+        command.CommandText = "PRAGMA wal_checkpoint(TRUNCATE);";
+        command.ExecuteNonQuery();
+    }
 
     public static bool IsLegacyDatabase(string path)
     {
