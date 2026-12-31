@@ -10,6 +10,8 @@ public sealed class MainWindowViewModel : ObservableObject
 {
     private readonly DashboardViewModel _dashboardViewModel;
     private readonly BranchesViewModel _branchesViewModel;
+    private readonly ContentProducersViewModel _contentProducersViewModel;
+
     private NavigationItem? _selectedItem;
     private object? _currentPageViewModel;
 
@@ -33,10 +35,12 @@ public sealed class MainWindowViewModel : ObservableObject
 
     public MainWindowViewModel(
         DashboardViewModel dashboardViewModel,
-        BranchesViewModel branchesViewModel)
+        BranchesViewModel branchesViewModel,
+        ContentProducersViewModel contentProducersViewModel)
     {
         _dashboardViewModel = dashboardViewModel;
         _branchesViewModel = branchesViewModel;
+        _contentProducersViewModel = contentProducersViewModel;
 
         NavigationItems = new ObservableCollection<NavigationItem>
         {
@@ -69,6 +73,7 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             "داشبورد" => _dashboardViewModel,
             "شعب" => _branchesViewModel,
+            "تهیه‌کنندگان محتوا" => _contentProducersViewModel,
             _ => null
         };
 
