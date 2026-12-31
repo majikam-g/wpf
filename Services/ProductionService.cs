@@ -35,31 +35,51 @@ public sealed class ProductionService
                 (x.Content != null && x.Content.Title.Contains(term)) ||
                 (x.ProductionCollection != null && x.ProductionCollection.Title.Contains(term)) ||
                 x.Description.Contains(term) ||
-                x.PrimaryTopic!.Title.Contains(term) ||
+                (x.PrimaryTopic != null && x.PrimaryTopic.Title.Contains(term)) ||
                 (x.SecondaryTopic != null && x.SecondaryTopic.Title.Contains(term)));
         }
 
-        return await query.OrderByDescending(x => x.Id)
-            .Select(x => new ProductionListItem
+        var rows = await query.OrderByDescending(x => x.Id)
+            .Select(x => new
             {
-                Id = x.Id,
-                Code = x.Code,
-                Title = x.Title,
+                x.Id,
+                x.Code,
+                x.Title,
                 ContentTitle = x.Content == null ? "مستقل از محتوا" : x.Content.Title,
                 CollectionTitle = x.ProductionCollection == null ? "-" : x.ProductionCollection.Title,
                 ProducerName = x.Producer.FullName,
-                DeliveryDate = x.DeliveryDate.ToString(),
-                ProductionDate = x.ProductionDate.HasValue ? x.ProductionDate.Value.ToString() : "-",
+                x.DeliveryDate,
+                x.ProductionDate,
                 FormatTitle = x.ProductionFormat.Title,
-                Quantity = x.Quantity,
-                QuantityText = x.ProductionFormat.QuantityUnit == "Minute"
-                    ? ((int)x.Quantity / 60).ToString() + ":" + ((int)x.Quantity % 60).ToString("00")
-                    : x.Quantity.ToString(),
+                QuantityUnit = x.ProductionFormat.QuantityUnit,
+                x.Quantity,
                 PrimaryTopicTitle = x.PrimaryTopic == null ? "" : x.PrimaryTopic.Title,
                 SecondaryTopicTitle = x.SecondaryTopic == null ? "" : x.SecondaryTopic.Title,
-                Description = x.Description,
-                StoragePath = x.StoragePath
+                x.Description,
+                x.StoragePath
             }).ToListAsync(cancellationToken);
+
+        // قالب‌بندی تاریخ و مقدار پس از دریافت داده‌ها انجام می‌شود تا به ترجمه SQL وابسته نباشد.
+        return rows.Select(x => new ProductionListItem
+        {
+            Id = x.Id,
+            Code = x.Code,
+            Title = x.Title,
+            ContentTitle = x.ContentTitle,
+            CollectionTitle = x.CollectionTitle,
+            ProducerName = x.ProducerName,
+            DeliveryDate = x.DeliveryDate.ToString("yyyy/MM/dd"),
+            ProductionDate = x.ProductionDate?.ToString("yyyy/MM/dd") ?? "-",
+            FormatTitle = x.FormatTitle,
+            Quantity = x.Quantity,
+            QuantityText = x.QuantityUnit == "Minute"
+                ? ((int)x.Quantity / 60).ToString() + ":" + ((int)x.Quantity % 60).ToString("00")
+                : x.Quantity.ToString(),
+            PrimaryTopicTitle = x.PrimaryTopicTitle,
+            SecondaryTopicTitle = x.SecondaryTopicTitle,
+            Description = x.Description,
+            StoragePath = x.StoragePath
+        }).ToList();
     }
 
     public async Task<Production?> GetProductionAsync(int id, CancellationToken cancellationToken = default)
