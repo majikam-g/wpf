@@ -21,6 +21,19 @@ public sealed class SettingsFileDialogService
         return dialog.ShowDialog() == true ? dialog.FolderName : null;
     }
 
+    public string? SelectLegacyDatabaseFile()
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "انتخاب دیتابیس پشتیبان نرم‌افزار قبلی",
+            Filter = "SQLite Database (*.db)|*.db|All files (*.*)|*.*",
+            CheckFileExists = true,
+            Multiselect = false
+        };
+
+        return dialog.ShowDialog() == true ? dialog.FileName : null;
+    }
+
     public string? SelectBackupFile()
     {
         var dialog = new OpenFileDialog
