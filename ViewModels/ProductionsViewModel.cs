@@ -228,11 +228,11 @@ public sealed class ProductionsViewModel : ObservableObject
             ProductionCode = await _service.GetNextCodeAsync();
             DeliveryDate = DateTime.Today;
             ProductionDate = null;
-            IsBasedOnContent = Contents.Count > 0;
             UseContentTopics = true;
             HasLogoFile = HasNoLogoFile = false;
             CountQuantity = Minutes = Seconds = 0;
             await LoadEditorDataAsync();
+            IsBasedOnContent = Contents.Count > 0;
             SelectedContent = null;
             SelectedProducer = Producers.FirstOrDefault();
             SelectedFormat = Formats.FirstOrDefault();
@@ -325,7 +325,7 @@ public sealed class ProductionsViewModel : ObservableObject
             ErrorMessage = string.Empty;
             await _service.SaveAsync(_editingId, contentId, collectionId, Title, Description, Notes,
                 SelectedProducer.Id, SelectedFormat.Id, SelectedBranch.Id, primaryId, secondaryId,
-                UseContentTopics, DeliveryDate, ProductionDate, quantity, HasLogoFile, HasNoLogoFile);
+                UseContentTopics && IsBasedOnContent, DeliveryDate, ProductionDate, quantity, HasLogoFile, HasNoLogoFile);
             IsEditorVisible = false;
             IsBusy = false;
             await LoadAsync();
