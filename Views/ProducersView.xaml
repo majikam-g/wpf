@@ -93,7 +93,7 @@
                     <TextBlock Text="نام تولیدکننده" FontSize="11" Foreground="#586579" Margin="0,0,0,7"/>
                     <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}"/>
                     <TextBlock Text="مسیر پوشه (نمایشی)" FontSize="11" Foreground="#586579" Margin="0,14,0,7"/>
-                    <TextBox Text="{Binding FolderPath}" IsReadOnly="True" TextWrapping="Wrap"
+                    <TextBox Text="{Binding FolderPath, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
                              Height="58" VerticalContentAlignment="Top"/>
                     <CheckBox Content="تولیدکننده فعال است" IsChecked="{Binding IsActive}"
                               Margin="0,16,0,12" Foreground="#46546A"/>
