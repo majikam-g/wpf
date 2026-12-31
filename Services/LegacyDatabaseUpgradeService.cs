@@ -337,7 +337,7 @@ public sealed class LegacyDatabaseUpgradeService
             .Concat(new[]
             {
                 "(SELECT m.\"NewId\" FROM \"_LegacyTopicMap\" m WHERE m.\"SourceTable\"='MainTopics' AND m.\"OldId\"=r.\"MainTopicId\")",
-                "(SELECT m.\"NewId\" FROM \"_LegacyTopicMap\" m WHERE m.\"SourceTable\"='SubTopics' AND m.\"OldId\"=r.\"SubTopicId\")"
+                "CASE WHEN (SELECT m.\"NewId\" FROM \"_LegacyTopicMap\" m WHERE m.\"SourceTable\"='MainTopics' AND m.\"OldId\"=r.\"MainTopicId\") = (SELECT m.\"NewId\" FROM \"_LegacyTopicMap\" m WHERE m.\"SourceTable\"='SubTopics' AND m.\"OldId\"=r.\"SubTopicId\") THEN NULL ELSE (SELECT m.\"NewId\" FROM \"_LegacyTopicMap\" m WHERE m.\"SourceTable\"='SubTopics' AND m.\"OldId\"=r.\"SubTopicId\") END"
             });
 
         Execute(connection, $"""
