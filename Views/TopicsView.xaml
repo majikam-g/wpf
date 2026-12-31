@@ -4,6 +4,7 @@
              FlowDirection="RightToLeft"
              Background="Transparent">
     <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
         <SolidColorBrush x:Key="CardBorder" Color="#E7ECF3"/>
         <SolidColorBrush x:Key="TextPrimary" Color="#253247"/>
         <SolidColorBrush x:Key="TextMuted" Color="#8491A5"/>
@@ -97,7 +98,7 @@
         </StackPanel>
 
         <Border Panel.ZIndex="5" Background="#990F1B2D" CornerRadius="12"
-                Visibility="{Binding IsEditorVisible, Converter={x:Static BooleanToVisibilityConverter.Instance}}">
+                Visibility="{Binding IsEditorVisible, Converter={StaticResource BoolToVisibilityConverter}}">
             <Grid>
                 <Border Width="430" MaxHeight="420" Background="White" CornerRadius="14"
                         Padding="24" HorizontalAlignment="Center" VerticalAlignment="Center">
