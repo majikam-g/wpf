@@ -162,6 +162,9 @@ public sealed class TopicsViewModel : ObservableObject
             ErrorMessage = string.Empty;
             await _topicService.SaveTopicAsync(_editingTopicId, TopicTitle, TopicIsActive);
             IsEditorVisible = false;
+
+            // پیش از بارگذاری مجدد، وضعیت مشغول بودن آزاد می‌شود تا LoadAsync اجرا شود.
+            IsBusy = false;
             await LoadAsync();
         }
         catch (Exception ex)
