@@ -35,6 +35,7 @@ public partial class App : Application
                     services.AddTransient<ContentProducerService>();
                     services.AddTransient<ContentService>();
                     services.AddTransient<ProductionService>();
+                    services.AddTransient<PublicationService>();
                     services.AddTransient<ProducerService>();
                     services.AddTransient<SettingsService>();
                     services.AddTransient<DatabaseBackupService>();
@@ -48,6 +49,7 @@ public partial class App : Application
                     services.AddSingleton<ContentProducersViewModel>();
                     services.AddSingleton<ContentsViewModel>();
                     services.AddSingleton<ProductionsViewModel>();
+                    services.AddSingleton<PublicationsViewModel>();
                     services.AddSingleton<ProducersViewModel>();
                     services.AddSingleton<ProductionFormatsViewModel>();
                     services.AddSingleton<TopicsViewModel>();
