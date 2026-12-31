@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
 using ChanelManagement.Services;
+using ChanelManagement.Data;
+using System.IO;
 using ChanelManagement.ViewModels.Base;
 
 namespace ChanelManagement.ViewModels;
@@ -96,7 +98,7 @@ public sealed class TopicsViewModel : ObservableObject
 
     private async Task LoadAsync()
     {
-        if (IsBusy)
+        if (IsBusy || !File.Exists(AppDbContext.DatabasePath))
             return;
 
         int? selectedId = SelectedTopic?.Id;
