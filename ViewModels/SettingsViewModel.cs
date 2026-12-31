@@ -26,6 +26,7 @@ public sealed class SettingsViewModel : ObservableObject
     private string _statusMessage = string.Empty;
     private bool _isBusy;
     private bool _isHome = true;
+    private bool _isInitialSetup;
     private object? _currentSectionViewModel;
 
     public string ProductionRootPath { get => _productionRootPath; set => SetProperty(ref _productionRootPath, value); }
@@ -41,6 +42,8 @@ public sealed class SettingsViewModel : ObservableObject
             if (SetProperty(ref _isBusy, value))
             {
                 SaveStorageCommand.RaiseCanExecuteChanged();
+                OpenBranchesCommand.RaiseCanExecuteChanged();
+                OpenFormatsCommand.RaiseCanExecuteChanged();
                 SaveBackupFolderCommand.RaiseCanExecuteChanged();
                 CreateBackupCommand.RaiseCanExecuteChanged();
                 RestoreBackupCommand.RaiseCanExecuteChanged();
@@ -49,6 +52,7 @@ public sealed class SettingsViewModel : ObservableObject
         }
     }
     public bool IsHome { get => _isHome; private set => SetProperty(ref _isHome, value); }
+    public bool IsInitialSetup { get => _isInitialSetup; private set => SetProperty(ref _isInitialSetup, value); }
     public object? CurrentSectionViewModel { get => _currentSectionViewModel; private set => SetProperty(ref _currentSectionViewModel, value); }
 
     public RelayCommand BrowseProductionCommand { get; }
@@ -79,14 +83,14 @@ public sealed class SettingsViewModel : ObservableObject
 
         BrowseProductionCommand = new RelayCommand(_ => BrowseProduction());
         BrowseContentCommand = new RelayCommand(_ => BrowseContent());
-        SaveStorageCommand = new RelayCommand(_ => _ = SaveStorageAsync(), _ => !IsBusy);
+        SaveStorageCommand = new RelayCommand(_ => _ = SaveStorageAsync(), _ => !IsBusy && !IsInitialSetup);
         BrowseBackupCommand = new RelayCommand(_ => BrowseBackup());
-        SaveBackupFolderCommand = new RelayCommand(_ => _ = SaveBackupFolderAsync(), _ => !IsBusy);
-        CreateBackupCommand = new RelayCommand(_ => _ = CreateBackupAsync(), _ => !IsBusy);
-        RestoreBackupCommand = new RelayCommand(_ => _ = RestoreBackupAsync(), _ => !IsBusy);
+        SaveBackupFolderCommand = new RelayCommand(_ => _ = SaveBackupFolderAsync(), _ => !IsBusy && !IsInitialSetup);
+        CreateBackupCommand = new RelayCommand(_ => _ = CreateBackupAsync(), _ => !IsBusy && !IsInitialSetup);
+        RestoreBackupCommand = new RelayCommand(_ => _ = RestoreBackupAsync(), _ => !IsBusy && !IsInitialSetup);
         ImportLegacyDatabaseCommand = new RelayCommand(_ => _ = ImportLegacyDatabaseAsync(), _ => !IsBusy);
-        OpenBranchesCommand = new RelayCommand(_ => OpenSection(_branchesViewModel));
-        OpenFormatsCommand = new RelayCommand(_ => OpenSection(_formatsViewModel));
+        OpenBranchesCommand = new RelayCommand(_ => OpenSection(_branchesViewModel), _ => !IsInitialSetup);
+        OpenFormatsCommand = new RelayCommand(_ => OpenSection(_formatsViewModel), _ => !IsInitialSetup);
         BackCommand = new RelayCommand(_ => { IsHome = true; CurrentSectionViewModel = null; });
 
         _ = LoadAsync();
@@ -254,6 +258,17 @@ public sealed class SettingsViewModel : ObservableObject
         {
             IsBusy = false;
         }
+    }
+
+    public void SetInitialSetupMode()
+    {
+        IsInitialSetup = true;
+        SaveStorageCommand.RaiseCanExecuteChanged();
+        SaveBackupFolderCommand.RaiseCanExecuteChanged();
+        CreateBackupCommand.RaiseCanExecuteChanged();
+        RestoreBackupCommand.RaiseCanExecuteChanged();
+        OpenBranchesCommand.RaiseCanExecuteChanged();
+        OpenFormatsCommand.RaiseCanExecuteChanged();
     }
 
     public void ShowHome()
