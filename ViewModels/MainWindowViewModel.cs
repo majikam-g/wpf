@@ -70,6 +70,13 @@ public sealed class MainWindowViewModel : ObservableObject
         NavigateTo(NavigationItems[0]);
     }
 
+
+    public void ShowInitialSetup()
+    {
+        var settingsItem = NavigationItems.First(x => x.Title == "تنظیمات");
+        NavigateTo(settingsItem);
+    }
+
     private void NavigateTo(NavigationItem item)
     {
         SelectedItem = item;
