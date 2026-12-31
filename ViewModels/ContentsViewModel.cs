@@ -157,6 +157,7 @@ public sealed class ContentsViewModel : ObservableObject
     public RelayCommand SaveCommand { get; }
     public RelayCommand CancelCommand { get; }
     public RelayCommand OpenFolderCommand { get; }
+    public RelayCommand ClearSecondaryTopicCommand { get; }
 
     public ContentsViewModel(ContentService contentService, TopicService topicService)
     {
@@ -173,13 +174,15 @@ public sealed class ContentsViewModel : ObservableObject
         SaveCommand = new RelayCommand(_ => _ = SaveAsync(), _ => !IsBusy);
         CancelCommand = new RelayCommand(_ => CloseEditor());
         OpenFolderCommand = new RelayCommand(_ => OpenSelectedFolder());
+        ClearSecondaryTopicCommand = new RelayCommand(_ => SelectedSecondaryTopic = null);
 
         _ = LoadAsync();
     }
 
     private async Task LoadAsync()
     {
-        if (!File.Exists(AppDbContext.DatabasePath))
+        if (!File.Exists(AppDbContext.DatabasePath) ||
+            LegacyDatabaseUpgradeService.RequiresInitialSetup(AppDbContext.DatabasePath))
             return;
 
         if (IsBusy)
@@ -247,7 +250,7 @@ public sealed class ContentsViewModel : ObservableObject
             Title = content?.Title ?? string.Empty;
             Description = content?.Description ?? string.Empty;
             ContentDate = content?.ContentDate.ToDateTime(TimeOnly.MinValue) ?? DateTime.Today;
-            ContentCode = content?.Code ?? "کد پس از ذخیره تعیین می‌شود.";
+            ContentCode = content?.Code ?? await _contentService.GetNextContentCodeAsync();
             SelectedProducer = ContentProducers.FirstOrDefault(x => x.Id == content?.ContentProducerId);
             _selectedPrimaryTopic = _allTopics.FirstOrDefault(x => x.Id == content?.PrimaryTopicId);
             _selectedSecondaryTopic = _allTopics.FirstOrDefault(x => x.Id == content?.SecondaryTopicId);
@@ -310,9 +313,9 @@ public sealed class ContentsViewModel : ObservableObject
             return;
         }
 
-        if (SelectedProducer is null || !_editingContentId.HasValue)
+        if (SelectedProducer is null)
         {
-            StoragePath = "مسیر پس از ذخیره محاسبه می‌شود.";
+            StoragePath = string.Empty;
             return;
         }
 
