@@ -315,6 +315,12 @@ public sealed class ProductionsViewModel : ObservableObject
         if (IsBasedOnContent && !UseContentTopics && SelectedPrimaryTopic is null)
         { ErrorMessage = "موضوع اول تولید را انتخاب کنید."; return; }
 
+        if (ProductionDate.HasValue && DeliveryDate.Date > ProductionDate.Value.Date)
+        {
+            ErrorMessage = "تاریخ تحویل به تولیدکننده نباید بعد از تاریخ تولید باشد.";
+            return;
+        }
+
         decimal quantity = SelectedFormat.QuantityUnit == "Minute"
             ? (Minutes * 60) + Seconds : CountQuantity;
         int primaryId = UseContentTopics && SelectedContent is not null
