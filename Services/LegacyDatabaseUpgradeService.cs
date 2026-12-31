@@ -360,6 +360,7 @@ public sealed class LegacyDatabaseUpgradeService
         Dictionary<(string Source, int OldId), int> topicMap)
     {
         long originalRowCount = GetRowCount(connection, transaction, table);
+        long? originalSequence = GetSequence(connection, transaction, table);
         var columns = ReadColumns(connection, transaction, table);
         var foreignKeys = ReadForeignKeys(connection, transaction, table);
         var schemaObjects = ReadSchemaObjects(connection, transaction, table);
@@ -462,6 +463,8 @@ public sealed class LegacyDatabaseUpgradeService
 
         Execute(connection, $"DROP TABLE {Quote(table)};", transaction);
         Execute(connection, $"ALTER TABLE {Quote(temporaryTable)} RENAME TO {Quote(table)};", transaction);
+        if (originalSequence.HasValue)
+            PreserveSequence(connection, transaction, table, originalSequence.Value);
 
         foreach (string sql in schemaObjects)
         {
@@ -472,6 +475,43 @@ public sealed class LegacyDatabaseUpgradeService
         }
     }
 
+
+
+    private static long? GetSequence(SqliteConnection connection, SqliteTransaction transaction, string table)
+    {
+        if (!TableExists(connection, "sqlite_sequence", transaction))
+            return null;
+
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = "SELECT seq FROM sqlite_sequence WHERE name=$name;";
+        command.Parameters.AddWithValue("$name", table);
+        object? value = command.ExecuteScalar();
+        return value is null || value is DBNull ? null : Convert.ToInt64(value);
+    }
+
+    private static void PreserveSequence(
+        SqliteConnection connection, SqliteTransaction transaction, string table, long oldSequence)
+    {
+        using var update = connection.CreateCommand();
+        update.Transaction = transaction;
+        update.CommandText = """
+            UPDATE sqlite_sequence
+            SET seq = CASE WHEN seq < $sequence THEN $sequence ELSE seq END
+            WHERE name=$name;
+            """;
+        update.Parameters.AddWithValue("$sequence", oldSequence);
+        update.Parameters.AddWithValue("$name", table);
+        if (update.ExecuteNonQuery() == 0)
+        {
+            using var insert = connection.CreateCommand();
+            insert.Transaction = transaction;
+            insert.CommandText = "INSERT INTO sqlite_sequence(name, seq) VALUES($name, $sequence);";
+            insert.Parameters.AddWithValue("$name", table);
+            insert.Parameters.AddWithValue("$sequence", oldSequence);
+            insert.ExecuteNonQuery();
+        }
+    }
 
     private static long GetRowCount(SqliteConnection connection, SqliteTransaction transaction, string table)
     {
