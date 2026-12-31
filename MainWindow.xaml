@@ -31,6 +31,10 @@
             <views:ProductionsView/>
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:PublicationsViewModel}">
+            <views:PublicationsView/>
+        </DataTemplate>
+
         <!-- اتصال صفحه تنظیمات -->
         <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
             <views:SettingsView/>
