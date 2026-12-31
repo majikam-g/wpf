@@ -195,7 +195,7 @@ public sealed class DatabaseBackupService
         foreach (string table in new[] { "Productions", "Contents", "Publications" })
         {
             using var columnsCommand = connection.CreateCommand();
-            columnsCommand.CommandText = $"PRAGMA table_info(\\"{table}\\");";
+            columnsCommand.CommandText = $"PRAGMA table_info(\"{table}\");";
             using var reader = columnsCommand.ExecuteReader();
             var columns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             while (reader.Read())
