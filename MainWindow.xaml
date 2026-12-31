@@ -38,6 +38,11 @@
             <views:ContentProducersView/>
         </DataTemplate>
 
+        <!-- اتصال ViewModel تولیدکنندگان به رابط کاربری -->
+        <DataTemplate DataType="{x:Type vm:ProducersViewModel}">
+            <views:ProducersView/>
+        </DataTemplate>
+
         <!-- استایل دکمه‌های منوی کناری -->
         <Style x:Key="NavigationButtonStyle" TargetType="Button">
             <Setter Property="Height" Value="48"/>
