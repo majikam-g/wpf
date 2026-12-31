@@ -73,6 +73,7 @@ public sealed class MainWindowViewModel : ObservableObject
 
     public void ShowInitialSetup()
     {
+        _settingsViewModel.SetInitialSetupMode();
         // تا پیش از انتقال دیتابیس، فقط تنظیمات و ابزار انتقال در دسترس باشد.
         var settingsItem = NavigationItems.First(x => x.Title == "تنظیمات");
         for (int i = NavigationItems.Count - 1; i >= 0; i--)
