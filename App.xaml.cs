@@ -32,9 +32,11 @@ public partial class App : Application
                     services.AddTransient<DatabaseConnectionService>();
                     services.AddTransient<DashboardService>();
                     services.AddTransient<BranchService>();
+                    services.AddTransient<ContentProducerService>();
 
                     services.AddSingleton<DashboardViewModel>();
                     services.AddSingleton<BranchesViewModel>();
+                    services.AddSingleton<ContentProducersViewModel>();
                     services.AddSingleton<MainWindowViewModel>();
                     services.AddSingleton<MainWindow>();
                 })
