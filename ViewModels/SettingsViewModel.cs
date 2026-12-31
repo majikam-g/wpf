@@ -1,4 +1,6 @@
 using ChanelManagement.Class;
+using ChanelManagement.Data;
+using System.IO;
 using ChanelManagement.Services;
 using ChanelManagement.ViewModels.Base;
 using System.Windows;
@@ -95,6 +97,14 @@ public sealed class SettingsViewModel : ObservableObject
         try
         {
             IsBusy = true;
+
+            // در اولین اجرا هنوز دیتابیسی وجود ندارد؛ نباید با خواندن تنظیمات فایل خالی ساخته شود.
+            if (!File.Exists(AppDbContext.DatabasePath))
+            {
+                StatusMessage = "برای شروع، دیتابیس پشتیبان نرم‌افزار قبلی را از بخش انتقال اطلاعات انتخاب کنید.";
+                return;
+            }
+
             var settings = await _settingsService.GetAsync();
             ProductionRootPath = settings.ProductionRootPath;
             ContentRootPath = settings.ContentRootPath;
@@ -207,12 +217,6 @@ public sealed class SettingsViewModel : ObservableObject
         string? selectedFile = _fileDialog.SelectLegacyDatabaseFile();
         if (selectedFile is null)
             return;
-
-        if (string.IsNullOrWhiteSpace(BackupFolderPath))
-        {
-            ErrorMessage = "برای تهیه نسخه اضطراری، ابتدا مسیر پشتیبان‌گیری را ذخیره کنید.";
-            return;
-        }
 
         if (MessageBox.Show(
             "اطلاعات دیتابیس نسخه قبلی به ساختار جدید منتقل می‌شود. این عملیات ادغام نیست و دیتابیس فعلی با نسخه تبدیل‌شده جایگزین خواهد شد.\n\n" +
