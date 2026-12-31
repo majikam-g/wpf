@@ -58,7 +58,8 @@ public partial class App : Application
             var databaseService =
                 _host.Services.GetRequiredService<DatabaseConnectionService>();
 
-            if (!await databaseService.CanConnectAsync())
+            bool databaseExists = File.Exists(AppDbContext.DatabasePath);
+            if (databaseExists && !await databaseService.CanConnectAsync())
             {
                 MessageBox.Show(
                     $"اتصال به دیتابیس برقرار نشد.\n\nمسیر دیتابیس:\n{AppDbContext.DatabasePath}\n\n" +
@@ -72,6 +73,14 @@ public partial class App : Application
             }
 
             var mainWindow = _host.Services.GetRequiredService<MainWindow>();
+
+            // در اولین اجرا یا هنگام استفاده از دیتابیس قدیمی، ابتدا صفحه تنظیمات نمایش داده می‌شود.
+            if (!databaseExists || LegacyDatabaseUpgradeService.IsLegacyDatabase(AppDbContext.DatabasePath))
+            {
+                var mainViewModel = _host.Services.GetRequiredService<MainWindowViewModel>();
+                mainViewModel.ShowInitialSetup();
+            }
+
             MainWindow = mainWindow;
             mainWindow.Show();
         }
