@@ -25,9 +25,9 @@ namespace ChanelManagement.Class
         public int? ProductionId { get; set; }
 
         // اطلاعات آثار تأمینی
-        public int? MainTopicId { get; set; }
+        public int? PrimaryTopicId { get; set; }
 
-        public int? SubTopicId { get; set; }
+        public int? SecondaryTopicId { get; set; }
 
         public int? ProductionFormatId { get; set; }
 
@@ -36,9 +36,9 @@ namespace ChanelManagement.Class
         // روابط
         public Production? Production { get; set; }
 
-        public MainTopic? MainTopic { get; set; }
+        public Topic? PrimaryTopic { get; set; }
 
-        public SubTopic? SubTopic { get; set; }
+        public Topic? SecondaryTopic { get; set; }
 
         public ProductionFormat? ProductionFormat { get; set; }
     }
