@@ -177,6 +177,34 @@ public sealed class LegacyDatabaseUpgradeService
         }
     }
 
+    /// <summary>
+    /// مشخص می‌کند برنامه باید در حالت راه‌اندازی اولیه و انتقال دیتابیس اجرا شود یا خیر.
+    /// </summary>
+    public static bool RequiresInitialSetup(string path)
+    {
+        if (!File.Exists(path) || IsLegacyDatabase(path))
+            return true;
+
+        try
+        {
+            using var connection = OpenReadOnly(path);
+            using var command = connection.CreateCommand();
+            command.CommandText = """
+                SELECT COUNT(*)
+                FROM sqlite_master
+                WHERE type = 'table'
+                  AND name NOT LIKE 'sqlite_%';
+                """;
+
+            return Convert.ToInt64(command.ExecuteScalar()) == 0;
+        }
+        catch
+        {
+            // در صورت ناشناخته بودن ساختار، برنامه باید وارد مسیر راه‌اندازی اولیه شود.
+            return true;
+        }
+    }
+
     private static void ValidateReplaceableCurrentDatabase(string path)
     {
         using var connection = OpenReadOnly(path);
