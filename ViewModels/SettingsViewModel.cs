@@ -12,6 +12,7 @@ public sealed class SettingsViewModel : ObservableObject
 {
     private readonly SettingsService _settingsService;
     private readonly DatabaseBackupService _backupService;
+    private readonly LegacyDatabaseUpgradeService _legacyUpgradeService;
     private readonly SettingsFileDialogService _fileDialog;
     private readonly BranchesViewModel _branchesViewModel;
     private readonly ProductionFormatsViewModel _formatsViewModel;
@@ -41,6 +42,7 @@ public sealed class SettingsViewModel : ObservableObject
                 SaveBackupFolderCommand.RaiseCanExecuteChanged();
                 CreateBackupCommand.RaiseCanExecuteChanged();
                 RestoreBackupCommand.RaiseCanExecuteChanged();
+                ImportLegacyDatabaseCommand.RaiseCanExecuteChanged();
             }
         }
     }
@@ -54,18 +56,21 @@ public sealed class SettingsViewModel : ObservableObject
     public RelayCommand SaveBackupFolderCommand { get; }
     public RelayCommand CreateBackupCommand { get; }
     public RelayCommand RestoreBackupCommand { get; }
+    public RelayCommand ImportLegacyDatabaseCommand { get; }
     public RelayCommand OpenBranchesCommand { get; }
     public RelayCommand OpenFormatsCommand { get; }
     public RelayCommand BackCommand { get; }
 
     public SettingsViewModel(SettingsService settingsService,
         DatabaseBackupService backupService,
+        LegacyDatabaseUpgradeService legacyUpgradeService,
         SettingsFileDialogService fileDialog,
         BranchesViewModel branchesViewModel,
         ProductionFormatsViewModel formatsViewModel)
     {
         _settingsService = settingsService;
         _backupService = backupService;
+        _legacyUpgradeService = legacyUpgradeService;
         _fileDialog = fileDialog;
         _branchesViewModel = branchesViewModel;
         _formatsViewModel = formatsViewModel;
@@ -77,6 +82,7 @@ public sealed class SettingsViewModel : ObservableObject
         SaveBackupFolderCommand = new RelayCommand(_ => _ = SaveBackupFolderAsync(), _ => !IsBusy);
         CreateBackupCommand = new RelayCommand(_ => _ = CreateBackupAsync(), _ => !IsBusy);
         RestoreBackupCommand = new RelayCommand(_ => _ = RestoreBackupAsync(), _ => !IsBusy);
+        ImportLegacyDatabaseCommand = new RelayCommand(_ => _ = ImportLegacyDatabaseAsync(), _ => !IsBusy);
         OpenBranchesCommand = new RelayCommand(_ => OpenSection(_branchesViewModel));
         OpenFormatsCommand = new RelayCommand(_ => OpenSection(_formatsViewModel));
         BackCommand = new RelayCommand(_ => { IsHome = true; CurrentSectionViewModel = null; });
@@ -193,6 +199,57 @@ public sealed class SettingsViewModel : ObservableObject
         }
         catch (Exception ex) { ErrorMessage = $"بازیابی انجام نشد: {ex.Message}"; }
         finally { IsBusy = false; }
+    }
+
+
+    private async Task ImportLegacyDatabaseAsync()
+    {
+        string? selectedFile = _fileDialog.SelectLegacyDatabaseFile();
+        if (selectedFile is null)
+            return;
+
+        if (string.IsNullOrWhiteSpace(BackupFolderPath))
+        {
+            ErrorMessage = "برای تهیه نسخه اضطراری، ابتدا مسیر پشتیبان‌گیری را ذخیره کنید.";
+            return;
+        }
+
+        if (MessageBox.Show(
+            "اطلاعات دیتابیس نسخه قبلی به ساختار جدید منتقل می‌شود. این عملیات ادغام نیست و دیتابیس فعلی با نسخه تبدیل‌شده جایگزین خواهد شد.\n\n" +
+            "اطلاعات فایل ورودی تغییر نمی‌کند. از دیتابیس فعلی نیز نسخه اضطراری تهیه می‌شود.\n\n" +
+            "پس از انتقال موفق باید برنامه را ببندید و دوباره اجرا کنید. آیا ادامه می‌دهید؟",
+            "تأیید انتقال اطلاعات نسخه قبلی",
+            MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            return;
+
+        try
+        {
+            IsBusy = true;
+            ErrorMessage = string.Empty;
+            StatusMessage = "در حال بررسی و انتقال اطلاعات نسخه قبلی...";
+
+            string emergencyFile = await _legacyUpgradeService.UpgradeAsync(
+                selectedFile, BackupFolderPath);
+
+            StatusMessage = string.IsNullOrWhiteSpace(emergencyFile)
+                ? "انتقال اطلاعات با موفقیت انجام شد."
+                : $"انتقال اطلاعات با موفقیت انجام شد.\nنسخه اضطراری دیتابیس قبلی:\n{emergencyFile}";
+
+            MessageBox.Show(
+                StatusMessage + "\n\nبرای استفاده از ساختار جدید، برنامه را ببندید و دوباره اجرا کنید.",
+                "انتقال اطلاعات",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = string.Empty;
+            ErrorMessage = $"انتقال اطلاعات انجام نشد: {ex.Message}";
+        }
+        finally
+        {
+            IsBusy = false;
+        }
     }
 
     public void ShowHome()
