@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
 using ChanelManagement.Services;
+using ChanelManagement.Data;
+using System.IO;
 using ChanelManagement.ViewModels.Base;
 
 namespace ChanelManagement.ViewModels;
@@ -66,6 +68,9 @@ public sealed class ProductionFormatsViewModel : ObservableObject
 
     private async Task LoadAsync()
     {
+        if (!File.Exists(AppDbContext.DatabasePath))
+            return;
+
         if (IsBusy) return;
         try
         {
