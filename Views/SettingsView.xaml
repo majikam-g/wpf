@@ -35,7 +35,17 @@
     </UserControl.Resources>
 
     <Grid>
-        <Grid Visibility="{Binding IsHome, Converter={StaticResource BoolToVisibility}}">
+        <Grid>
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsHome}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="10">
                     <TextBlock Text="تنظیمات عمومی برنامه" FontSize="17" FontWeight="SemiBold" Foreground="#253247" Margin="8,5,8,3"/>
@@ -98,7 +108,17 @@
             </ScrollViewer>
         </Grid>
 
-        <Grid Visibility="{Binding IsHome, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}">
+        <Grid>
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Visibility" Value="Visible"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsHome}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
             <DockPanel Margin="10,4,10,8">
                 <Button Content="بازگشت به تنظیمات" Command="{Binding BackCommand}" Padding="14,8" Background="#E9EDF3" Foreground="#46546A" BorderThickness="0" DockPanel.Dock="Right"/>
