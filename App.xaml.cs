@@ -75,7 +75,7 @@ public partial class App : Application
             var mainWindow = _host.Services.GetRequiredService<MainWindow>();
 
             // در اولین اجرا یا هنگام استفاده از دیتابیس قدیمی، ابتدا صفحه تنظیمات نمایش داده می‌شود.
-            if (!databaseExists || LegacyDatabaseUpgradeService.IsLegacyDatabase(AppDbContext.DatabasePath))
+            if (!databaseExists || LegacyDatabaseUpgradeService.RequiresInitialSetup(AppDbContext.DatabasePath))
             {
                 var mainViewModel = _host.Services.GetRequiredService<MainWindowViewModel>();
                 mainViewModel.ShowInitialSetup();
