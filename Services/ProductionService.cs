@@ -156,8 +156,6 @@ public sealed class ProductionService
         if (quantity < 0) throw new ArgumentException("مقدار تولید نمی‌تواند منفی باشد.");
         if (contentId.HasValue && collectionId.HasValue)
             throw new InvalidOperationException("تولید مبتنی بر محتوا نمی‌تواند هم‌زمان عضو یک مجموعه مستقل باشد.");
-        if (useContentTopics && !contentId.HasValue)
-            throw new InvalidOperationException("انتخاب موضوعات محتوا فقط برای تولید مبتنی بر محتوا امکان‌پذیر است.");
         if (primaryTopicId <= 0) throw new InvalidOperationException("موضوع اول را انتخاب کنید.");
         TopicService.ValidateDistinctSelection(primaryTopicId, secondaryTopicId);
 
