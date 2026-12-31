@@ -48,6 +48,10 @@
             <views:ProducersView/>
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:TopicsViewModel}">
+            <views:TopicsView/>
+        </DataTemplate>
+
         <!-- استایل دکمه‌های منوی کناری -->
         <Style x:Key="NavigationButtonStyle" TargetType="Button">
             <Setter Property="Height" Value="48"/>
