@@ -1,0 +1,29 @@
+name: WPF Build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: دریافت کد مخزن
+        uses: actions/checkout@v4
+
+      - name: نصب .NET 9 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: بازیابی وابستگی‌ها
+        run: dotnet restore ChanelManagement.sln
+
+      - name: کامپایل پروژه
+        run: dotnet build ChanelManagement.sln --configuration Release --no-restore
