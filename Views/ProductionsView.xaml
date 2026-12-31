@@ -118,10 +118,8 @@
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
                             <RadioButton Content="مبتنی بر محتوا" IsChecked="{Binding IsBasedOnContent}"
                                          GroupName="ProductionSource" Margin="0,0,22,0"/>
-                            <RadioButton Content="مستقل از محتوا" IsChecked="{Binding IsBasedOnContent, Converter={x:Static BooleanToVisibilityConverter.Instance}}"
-                                         GroupName="ProductionSource" Visibility="Collapsed"/>
-                            <RadioButton Content="مستقل از محتوا" IsChecked="{Binding IsBasedOnContent, Converter={x:Static BooleanToVisibilityConverter.Instance}}"
-                                         GroupName="ProductionSource" Visibility="Collapsed"/>
+                            <RadioButton Content="مستقل از محتوا" IsChecked="{Binding IsIndependentContent}"
+                                         GroupName="ProductionSource"/>
                             <CheckBox Content="استفاده از موضوعات خود محتوا" IsChecked="{Binding UseContentTopics}"
                                       IsEnabled="{Binding IsBasedOnContent}" VerticalAlignment="Center"/>
                         </StackPanel>
@@ -172,20 +170,20 @@
                                 <TextBlock Text="مجموعه (فقط تولید مستقل)" Style="{StaticResource FieldLabel}"/>
                                 <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding Collections}"
                                           SelectedItem="{Binding SelectedCollection}" DisplayMemberPath="Title"
-                                          IsEnabled="{Binding IsBasedOnContent, Converter={x:Static BooleanToVisibilityConverter.Instance}}"/>
+                                          IsEnabled="{Binding IsIndependentContent}"/>
                             </StackPanel>
 
                             <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,9,12">
                                 <TextBlock Text="موضوع اول *" Style="{StaticResource FieldLabel}"/>
                                 <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding Topics}"
                                           SelectedItem="{Binding SelectedPrimaryTopic}" DisplayMemberPath="Title"
-                                          IsEnabled="{Binding UseContentTopics, Converter={x:Static BooleanToVisibilityConverter.Instance}}"/>
+                                          IsEnabled="{Binding IsTopicEditable}"/>
                             </StackPanel>
                             <StackPanel Grid.Row="3" Grid.Column="1" Margin="9,0,0,12">
                                 <TextBlock Text="موضوع دوم (اختیاری)" Style="{StaticResource FieldLabel}"/>
                                 <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding Topics}"
                                           SelectedItem="{Binding SelectedSecondaryTopic}" DisplayMemberPath="Title"
-                                          IsEnabled="{Binding UseContentTopics, Converter={x:Static BooleanToVisibilityConverter.Instance}}"/>
+                                          IsEnabled="{Binding IsTopicEditable}"/>
                             </StackPanel>
 
                             <StackPanel Grid.Row="4" Grid.Column="0" Margin="0,0,9,12">
