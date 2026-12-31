@@ -12,10 +12,20 @@ namespace ChanelManagement.Services;
 /// </summary>
 public sealed class LegacyDatabaseUpgradeService
 {
-    public async Task<string> UpgradeAsync(
+    public Task<string> UpgradeAsync(
         string legacyDatabasePath,
         string emergencyBackupFolder,
         CancellationToken cancellationToken = default)
+    {
+        return Task.Run(
+            () => UpgradeCore(legacyDatabasePath, emergencyBackupFolder, cancellationToken),
+            cancellationToken);
+    }
+
+    private string UpgradeCore(
+        string legacyDatabasePath,
+        string emergencyBackupFolder,
+        CancellationToken cancellationToken)
     {
         if (!File.Exists(legacyDatabasePath))
             throw new FileNotFoundException("فایل دیتابیس نسخه قدیمی پیدا نشد.", legacyDatabasePath);
@@ -259,6 +269,7 @@ public sealed class LegacyDatabaseUpgradeService
                 PRIMARY KEY ("SourceTable", "OldId")
             );
             """, transaction);
+        Execute(connection, "CREATE UNIQUE INDEX \"IX_Topics_Title\" ON \"Topics\" (\"Title\");", transaction);
 
         var result = new Dictionary<(string Source, int OldId), int>();
         int newId = 0;
