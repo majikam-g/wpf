@@ -110,6 +110,12 @@ public sealed class TopicService
         await transaction.CommitAsync(cancellationToken);
     }
 
+    public static void ValidateDistinctSelection(int? primaryTopicId, int? secondaryTopicId)
+    {
+        if (primaryTopicId.HasValue && primaryTopicId == secondaryTopicId)
+            throw new InvalidOperationException("موضوع اول و موضوع دوم نمی‌توانند یکسان باشند.");
+    }
+
     /// <summary>
     /// یکسان‌سازی فاصله‌ها و حروف عربی/فارسی برای تشخیص عنوان تکراری.
     /// عنوان ذخیره‌شده تغییر نمی‌کند.
