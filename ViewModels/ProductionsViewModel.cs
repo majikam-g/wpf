@@ -67,8 +67,38 @@ public sealed class ProductionsViewModel : ObservableObject
     public string EditorTitle { get => _editorTitle; private set => SetProperty(ref _editorTitle, value); }
     public DateTime DeliveryDate { get => _deliveryDate; set => SetProperty(ref _deliveryDate, value); }
     public DateTime? ProductionDate { get => _productionDate; set => SetProperty(ref _productionDate, value); }
-    public bool IsBasedOnContent { get => _isBasedOnContent; set { if (SetProperty(ref _isBasedOnContent, value)) { if (value) SelectedCollection = null; UpdateTopicSelection(); } } }
-    public bool UseContentTopics { get => _useContentTopics; set { if (SetProperty(ref _useContentTopics, value)) UpdateTopicSelection(); } }
+    public bool IsBasedOnContent
+    {
+        get => _isBasedOnContent;
+        set
+        {
+            if (SetProperty(ref _isBasedOnContent, value))
+            {
+                if (value) SelectedCollection = null;
+                OnPropertyChanged(nameof(IsIndependentContent));
+                OnPropertyChanged(nameof(IsTopicEditable));
+                UpdateTopicSelection();
+            }
+        }
+    }
+    public bool IsIndependentContent
+    {
+        get => !IsBasedOnContent;
+        set => IsBasedOnContent = !value;
+    }
+    public bool IsTopicEditable => !IsBasedOnContent || !UseContentTopics;
+    public bool UseContentTopics
+    {
+        get => _useContentTopics;
+        set
+        {
+            if (SetProperty(ref _useContentTopics, value))
+            {
+                OnPropertyChanged(nameof(IsTopicEditable));
+                UpdateTopicSelection();
+            }
+        }
+    }
     public bool HasLogoFile { get => _hasLogoFile; set => SetProperty(ref _hasLogoFile, value); }
     public bool HasNoLogoFile { get => _hasNoLogoFile; set => SetProperty(ref _hasNoLogoFile, value); }
     public bool IsEditorVisible { get => _isEditorVisible; private set => SetProperty(ref _isEditorVisible, value); }
@@ -297,6 +327,7 @@ public sealed class ProductionsViewModel : ObservableObject
                 SelectedProducer.Id, SelectedFormat.Id, SelectedBranch.Id, primaryId, secondaryId,
                 UseContentTopics, DeliveryDate, ProductionDate, quantity, HasLogoFile, HasNoLogoFile);
             IsEditorVisible = false;
+            IsBusy = false;
             await LoadAsync();
         }
         catch (Exception ex) { ErrorMessage = ex.Message; }
@@ -317,9 +348,20 @@ public sealed class ProductionsViewModel : ObservableObject
     {
         if (_editingId.HasValue && !string.IsNullOrWhiteSpace(StoragePath)) return;
         if (SelectedProducer is null || string.IsNullOrWhiteSpace(ProductionCode)) return;
-        string root = AppDbContext.DatabaseFolder;
-        // مسیر نهایی هنگام ذخیره‌سازی از مسیر تنظیم‌شده برنامه ساخته می‌شود.
-        StoragePath = Path.Combine(root, "Productions", SelectedProducer.FullName, ProductionCode);
+        _ = UpdateStoragePathAsync();
+    }
+
+    private async Task UpdateStoragePathAsync()
+    {
+        try
+        {
+            if (SelectedProducer is null || string.IsNullOrWhiteSpace(ProductionCode)) return;
+            StoragePath = await _service.GetStoragePathAsync(SelectedProducer.Id, ProductionCode);
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = ex.Message;
+        }
     }
 
     private void OpenFolder()
