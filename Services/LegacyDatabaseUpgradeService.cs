@@ -206,6 +206,31 @@ public sealed class LegacyDatabaseUpgradeService
         RequireColumns(connection, transaction, "Contents", "Id", "MainTopicId", "SubTopicId");
         RequireColumns(connection, transaction, "Publications", "Id", "MainTopicId", "SubTopicId");
 
+        // امضای جداول نسخه پشتیبانی‌شده؛ در صورت تفاوت نسخه، انتقال حدسی انجام نمی‌شود.
+        RequireColumns(connection, transaction, "Contents",
+            "Code", "ContentDate", "ContentProducerId", "Title", "StoragePath", "Description");
+        RequireColumns(connection, transaction, "Productions",
+            "Code", "ContentId", "Title", "Description", "ProducerId", "DeliveryDate",
+            "ProductionDate", "ProductionFormatId", "Quantity", "StoragePath", "Notes",
+            "BranchId", "HasLogoFile", "HasNoLogoFile", "ProductionCollectionId");
+        RequireColumns(connection, transaction, "Publications",
+            "Code", "PublicationDate", "Link", "Title", "Description", "ProductionId",
+            "ProductionFormatId", "Quantity");
+        RequireColumns(connection, transaction, "ContentProducers", "Id", "FullName", "IsActive", "FolderPath");
+        RequireColumns(connection, transaction, "Producers", "Id", "FullName", "IsActive", "FolderPath");
+        RequireColumns(connection, transaction, "ProductionFormats", "Id", "Title", "QuantityUnit", "IsActive");
+        RequireColumns(connection, transaction, "Branches", "Id", "Title", "IsActive");
+        RequireColumns(connection, transaction, "AppSettings", "Id", "ProductionRootPath", "ContentRootPath",
+            "NextProductionNumber", "NextContentNumber", "NextPublicationNumber", "BackupFolderPath");
+        RequireColumns(connection, transaction, "ActivityLogs", "Id", "EntityType", "EntityId",
+            "ActionType", "Description", "ActivityDate");
+        RequireColumns(connection, transaction, "FolderTransfers", "Id", "ProductionId", "DestinationProducerId",
+            "SourcePath", "DestinationPath", "TempPath", "Status", "StartedAt", "UpdatedAt", "LastError");
+        RequireColumns(connection, transaction, "ContentFolderTransfers", "Id", "ContentId",
+            "DestinationContentProducerId", "SourcePath", "DestinationPath", "TempPath",
+            "Status", "StartedAt", "UpdatedAt", "LastError");
+        RequireColumns(connection, transaction, "ProductionCollections", "Id", "Title");
+
         if (TableExists(connection, "Topics", transaction))
             throw new InvalidOperationException("فایل انتخاب‌شده از قبل دارای جدول Topics است و دیتابیس نسخه قدیمی محسوب نمی‌شود.");
 
@@ -334,6 +359,7 @@ public sealed class LegacyDatabaseUpgradeService
         string table,
         Dictionary<(string Source, int OldId), int> topicMap)
     {
+        long originalRowCount = GetRowCount(connection, transaction, table);
         var columns = ReadColumns(connection, transaction, table);
         var foreignKeys = ReadForeignKeys(connection, transaction, table);
         var schemaObjects = ReadSchemaObjects(connection, transaction, table);
@@ -416,6 +442,24 @@ public sealed class LegacyDatabaseUpgradeService
             FROM {Quote(table)} r;
             """, transaction);
 
+        long convertedRowCount = GetRowCount(connection, transaction, temporaryTable);
+        if (convertedRowCount != originalRowCount)
+            throw new InvalidOperationException(
+                $"تعداد رکوردهای جدول {table} پس از تبدیل تغییر کرده است. انتقال متوقف شد.");
+
+        using (var duplicateTopicCheck = connection.CreateCommand())
+        {
+            duplicateTopicCheck.Transaction = transaction;
+            duplicateTopicCheck.CommandText = $"""
+                SELECT COUNT(*) FROM {Quote(temporaryTable)}
+                WHERE "SecondaryTopicId" IS NOT NULL
+                  AND "SecondaryTopicId" = "PrimaryTopicId";
+                """;
+            if (Convert.ToInt64(duplicateTopicCheck.ExecuteScalar()) > 0)
+                throw new InvalidOperationException(
+                    $"در جدول {table} موضوع اول و دوم یکسان شده‌اند؛ انتقال متوقف شد.");
+        }
+
         Execute(connection, $"DROP TABLE {Quote(table)};", transaction);
         Execute(connection, $"ALTER TABLE {Quote(temporaryTable)} RENAME TO {Quote(table)};", transaction);
 
@@ -426,6 +470,15 @@ public sealed class LegacyDatabaseUpgradeService
             updated = Regex.Replace(updated, @"\bSubTopicId\b", "SecondaryTopicId");
             Execute(connection, updated, transaction);
         }
+    }
+
+
+    private static long GetRowCount(SqliteConnection connection, SqliteTransaction transaction, string table)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = $"SELECT COUNT(*) FROM {Quote(table)};";
+        return Convert.ToInt64(command.ExecuteScalar());
     }
 
     private static string BuildColumnDefinition(ColumnInfo column, bool autoIncrement)
