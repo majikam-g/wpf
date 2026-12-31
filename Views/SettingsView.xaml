@@ -102,6 +102,16 @@
                         </StackPanel>
                     </Border>
 
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="انتقال اطلاعات از نرم‌افزار قبلی" FontSize="14" FontWeight="SemiBold" Foreground="#253247"/>
+                            <TextBlock Text="این عملیات برای راه‌اندازی اولیه است. اطلاعات دیتابیس WinForms به ساختار جدید تبدیل می‌شود؛ اطلاعات جدیدی با آن ادغام نمی‌شود. فایل ورودی دست‌نخورده باقی می‌ماند و دیتابیس فعلی پس از تهیه نسخه اضطراری جایگزین می‌شود." FontSize="11" Foreground="#8491A5" TextWrapping="Wrap" Margin="0,5,0,14"/>
+                            <Button Content="انتقال دیتابیس نرم‌افزار قبلی" Command="{Binding ImportLegacyDatabaseCommand}"
+                                    Style="{StaticResource ActionButton}" HorizontalAlignment="Right"/>
+                        </StackPanel>
+                    </Border>
+
                     <TextBlock Text="{Binding StatusMessage}" Foreground="#16794A" TextWrapping="Wrap" Margin="12,4"/>
                     <TextBlock Text="{Binding ErrorMessage}" Foreground="#B42318" TextWrapping="Wrap" Margin="12,4"/>
                 </StackPanel>
