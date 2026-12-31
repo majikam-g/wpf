@@ -101,6 +101,26 @@ public sealed class ContentService
         return code;
     }
 
+    public async Task<string> GetStoragePathAsync(int producerId, string code, CancellationToken cancellationToken = default)
+    {
+        await using var db = await _contextFactory.CreateDbContextAsync(cancellationToken);
+        var producer = await db.ContentProducers.AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == producerId, cancellationToken)
+            ?? throw new InvalidOperationException("تهیه‌کننده محتوا پیدا نشد.");
+        var settings = await db.AppSettings.AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == 1, cancellationToken)
+            ?? throw new InvalidOperationException("تنظیمات برنامه پیدا نشد.");
+
+        if (string.IsNullOrWhiteSpace(settings.ContentRootPath))
+            throw new InvalidOperationException("مسیر ذخیره‌سازی محتوا در تنظیمات برنامه مشخص نشده است.");
+
+        string producerFolder = !string.IsNullOrWhiteSpace(producer.FolderPath)
+            ? producer.FolderPath
+            : Path.Combine(settings.ContentRootPath, SanitizeFolderName(producer.FullName));
+
+        return Path.Combine(producerFolder, code);
+    }
+
     public async Task SaveAsync(
         int? contentId,
         DateTime contentDate,
