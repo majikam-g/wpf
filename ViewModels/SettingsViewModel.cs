@@ -123,12 +123,13 @@ public sealed class SettingsViewModel : ObservableObject
 
         try
         {
+            bool hasStoredSettings = await _settingsService.HasStoredSettingsAsync();
             var current = await _settingsService.GetAsync();
             bool changed =
                 !string.Equals(current.ProductionRootPath, ProductionRootPath.Trim(), StringComparison.OrdinalIgnoreCase) ||
                 !string.Equals(current.ContentRootPath, ContentRootPath.Trim(), StringComparison.OrdinalIgnoreCase);
 
-            if (changed && current.ProductionRootPath.Length > 0 &&
+            if (changed && hasStoredSettings &&
                 MessageBox.Show(
                     "با تغییر مسیر، فقط فایل‌ها و ثبت‌های جدید در مسیر انتخاب‌شده ذخیره می‌شوند. اطلاعات و پوشه‌های قبلی جابه‌جا نخواهند شد.\n\nآیا ادامه می‌دهید؟",
                     "تأیید تغییر مسیر ذخیره‌سازی",
@@ -192,6 +193,12 @@ public sealed class SettingsViewModel : ObservableObject
         }
         catch (Exception ex) { ErrorMessage = $"بازیابی انجام نشد: {ex.Message}"; }
         finally { IsBusy = false; }
+    }
+
+    public void ShowHome()
+    {
+        IsHome = true;
+        CurrentSectionViewModel = null;
     }
 
     private void OpenSection(object viewModel)
