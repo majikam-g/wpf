@@ -166,6 +166,32 @@ public sealed class DatabaseBackupService
             throw new InvalidOperationException(
                 "این فایل ساختار دیتابیس جدید WPF را ندارد. برای فایل نرم‌افزار قبلی از گزینه «انتقال دیتابیس نرم‌افزار قبلی» استفاده کنید.");
 
+        foreach (string table in new[]
+        {
+            "Contents", "Productions", "Publications", "ContentProducers", "Producers",
+            "ProductionFormats", "Branches", "AppSettings", "ActivityLogs",
+            "FolderTransfers", "ContentFolderTransfers", "ProductionCollections"
+        })
+        {
+            using var tableCommand = connection.CreateCommand();
+            tableCommand.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=$name;";
+            tableCommand.Parameters.AddWithValue("$name", table);
+            if (Convert.ToInt32(tableCommand.ExecuteScalar()) != 1)
+                throw new InvalidOperationException($"جدول ضروری {table} در نسخه پشتیبان وجود ندارد.");
+        }
+
+        using (var topicColumnsCommand = connection.CreateCommand())
+        {
+            topicColumnsCommand.CommandText = "PRAGMA table_info('Topics');";
+            using var topicReader = topicColumnsCommand.ExecuteReader();
+            var topicColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            while (topicReader.Read())
+                topicColumns.Add(topicReader.GetString(1));
+
+            if (!topicColumns.Contains("Id") || !topicColumns.Contains("Title") || !topicColumns.Contains("IsActive"))
+                throw new InvalidOperationException("ساختار جدول Topics با نسخه فعلی نرم‌افزار سازگار نیست.");
+        }
+
         foreach (string table in new[] { "Productions", "Contents", "Publications" })
         {
             using var columnsCommand = connection.CreateCommand();
