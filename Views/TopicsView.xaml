@@ -110,7 +110,7 @@
                                  Height="40" Padding="10,8" Margin="0,7,0,14"
                                  BorderBrush="#DCE3EC" MaxLength="150"/>
                         <CheckBox Content="فعال" IsChecked="{Binding TopicIsActive}"
-                                  Visibility="{Binding IsEditing, Converter={x:Static BooleanToVisibilityConverter.Instance}}"
+                                  Visibility="{Binding IsEditing, Converter={StaticResource BoolToVisibilityConverter}}"
                                   Margin="0,0,0,18"/>
                         <TextBlock Text="{Binding ErrorMessage}" Foreground="#C0392B"
                                    TextWrapping="Wrap" FontSize="11" Margin="0,0,0,10"/>
