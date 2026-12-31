@@ -444,21 +444,33 @@ public sealed class LegacyDatabaseUpgradeService
         if (oldMain is null || oldSub is null)
             throw new InvalidOperationException($"ستون‌های موضوعی جدول {table} کامل نیستند.");
 
+        // اعتبارسنجی شناسه‌های قدیمی در C# انجام می‌شود تا به نحو زیرپرس‌وجوی SQLite وابسته نباشد.
         using (var check = connection.CreateCommand())
         {
             check.Transaction = transaction;
-            check.CommandText = $"""
-                SELECT COUNT(*)
-                FROM {Quote(table)} r
-                WHERE (r."MainTopicId" IS NOT NULL AND NOT EXISTS (
-                    SELECT 1 FROM "_LegacyTopicMap" m
-                    WHERE m."SourceTable"='MainTopics' AND m."OldId"=r."MainTopicId'))
-                   OR (r."SubTopicId" IS NOT NULL AND NOT EXISTS (
-                    SELECT 1 FROM "_LegacyTopicMap" m
-                    WHERE m."SourceTable"='SubTopics' AND m."OldId"=r."SubTopicId'));
-                """;
-            if (Convert.ToInt64(check.ExecuteScalar()) != 0)
-                throw new InvalidOperationException($"در جدول {table} ارجاع موضوعی نامعتبر وجود دارد.");
+            check.CommandText = "SELECT " + Quote("MainTopicId") + ", " + Quote("SubTopicId") +
+                                " FROM " + Quote(table) + ";";
+
+            using var reader = check.ExecuteReader();
+            while (reader.Read())
+            {
+                int? mainTopicId = reader.IsDBNull(0) ? null : reader.GetInt32(0);
+                int? subTopicId = reader.IsDBNull(1) ? null : reader.GetInt32(1);
+
+                if (mainTopicId.HasValue &&
+                    !topicMap.ContainsKey(("MainTopics", mainTopicId.Value)))
+                {
+                    throw new InvalidOperationException(
+                        $"در جدول {table} شناسه موضوع اصلی {mainTopicId.Value} معتبر نیست.");
+                }
+
+                if (subTopicId.HasValue &&
+                    !topicMap.ContainsKey(("SubTopics", subTopicId.Value)))
+                {
+                    throw new InvalidOperationException(
+                        $"در جدول {table} شناسه موضوع فرعی {subTopicId.Value} معتبر نیست.");
+                }
+            }
         }
 
         string temporaryTable = $"_New_{table}";
