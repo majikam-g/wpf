@@ -153,6 +153,29 @@ public sealed class PublicationService
         return new PublicationEditData { Publication = publication };
     }
 
+    public async Task<PublicationEditData?> GetPublicationAsyncForProduction(
+        int productionId, CancellationToken cancellationToken = default)
+    {
+        await using var db = await _contextFactory.CreateDbContextAsync(cancellationToken);
+        var production = await db.Productions.AsNoTracking()
+            .Include(x => x.PrimaryTopic)
+            .Include(x => x.SecondaryTopic)
+            .Include(x => x.ProductionFormat)
+            .FirstOrDefaultAsync(x => x.Id == productionId, cancellationToken);
+
+        if (production is null)
+            return null;
+
+        return new PublicationEditData
+        {
+            ProductionTitle = production.Title,
+            ProductionPrimaryTopicTitle = production.PrimaryTopic?.Title ?? "",
+            ProductionSecondaryTopicTitle = production.SecondaryTopic?.Title ?? "",
+            ProductionFormatTitle = production.ProductionFormat.Title,
+            ProductionQuantityText = FormatQuantity(production.Quantity, production.ProductionFormat.QuantityUnit)
+        };
+    }
+
     public async Task SaveAsync(
         int? id, DateTime publicationDate, string title, string link, string description,
         int? productionId, int? primaryTopicId, int? secondaryTopicId,
