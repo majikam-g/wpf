@@ -12,6 +12,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private readonly ContentProducersViewModel _contentProducersViewModel;
     private readonly ContentsViewModel _contentsViewModel;
     private readonly ProductionsViewModel _productionsViewModel;
+    private readonly PublicationsViewModel _publicationsViewModel;
     private readonly ProducersViewModel _producersViewModel;
     private readonly SettingsViewModel _settingsViewModel;
     private readonly TopicsViewModel _topicsViewModel;
@@ -42,6 +43,7 @@ public sealed class MainWindowViewModel : ObservableObject
         ContentProducersViewModel contentProducersViewModel,
         ContentsViewModel contentsViewModel,
         ProductionsViewModel productionsViewModel,
+        PublicationsViewModel publicationsViewModel,
         ProducersViewModel producersViewModel,
         SettingsViewModel settingsViewModel,
         TopicsViewModel topicsViewModel)
@@ -50,6 +52,7 @@ public sealed class MainWindowViewModel : ObservableObject
         _contentProducersViewModel = contentProducersViewModel;
         _contentsViewModel = contentsViewModel;
         _productionsViewModel = productionsViewModel;
+        _publicationsViewModel = publicationsViewModel;
         _producersViewModel = producersViewModel;
         _settingsViewModel = settingsViewModel;
         _topicsViewModel = topicsViewModel;
@@ -103,6 +106,7 @@ public sealed class MainWindowViewModel : ObservableObject
             "داشبورد" => _dashboardViewModel,
             "مدیریت محتوا" => _contentsViewModel,
             "تولیدات" => _productionsViewModel,
+            "انتشارها" => _publicationsViewModel,
             "تهیه‌کنندگان محتوا" => _contentProducersViewModel,
             "تولیدکنندگان" => _producersViewModel,
             "تنظیمات" => _settingsViewModel,
