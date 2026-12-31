@@ -158,5 +158,33 @@ public sealed class DatabaseBackupService
 
         if (!string.Equals(result, "ok", StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("فایل انتخاب‌شده یک نسخه پشتیبان سالم SQLite نیست.");
+
+        // بازیابی عادی فقط باید بکاپ ساختار جدید WPF را بپذیرد.
+        using var schemaCommand = connection.CreateCommand();
+        schemaCommand.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='Topics';";
+        if (Convert.ToInt32(schemaCommand.ExecuteScalar()) != 1)
+            throw new InvalidOperationException(
+                "این فایل ساختار دیتابیس جدید WPF را ندارد. برای فایل نرم‌افزار قبلی از گزینه «انتقال دیتابیس نرم‌افزار قبلی» استفاده کنید.");
+
+        foreach (string table in new[] { "Productions", "Contents", "Publications" })
+        {
+            using var columnsCommand = connection.CreateCommand();
+            columnsCommand.CommandText = $"PRAGMA table_info(\\"{table}\\");";
+            using var reader = columnsCommand.ExecuteReader();
+            var columns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            while (reader.Read())
+                columns.Add(reader.GetString(1));
+
+            if (!columns.Contains("PrimaryTopicId") || !columns.Contains("SecondaryTopicId"))
+                throw new InvalidOperationException(
+                    $"ساختار جدول {table} با نسخه فعلی نرم‌افزار سازگار نیست.");
+        }
+
+        using var foreignKeyCommand = connection.CreateCommand();
+        foreignKeyCommand.CommandText = "PRAGMA foreign_key_check;";
+        using var foreignKeyReader = foreignKeyCommand.ExecuteReader();
+        if (foreignKeyReader.Read())
+            throw new InvalidOperationException(
+                $"نسخه پشتیبان دارای رابطه نامعتبر در جدول {foreignKeyReader.GetString(0)} است.");
     }
 }
