@@ -15,9 +15,9 @@ namespace ChanelManagement.Class
 
         public int? ContentId { get; set; }
 
-        public int? MainTopicId { get; set; }
+        public int? PrimaryTopicId { get; set; }
 
-        public int? SubTopicId { get; set; }
+        public int? SecondaryTopicId { get; set; }
 
         public string Title { get; set; } = string.Empty;
 
@@ -50,9 +50,9 @@ namespace ChanelManagement.Class
         // روابط
         public Content? Content { get; set; }
 
-        public MainTopic? MainTopic { get; set; }
+        public Topic? PrimaryTopic { get; set; }
 
-        public SubTopic? SubTopic { get; set; }
+        public Topic? SecondaryTopic { get; set; }
 
         public Producer Producer { get; set; } = null!;
 
