@@ -23,6 +23,11 @@
         <SolidColorBrush x:Key="TextPrimary" Color="#253247"/>
         <SolidColorBrush x:Key="TextSecondary" Color="#8491A5"/>
 
+        <!-- اتصال صفحه تنظیمات -->
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsView/>
+        </DataTemplate>
+
         <!-- اتصال ViewModel داشبورد به رابط کاربری آن -->
         <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
             <views:DashboardView/>
