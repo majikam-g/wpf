@@ -81,7 +81,7 @@ public sealed class SettingsService
                  ((!string.IsNullOrWhiteSpace(settings.ProductionRootPath) &&
                    !string.Equals(settings.ProductionRootPath, productionPath, StringComparison.OrdinalIgnoreCase)) ||
                   (!string.IsNullOrWhiteSpace(settings.ContentRootPath) &&
-                   !string.Equals(settings.ContentRootPath, contentPath, StringComparison.OrdinalIgnoreCase)))
+                   !string.Equals(settings.ContentRootPath, contentPath, StringComparison.OrdinalIgnoreCase))))
         {
             throw new InvalidOperationException("برای تغییر مسیرهای ذخیره‌سازی باید تأیید کاربر دریافت شود.");
         }
