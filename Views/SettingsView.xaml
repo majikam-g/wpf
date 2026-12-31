@@ -1,0 +1,110 @@
+<UserControl x:Class="ChanelManagement.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:ChanelManagement.ViewModels"
+             xmlns:views="clr-namespace:ChanelManagement.Views"
+             FlowDirection="RightToLeft"
+             Background="#F4F6FA">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+        <DataTemplate DataType="{x:Type vm:BranchesViewModel}">
+            <views:BranchesView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProductionFormatsViewModel}">
+            <views:ProductionFormatsView/>
+        </DataTemplate>
+        <Style x:Key="CardBorder" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="6"/>
+        </Style>
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Background" Value="#3478D4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="PathTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="9,6"/>
+            <Setter Property="BorderBrush" Value="#DCE2EA"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid Visibility="{Binding IsHome, Converter={StaticResource BoolToVisibility}}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="10">
+                    <TextBlock Text="تنظیمات عمومی برنامه" FontSize="17" FontWeight="SemiBold" Foreground="#253247" Margin="8,5,8,3"/>
+                    <TextBlock Text="مدیریت مسیرهای ذخیره‌سازی، اطلاعات پایه و پشتیبان‌گیری" FontSize="11" Foreground="#8491A5" Margin="8,0,8,12"/>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="اطلاعات پایه" FontSize="14" FontWeight="SemiBold" Foreground="#253247"/>
+                            <TextBlock Text="مدیریت داده‌های پایه مورد استفاده در ثبت تولیدات" FontSize="11" Foreground="#8491A5" Margin="0,5,0,14"/>
+                            <WrapPanel>
+                                <Button Content="مدیریت شعب" Command="{Binding OpenBranchesCommand}" Style="{StaticResource ActionButton}" Margin="0,0,8,0"/>
+                                <Button Content="مدیریت قالب‌های تولید" Command="{Binding OpenFormatsCommand}" Style="{StaticResource ActionButton}" Background="#EDF4FF" Foreground="#3478D4"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="مسیرهای ذخیره‌سازی" FontSize="14" FontWeight="SemiBold" Foreground="#253247"/>
+                            <TextBlock Text="این مسیرها برای ذخیره فایل‌های جدید محتوا و تولید استفاده می‌شوند. تغییر مسیر، فایل‌های قبلی را منتقل نمی‌کند." FontSize="11" Foreground="#8491A5" TextWrapping="Wrap" Margin="0,5,0,14"/>
+
+                            <TextBlock Text="مسیر اصلی ذخیره تولیدات" FontSize="11" Foreground="#586579" Margin="0,0,0,6"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding ProductionRootPath, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PathTextBox}"/>
+                                <Button Grid.Column="1" Content="انتخاب پوشه" Command="{Binding BrowseProductionCommand}" Margin="8,0,0,0" Padding="12,7"/>
+                            </Grid>
+
+                            <TextBlock Text="مسیر اصلی ذخیره محتوا" FontSize="11" Foreground="#586579" Margin="0,14,0,6"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding ContentRootPath, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PathTextBox}"/>
+                                <Button Grid.Column="1" Content="انتخاب پوشه" Command="{Binding BrowseContentCommand}" Margin="8,0,0,0" Padding="12,7"/>
+                            </Grid>
+                            <Button Content="ذخیره مسیرهای ذخیره‌سازی" Command="{Binding SaveStorageCommand}" Style="{StaticResource ActionButton}" HorizontalAlignment="Left" Margin="0,16,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="پشتیبان‌گیری و بازیابی دیتابیس" FontSize="14" FontWeight="SemiBold" Foreground="#253247"/>
+                            <TextBlock Text="نسخه پشتیبان شامل اطلاعات دیتابیس برنامه است. فایل‌های ذخیره‌شده در پوشه‌های محتوا و تولید در آن قرار نمی‌گیرند." FontSize="11" Foreground="#8491A5" TextWrapping="Wrap" Margin="0,5,0,14"/>
+                            <TextBlock Text="پوشه ذخیره نسخه‌های پشتیبان" FontSize="11" Foreground="#586579" Margin="0,0,0,6"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding BackupFolderPath, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PathTextBox}"/>
+                                <Button Grid.Column="1" Content="انتخاب پوشه" Command="{Binding BrowseBackupCommand}" Margin="8,0,0,0" Padding="12,7"/>
+                            </Grid>
+                            <WrapPanel Margin="0,14,0,0">
+                                <Button Content="ذخیره مسیر پشتیبان" Command="{Binding SaveBackupFolderCommand}" Style="{StaticResource ActionButton}" Margin="0,0,8,0"/>
+                                <Button Content="تهیه نسخه پشتیبان" Command="{Binding CreateBackupCommand}" Padding="15,8" Background="#E8F5EE" Foreground="#16794A" BorderThickness="0" Margin="0,0,8,0"/>
+                                <Button Content="بازیابی نسخه پشتیبان" Command="{Binding RestoreBackupCommand}" Padding="15,8" Background="#FFF1E8" Foreground="#B54708" BorderThickness="0"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="#16794A" TextWrapping="Wrap" Margin="12,4"/>
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="#B42318" TextWrapping="Wrap" Margin="12,4"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <Grid Visibility="{Binding IsHome, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <DockPanel Margin="10,4,10,8">
+                <Button Content="بازگشت به تنظیمات" Command="{Binding BackCommand}" Padding="14,8" Background="#E9EDF3" Foreground="#46546A" BorderThickness="0" DockPanel.Dock="Right"/>
+                <TextBlock Text="مدیریت اطلاعات پایه" FontSize="14" FontWeight="SemiBold" Foreground="#253247" VerticalAlignment="Center" Margin="0,0,12,0"/>
+            </DockPanel>
+            <ContentControl Grid.Row="1" Content="{Binding CurrentSectionViewModel}"/>
+        </Grid>
+    </Grid>
+</UserControl>
