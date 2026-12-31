@@ -29,8 +29,7 @@ namespace ChanelManagement.Class
         public const string Publication = "Publication";
         public const string ContentProducer = "ContentProducer";
         public const string Producer = "Producer";
-        public const string MainTopic = "MainTopic";
-        public const string SubTopic = "SubTopic";
+        public const string Topic = "Topic";
         public const string ProductionFormat = "ProductionFormat";
         public const string Branch = "Branch";
         public const string StorageSettings = "StorageSettings";
