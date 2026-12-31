@@ -17,6 +17,12 @@ public sealed class SettingsService
         _contextFactory = contextFactory;
     }
 
+    public async Task<bool> HasStoredSettingsAsync(CancellationToken cancellationToken = default)
+    {
+        await using var db = await _contextFactory.CreateDbContextAsync(cancellationToken);
+        return await db.AppSettings.AnyAsync(x => x.Id == 1, cancellationToken);
+    }
+
     public async Task<AppSetting> GetAsync(CancellationToken cancellationToken = default)
     {
         await using var db = await _contextFactory.CreateDbContextAsync(cancellationToken);
