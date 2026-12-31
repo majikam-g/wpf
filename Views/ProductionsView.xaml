@@ -153,7 +153,8 @@
                             <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,9,12">
                                 <TextBlock Text="تولیدکننده *" Style="{StaticResource FieldLabel}"/>
                                 <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding Producers}"
-                                          SelectedItem="{Binding SelectedProducer}" DisplayMemberPath="FullName"/>
+                                          SelectedItem="{Binding SelectedProducer}" DisplayMemberPath="FullName"
+                                          IsEnabled="{Binding CanChangeProducer}"/>
                             </StackPanel>
                             <StackPanel Grid.Row="1" Grid.Column="1" Margin="9,0,0,12">
                                 <TextBlock Text="قالب تولید *" Style="{StaticResource FieldLabel}"/>
@@ -168,9 +169,18 @@
                             </StackPanel>
                             <StackPanel Grid.Row="2" Grid.Column="1" Margin="9,0,0,12">
                                 <TextBlock Text="مجموعه (فقط تولید مستقل)" Style="{StaticResource FieldLabel}"/>
-                                <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding Collections}"
-                                          SelectedItem="{Binding SelectedCollection}" DisplayMemberPath="Title"
-                                          IsEnabled="{Binding IsIndependentContent}"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Left" Content="افزودن" Command="{Binding AddCollectionCommand}"
+                                            Padding="10,0" Height="36" Margin="7,0,0,0"
+                                            Background="#EEF3FA" Foreground="#3478D4" BorderThickness="0"
+                                            IsEnabled="{Binding IsIndependentContent}"/>
+                                    <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding Collections}"
+                                              SelectedItem="{Binding SelectedCollection}" DisplayMemberPath="Title"
+                                              IsEnabled="{Binding IsIndependentContent}"/>
+                                </DockPanel>
+                                <TextBox Style="{StaticResource EditorTextBox}" Height="30" Margin="0,5,0,0"
+                                         Text="{Binding NewCollectionTitle, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="نام مجموعه جدید برای افزودن"/>
                             </StackPanel>
 
                             <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,9,12">
