@@ -32,8 +32,7 @@ public sealed class AppDbContext : DbContext
     public DbSet<Publication> Publications => Set<Publication>();
     public DbSet<ContentProducer> ContentProducers => Set<ContentProducer>();
     public DbSet<Producer> Producers => Set<Producer>();
-    public DbSet<MainTopic> MainTopics => Set<MainTopic>();
-    public DbSet<SubTopic> SubTopics => Set<SubTopic>();
+    public DbSet<Topic> Topics => Set<Topic>();
     public DbSet<ProductionFormat> ProductionFormats => Set<ProductionFormat>();
     public DbSet<Branch> Branches => Set<Branch>();
     public DbSet<AppSetting> AppSettings => Set<AppSetting>();
@@ -62,8 +61,7 @@ public sealed class AppDbContext : DbContext
         ConfigurePublications(modelBuilder);
         ConfigureContentProducers(modelBuilder);
         ConfigureProducers(modelBuilder);
-        ConfigureMainTopics(modelBuilder);
-        ConfigureSubTopics(modelBuilder);
+        ConfigureTopics(modelBuilder);
         ConfigureProductionFormats(modelBuilder);
         ConfigureBranches(modelBuilder);
         ConfigureAppSettings(modelBuilder);
@@ -95,15 +93,14 @@ public sealed class AppDbContext : DbContext
                 .HasForeignKey(x => x.ContentProducerId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(x => x.MainTopic)
-                .WithMany(x => x.Contents)
-                .HasForeignKey(x => x.MainTopicId)
+            entity.HasOne(x => x.PrimaryTopic)
+                .WithMany(x => x.PrimaryContents)
+                .HasForeignKey(x => x.PrimaryTopicId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(x => x.SubTopic)
-                .WithMany(x => x.Contents)
-                .HasForeignKey(x => new { x.SubTopicId, x.MainTopicId })
-                .HasPrincipalKey(x => new { x.Id, x.MainTopicId })
+            entity.HasOne(x => x.SecondaryTopic)
+                .WithMany(x => x.SecondaryContents)
+                .HasForeignKey(x => x.SecondaryTopicId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
     }
@@ -139,8 +136,8 @@ public sealed class AppDbContext : DbContext
             entity.Property(x => x.HasNoLogoFile).IsRequired();
 
             entity.HasIndex(x => x.ContentId);
-            entity.HasIndex(x => x.MainTopicId);
-            entity.HasIndex(x => x.SubTopicId);
+            entity.HasIndex(x => x.PrimaryTopicId);
+            entity.HasIndex(x => x.SecondaryTopicId);
             entity.HasIndex(x => x.ProducerId);
 
             entity.HasOne(x => x.Content)
@@ -149,14 +146,14 @@ public sealed class AppDbContext : DbContext
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(x => x.MainTopic)
-                .WithMany()
-                .HasForeignKey(x => x.MainTopicId)
+            entity.HasOne(x => x.PrimaryTopic)
+                .WithMany(x => x.PrimaryProductions)
+                .HasForeignKey(x => x.PrimaryTopicId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(x => x.SubTopic)
-                .WithMany()
-                .HasForeignKey(x => x.SubTopicId)
+            entity.HasOne(x => x.SecondaryTopic)
+                .WithMany(x => x.SecondaryProductions)
+                .HasForeignKey(x => x.SecondaryTopicId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasOne(x => x.Producer)
@@ -210,14 +207,14 @@ public sealed class AppDbContext : DbContext
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(x => x.MainTopic)
+            entity.HasOne(x => x.PrimaryTopic)
                 .WithMany()
-                .HasForeignKey(x => x.MainTopicId)
+                .HasForeignKey(x => x.PrimaryTopicId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(x => x.SubTopic)
+            entity.HasOne(x => x.SecondaryTopic)
                 .WithMany()
-                .HasForeignKey(x => x.SubTopicId)
+                .HasForeignKey(x => x.SecondaryTopicId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasOne(x => x.ProductionFormat)
@@ -268,11 +265,11 @@ public sealed class AppDbContext : DbContext
         });
     }
 
-    private static void ConfigureMainTopics(ModelBuilder modelBuilder)
+    private static void ConfigureTopics(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<MainTopic>(entity =>
+        modelBuilder.Entity<Topic>(entity =>
         {
-            entity.ToTable("MainTopics");
+            entity.ToTable("Topics");
 
             entity.HasKey(x => x.Id);
 
@@ -282,40 +279,7 @@ public sealed class AppDbContext : DbContext
 
             entity.Property(x => x.IsActive).HasDefaultValue(true);
 
-            entity.HasIndex(x => x.Title);
-        });
-    }
-
-    private static void ConfigureSubTopics(ModelBuilder modelBuilder)
-    {
-        modelBuilder.Entity<SubTopic>(entity =>
-        {
-            entity.ToTable("SubTopics");
-
-            entity.HasKey(x => x.Id);
-
-            entity.Property(x => x.Title)
-                .IsRequired()
-                .HasMaxLength(150);
-
-            entity.Property(x => x.IsActive).HasDefaultValue(true);
-
-            entity.HasAlternateKey(x => new
-            {
-                x.Id,
-                x.MainTopicId
-            });
-
-            entity.HasOne(x => x.MainTopic)
-                .WithMany(x => x.SubTopics)
-                .HasForeignKey(x => x.MainTopicId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            entity.HasIndex(x => new
-            {
-                x.MainTopicId,
-                x.Title
-            });
+            entity.HasIndex(x => x.Title).IsUnique();
         });
     }
 
