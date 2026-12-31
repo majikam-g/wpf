@@ -79,6 +79,28 @@ public sealed class ContentService
             .ToListAsync(cancellationToken);
     }
 
+    public async Task<string> GetNextContentCodeAsync(
+        CancellationToken cancellationToken = default)
+    {
+        await using var db = await _contextFactory.CreateDbContextAsync(cancellationToken);
+
+        var settings = await db.AppSettings.AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == 1, cancellationToken)
+            ?? throw new InvalidOperationException("تنظیمات برنامه پیدا نشد.");
+
+        int number = settings.NextContentNumber;
+        string code;
+
+        do
+        {
+            code = "10" + number;
+            number = checked(number + 1);
+        }
+        while (await db.Contents.AsNoTracking().AnyAsync(x => x.Code == code, cancellationToken));
+
+        return code;
+    }
+
     public async Task SaveAsync(
         int? contentId,
         DateTime contentDate,
