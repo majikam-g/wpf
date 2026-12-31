@@ -28,6 +28,11 @@
             <views:DashboardView/>
         </DataTemplate>
 
+        <!-- اتصال ViewModel مدیریت شعب به رابط کاربری -->
+        <DataTemplate DataType="{x:Type vm:BranchesViewModel}">
+            <views:BranchesView/>
+        </DataTemplate>
+
         <!-- استایل دکمه‌های منوی کناری -->
         <Style x:Key="NavigationButtonStyle" TargetType="Button">
             <Setter Property="Height" Value="48"/>
