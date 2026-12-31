@@ -23,6 +23,7 @@ public sealed class ProductionsViewModel : ObservableObject
     private string _productionCode = string.Empty;
     private string _errorMessage = string.Empty;
     private string _editorTitle = "ثبت تولید جدید";
+    private string _newCollectionTitle = string.Empty;
     private DateTime _deliveryDate = DateTime.Today;
     private DateTime? _productionDate;
     private bool _isBasedOnContent;
@@ -65,6 +66,8 @@ public sealed class ProductionsViewModel : ObservableObject
     public string ProductionCode { get => _productionCode; private set => SetProperty(ref _productionCode, value); }
     public string ErrorMessage { get => _errorMessage; private set => SetProperty(ref _errorMessage, value); }
     public string EditorTitle { get => _editorTitle; private set => SetProperty(ref _editorTitle, value); }
+    public string NewCollectionTitle { get => _newCollectionTitle; set => SetProperty(ref _newCollectionTitle, value); }
+    public bool CanChangeProducer => !_editingId.HasValue;
     public DateTime DeliveryDate { get => _deliveryDate; set => SetProperty(ref _deliveryDate, value); }
     public DateTime? ProductionDate { get => _productionDate; set => SetProperty(ref _productionDate, value); }
     public bool IsBasedOnContent
@@ -223,6 +226,7 @@ public sealed class ProductionsViewModel : ObservableObject
         {
             IsBusy = true;
             _editingId = null;
+            OnPropertyChanged(nameof(CanChangeProducer));
             EditorTitle = "ثبت تولید جدید";
             Title = Description = Notes = StoragePath = ErrorMessage = string.Empty;
             ProductionCode = await _service.GetNextCodeAsync();
@@ -254,6 +258,7 @@ public sealed class ProductionsViewModel : ObservableObject
             var item = await _service.GetProductionAsync(id)
                 ?? throw new InvalidOperationException("تولید موردنظر پیدا نشد.");
             _editingId = id;
+            OnPropertyChanged(nameof(CanChangeProducer));
             EditorTitle = "ویرایش تولید";
             ProductionCode = item.Code;
             Title = item.Title;
@@ -377,12 +382,24 @@ public sealed class ProductionsViewModel : ObservableObject
 
     private async Task AddCollectionAsync()
     {
+        if (string.IsNullOrWhiteSpace(NewCollectionTitle))
+        {
+            ErrorMessage = "نام مجموعه را وارد کنید.";
+            return;
+        }
+
         try
         {
-            // نام مجموعه از طریق ورودی متنی صفحه دریافت می‌شود.
-            ErrorMessage = "برای افزودن مجموعه، ابتدا نام آن را در فیلد مجموعه وارد کنید.";
-            await Task.CompletedTask;
+            IsBusy = true;
+            int id = await _service.CreateCollectionAsync(NewCollectionTitle);
+            var collections = await _service.GetCollectionsAsync();
+            Collections.Clear();
+            foreach (var collection in collections) Collections.Add(collection);
+            SelectedCollection = Collections.FirstOrDefault(x => x.Id == id);
+            NewCollectionTitle = string.Empty;
+            ErrorMessage = string.Empty;
         }
         catch (Exception ex) { ErrorMessage = ex.Message; }
+        finally { IsBusy = false; }
     }
 }
