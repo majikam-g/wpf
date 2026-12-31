@@ -33,15 +33,28 @@ public sealed class SettingsService
             Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
             "ProjectManager");
 
-        return settings ?? new AppSetting
+        if (settings is null)
         {
-            Id = 1,
-            ProductionRootPath = Path.Combine(root, "تولیدات"),
-            ContentRootPath = Path.Combine(root, "محتوا"),
-            NextProductionNumber = 1000,
-            NextContentNumber = 1000,
-            NextPublicationNumber = 1000
-        };
+            return new AppSetting
+            {
+                Id = 1,
+                ProductionRootPath = Path.Combine(root, "تولیدات"),
+                ContentRootPath = Path.Combine(root, "محتوا"),
+                NextProductionNumber = 1000,
+                NextContentNumber = 1000,
+                NextPublicationNumber = 1000
+            };
+        }
+
+        // اگر رکورد تنظیمات قدیمی فقط برای مسیر پشتیبان ساخته شده باشد،
+        // مسیرهای اصلی از مقدار پیش‌فرض سازگار با نسخه قبلی پر می‌شوند.
+        if (string.IsNullOrWhiteSpace(settings.ProductionRootPath))
+            settings.ProductionRootPath = Path.Combine(root, "تولیدات");
+
+        if (string.IsNullOrWhiteSpace(settings.ContentRootPath))
+            settings.ContentRootPath = Path.Combine(root, "محتوا");
+
+        return settings;
     }
 
     public async Task SaveStoragePathsAsync(string productionPath, string contentPath,
@@ -65,8 +78,10 @@ public sealed class SettingsService
             db.AppSettings.Add(settings);
         }
         else if (!confirmChange &&
-                 (!string.Equals(settings.ProductionRootPath, productionPath, StringComparison.OrdinalIgnoreCase) ||
-                  !string.Equals(settings.ContentRootPath, contentPath, StringComparison.OrdinalIgnoreCase)))
+                 ((!string.IsNullOrWhiteSpace(settings.ProductionRootPath) &&
+                   !string.Equals(settings.ProductionRootPath, productionPath, StringComparison.OrdinalIgnoreCase)) ||
+                  (!string.IsNullOrWhiteSpace(settings.ContentRootPath) &&
+                   !string.Equals(settings.ContentRootPath, contentPath, StringComparison.OrdinalIgnoreCase)))
         {
             throw new InvalidOperationException("برای تغییر مسیرهای ذخیره‌سازی باید تأیید کاربر دریافت شود.");
         }
@@ -105,7 +120,16 @@ public sealed class SettingsService
 
         if (settings is null)
         {
-            settings = new AppSetting { Id = 1 };
+            string root = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                "ProjectManager");
+
+            settings = new AppSetting
+            {
+                Id = 1,
+                ProductionRootPath = Path.Combine(root, "تولیدات"),
+                ContentRootPath = Path.Combine(root, "محتوا")
+            };
             db.AppSettings.Add(settings);
         }
 
