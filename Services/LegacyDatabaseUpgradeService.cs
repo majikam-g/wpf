@@ -2,6 +2,7 @@ using ChanelManagement.Class;
 using ChanelManagement.Data;
 using Microsoft.Data.Sqlite;
 using System.Data;
+using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -785,7 +786,18 @@ public sealed class LegacyDatabaseUpgradeService
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
         command.CommandText = sql;
-        command.ExecuteNonQuery();
+
+        try
+        {
+            command.ExecuteNonQuery();
+        }
+        catch (SqliteException ex)
+        {
+            // متن دستور ناموفق برای شناسایی دقیق خطای ساختار دیتابیس در پیام خطا درج می‌شود.
+            throw new InvalidOperationException(
+                $"اجرای دستور SQL در تبدیل دیتابیس ناموفق بود.\n\nدستور:\n{sql}\n\nجزئیات SQLite: {ex.Message}",
+                ex);
+        }
     }
 
     private static string Quote(string identifier) => "\"" + identifier.Replace("\"", "\"\"") + "\"";
