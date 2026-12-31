@@ -128,6 +128,6 @@ public sealed class TopicService
             }
         }
 
-        return builder.ToString().Trim();
+        return builder.ToString().Trim().Normalize(NormalizationForm.FormKC).ToUpperInvariant();
     }
 }
