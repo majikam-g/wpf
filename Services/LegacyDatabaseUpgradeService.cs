@@ -20,12 +20,14 @@ public sealed class LegacyDatabaseUpgradeService
         if (!File.Exists(legacyDatabasePath))
             throw new FileNotFoundException("فایل دیتابیس نسخه قدیمی پیدا نشد.", legacyDatabasePath);
 
-        if (string.IsNullOrWhiteSpace(emergencyBackupFolder))
-            throw new InvalidOperationException("ابتدا مسیر پوشه پشتیبان‌گیری را در تنظیمات مشخص کنید.");
-
-        Directory.CreateDirectory(emergencyBackupFolder);
-
         string databasePath = AppDbContext.DatabasePath;
+        bool currentDatabaseExists = File.Exists(databasePath);
+
+        if (currentDatabaseExists && string.IsNullOrWhiteSpace(emergencyBackupFolder))
+            emergencyBackupFolder = Path.GetDirectoryName(legacyDatabasePath) ?? AppDbContext.DatabaseFolder;
+
+        if (!string.IsNullOrWhiteSpace(emergencyBackupFolder))
+            Directory.CreateDirectory(emergencyBackupFolder);
         string databaseFolder = AppDbContext.DatabaseFolder;
         Directory.CreateDirectory(databaseFolder);
 
@@ -48,18 +50,17 @@ public sealed class LegacyDatabaseUpgradeService
 
             if (File.Exists(databasePath))
             {
+                ValidateReplaceableCurrentDatabase(databasePath);
+
                 emergencyPath = Path.Combine(
                     emergencyBackupFolder,
                     $"BeforeLegacyImport_{DateTime.Now:yyyyMMdd_HHmmss_fff}.db");
 
                 CopySqliteDatabase(databasePath, emergencyPath);
 
-                // فقط دیتابیس قدیمی یا دیتابیس خالی قابل جایگزینی است.
-                if (HasTable(databasePath, "Topics"))
-                    throw new InvalidOperationException(
-                        "دیتابیس فعلی قبلاً به ساختار جدید تبدیل شده است؛ برای جلوگیری از حذف اطلاعات جدید، انتقال اولیه مجاز نیست.");
-
                 rollbackPath = databasePath + $".rollback_{Guid.NewGuid():N}";
+                MoveIfExists(databasePath + "-wal", rollbackPath + "-wal");
+                MoveIfExists(databasePath + "-shm", rollbackPath + "-shm");
                 File.Move(databasePath, rollbackPath);
             }
 
@@ -68,16 +69,25 @@ public sealed class LegacyDatabaseUpgradeService
                 File.Move(stagedPath, databasePath);
                 SqliteConnection.ClearAllPools();
 
-                if (rollbackPath is not null && File.Exists(rollbackPath))
-                    File.Delete(rollbackPath);
+                if (rollbackPath is not null)
+                {
+                    DeleteIfExists(rollbackPath);
+                    DeleteIfExists(rollbackPath + "-wal");
+                    DeleteIfExists(rollbackPath + "-shm");
+                }
             }
             catch
             {
-                if (File.Exists(databasePath))
-                    File.Delete(databasePath);
+                DeleteIfExists(databasePath);
+                DeleteIfExists(databasePath + "-wal");
+                DeleteIfExists(databasePath + "-shm");
 
                 if (rollbackPath is not null && File.Exists(rollbackPath))
+                {
                     File.Move(rollbackPath, databasePath);
+                    MoveIfExists(rollbackPath + "-wal", databasePath + "-wal");
+                    MoveIfExists(rollbackPath + "-shm", databasePath + "-shm");
+                }
 
                 throw;
             }
@@ -91,6 +101,55 @@ public sealed class LegacyDatabaseUpgradeService
             DeleteIfExists(stagedPath + "-wal");
             DeleteIfExists(stagedPath + "-shm");
         }
+    }
+
+
+    public static bool IsLegacyDatabase(string path)
+    {
+        if (!File.Exists(path))
+            return false;
+
+        try
+        {
+            using var connection = OpenReadOnly(path);
+            return TableExists(connection, "MainTopics")
+                && TableExists(connection, "SubTopics")
+                && !TableExists(connection, "Topics");
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private static void ValidateReplaceableCurrentDatabase(string path)
+    {
+        using var connection = OpenReadOnly(path);
+        if (TableExists(connection, "Topics"))
+            throw new InvalidOperationException(
+                "دیتابیس فعلی قبلاً به ساختار جدید تبدیل شده است؛ برای جلوگیری از حذف اطلاعات جدید، انتقال اولیه مجاز نیست.");
+
+        bool hasLegacyTables = TableExists(connection, "MainTopics")
+            && TableExists(connection, "SubTopics");
+
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT COUNT(*) FROM sqlite_master
+            WHERE type='table'
+              AND name NOT LIKE 'sqlite_%'
+              AND name NOT IN ('MainTopics','SubTopics');
+            """;
+        long otherTables = Convert.ToInt64(command.ExecuteScalar());
+
+        if (!hasLegacyTables && otherTables > 0)
+            throw new InvalidOperationException(
+                "ساختار دیتابیس فعلی نه خالی است و نه نسخه قدیمی شناخته‌شده؛ جایگزینی برای جلوگیری از حذف اطلاعات متوقف شد.");
+    }
+
+    private static void MoveIfExists(string source, string destination)
+    {
+        if (File.Exists(source))
+            File.Move(source, destination);
     }
 
     private static void ConvertLegacySchema(string path)
