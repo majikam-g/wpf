@@ -93,7 +93,7 @@ public sealed class ContentsViewModel : ObservableObject
         set
         {
             if (SetProperty(ref _selectedProducer, value))
-                UpdateStoragePathPreview();
+                _ = UpdateStoragePathPreviewAsync();
         }
     }
 
@@ -260,7 +260,7 @@ public sealed class ContentsViewModel : ObservableObject
             RefreshTopicCollections();
             EditorTitle = contentId.HasValue ? "ویرایش محتوا" : "ثبت محتوای جدید";
             IsEditorVisible = true;
-            UpdateStoragePathPreview(content?.StoragePath);
+            await UpdateStoragePathPreviewAsync(content?.StoragePath);
         }
         catch (Exception ex)
         {
@@ -303,30 +303,31 @@ public sealed class ContentsViewModel : ObservableObject
         }
     }
 
-    private void UpdateStoragePathPreview(string? existingPath = null)
+    private async Task UpdateStoragePathPreviewAsync(string? existingPath = null)
     {
         if (_editingContentId.HasValue &&
-            !string.IsNullOrWhiteSpace(existingPath) &&
-            SelectedProducer is not null)
+            !string.IsNullOrWhiteSpace(existingPath))
         {
             StoragePath = existingPath;
             return;
         }
 
-        if (SelectedProducer is null)
+        if (SelectedProducer is null || string.IsNullOrWhiteSpace(ContentCode))
         {
             StoragePath = string.Empty;
             return;
         }
 
-        string producerFolder = SelectedProducer.FolderPath;
-        if (string.IsNullOrWhiteSpace(producerFolder))
+        try
         {
-            StoragePath = "مسیر پس از ذخیره محاسبه می‌شود.";
-            return;
+            // مسیر پیش‌نمایش دقیقاً با همان تنظیمات و قواعد زمان ذخیره ساخته می‌شود.
+            StoragePath = await _contentService.GetStoragePathAsync(SelectedProducer.Id, ContentCode);
         }
-
-        StoragePath = Path.Combine(producerFolder, ContentCode);
+        catch (Exception ex)
+        {
+            StoragePath = string.Empty;
+            ErrorMessage = ex.Message;
+        }
     }
 
     private async Task SaveAsync()
