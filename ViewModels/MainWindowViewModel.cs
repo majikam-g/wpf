@@ -12,6 +12,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private readonly ContentProducersViewModel _contentProducersViewModel;
     private readonly ProducersViewModel _producersViewModel;
     private readonly SettingsViewModel _settingsViewModel;
+    private readonly TopicsViewModel _topicsViewModel;
 
     private NavigationItem? _selectedItem;
     private object? _currentPageViewModel;
@@ -38,12 +39,14 @@ public sealed class MainWindowViewModel : ObservableObject
         DashboardViewModel dashboardViewModel,
         ContentProducersViewModel contentProducersViewModel,
         ProducersViewModel producersViewModel,
-        SettingsViewModel settingsViewModel)
+        SettingsViewModel settingsViewModel,
+        TopicsViewModel topicsViewModel)
     {
         _dashboardViewModel = dashboardViewModel;
         _contentProducersViewModel = contentProducersViewModel;
         _producersViewModel = producersViewModel;
         _settingsViewModel = settingsViewModel;
+        _topicsViewModel = topicsViewModel;
 
         NavigationItems = new ObservableCollection<NavigationItem>
         {
@@ -53,7 +56,7 @@ public sealed class MainWindowViewModel : ObservableObject
             new("انتشارها", "مدیریت اطلاعات انتشار محتواها", "◈"),
             new("تهیه‌کنندگان محتوا", "مدیریت ارتباط محتواها با تهیه‌کنندگان", "▣"),
             new("تولیدکنندگان", "مدیریت اطلاعات تولیدکنندگان", "♙"),
-            new("موضوعات", "مدیریت موضوعات اصلی و فرعی", "☷"),
+            new("موضوعات", "مدیریت فهرست یکپارچه موضوعات", "☷"),
             new("تنظیمات", "تنظیم مسیرها، اطلاعات پایه و پشتیبان‌گیری", "⚙"),
             new("گزارش‌ها", "مشاهده و تهیه گزارش‌های برنامه", "▥")
         };
@@ -80,6 +83,7 @@ public sealed class MainWindowViewModel : ObservableObject
             "تهیه‌کنندگان محتوا" => _contentProducersViewModel,
             "تولیدکنندگان" => _producersViewModel,
             "تنظیمات" => _settingsViewModel,
+            "موضوعات" => _topicsViewModel,
             _ => null
         };
 
