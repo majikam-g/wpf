@@ -21,6 +21,7 @@ public sealed class ContentProducersViewModel : ObservableObject
     private int _pageSize = 10;
     private int _totalCount;
     private int _totalPages;
+    private bool _reloadRequested;
     private string _errorMessage = string.Empty;
     private string _editorTitle = "افزودن تهیه‌کننده محتوا";
 
@@ -157,7 +158,10 @@ public sealed class ContentProducersViewModel : ObservableObject
     private async Task LoadAsync()
     {
         if (IsBusy)
+        {
+            _reloadRequested = true;
             return;
+        }
 
         try
         {
@@ -202,6 +206,12 @@ public sealed class ContentProducersViewModel : ObservableObject
         {
             IsBusy = false;
             UpdatePagingCommands();
+
+            if (_reloadRequested)
+            {
+                _reloadRequested = false;
+                _ = LoadAsync();
+            }
         }
     }
 
