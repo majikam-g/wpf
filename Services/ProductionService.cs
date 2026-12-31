@@ -174,6 +174,9 @@ public sealed class ProductionService
         if (title.Length == 0) throw new ArgumentException("عنوان تولید را وارد کنید.");
         if (title.Length > 300) throw new ArgumentException("عنوان تولید نباید بیشتر از ۳۰۰ نویسه باشد.");
         if (quantity < 0) throw new ArgumentException("مقدار تولید نمی‌تواند منفی باشد.");
+        if (productionDate.HasValue &&
+            DateOnly.FromDateTime(deliveryDate) > DateOnly.FromDateTime(productionDate.Value))
+            throw new ArgumentException("تاریخ تحویل به تولیدکننده نباید بعد از تاریخ تولید باشد.");
         if (contentId.HasValue && collectionId.HasValue)
             throw new InvalidOperationException("تولید مبتنی بر محتوا نمی‌تواند هم‌زمان عضو یک مجموعه مستقل باشد.");
         if (primaryTopicId <= 0) throw new InvalidOperationException("موضوع اول را انتخاب کنید.");
