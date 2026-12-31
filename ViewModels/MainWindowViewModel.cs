@@ -71,6 +71,9 @@ public sealed class MainWindowViewModel : ObservableObject
     {
         SelectedItem = item;
 
+        if (item.Title == "تنظیمات")
+            _settingsViewModel.ShowHome();
+
         CurrentPageViewModel = item.Title switch
         {
             "داشبورد" => _dashboardViewModel,
