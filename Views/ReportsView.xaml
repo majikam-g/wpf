@@ -58,7 +58,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource CardBorder}"
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceBackground}" BorderBrush="{StaticResource CardBorder}"
                 BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,12">
             <StackPanel>
                 <TextBlock Text="گزارش‌ها" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
@@ -67,7 +67,7 @@
             </StackPanel>
         </Border>
 
-        <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource CardBorder}"
+        <Border Grid.Row="1" Background="{DynamicResource SurfaceBackground}" BorderBrush="{StaticResource CardBorder}"
                 BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,12">
             <ScrollViewer VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled"
@@ -150,7 +150,7 @@
             </ScrollViewer>
         </Border>
 
-        <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource CardBorder}"
+        <Border Grid.Row="2" Background="{DynamicResource SurfaceBackground}" BorderBrush="{StaticResource CardBorder}"
                 BorderThickness="1" CornerRadius="12" Padding="12">
             <Grid>
                 <Grid.RowDefinitions>
