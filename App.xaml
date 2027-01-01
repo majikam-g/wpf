@@ -4,8 +4,8 @@
              ShutdownMode="OnMainWindowClose">
 
     <Application.Resources>
-        <!-- فونت پیش‌فرض از فایل تعبیه‌شده در پوشه Fonts بارگذاری می‌شود. -->
-        <FontFamily x:Key="AppFontFamily">./Fonts/#Shabnam Light FD</FontFamily>
+        <!-- فونت پیش‌فرض از Resource اسمبلی اصلی بارگذاری می‌شود. -->
+        <FontFamily x:Key="AppFontFamily">pack://application:,,,/ChanelManagement;component/Fonts/#Shabnam Light FD</FontFamily>
         <SolidColorBrush x:Key="SidebarBackground" Color="#1C2A3E"/>
         <SolidColorBrush x:Key="PrimaryColor" Color="#3478D4"/>
         <SolidColorBrush x:Key="PageBackground" Color="#F4F6FA"/>
