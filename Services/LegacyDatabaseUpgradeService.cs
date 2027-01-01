@@ -762,7 +762,8 @@ public sealed class LegacyDatabaseUpgradeService
         using var destination = new SqliteConnection(new SqliteConnectionStringBuilder
         {
             DataSource = destinationPath,
-            Mode = SqliteOpenMode.ReadWriteCreate
+            Mode = SqliteOpenMode.ReadWriteCreate,
+            Pooling = false
         }.ToString());
         source.Open();
         destination.Open();
@@ -775,7 +776,8 @@ public sealed class LegacyDatabaseUpgradeService
         {
             DataSource = path,
             Mode = SqliteOpenMode.ReadOnly,
-            ForeignKeys = true
+            ForeignKeys = true,
+            Pooling = false
         }.ToString());
         connection.Open();
         return connection;
@@ -787,7 +789,8 @@ public sealed class LegacyDatabaseUpgradeService
         {
             DataSource = path,
             Mode = SqliteOpenMode.ReadWrite,
-            ForeignKeys = false
+            ForeignKeys = false,
+            Pooling = false
         }.ToString());
         connection.Open();
         return connection;
