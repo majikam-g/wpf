@@ -141,13 +141,13 @@
                         </StackPanel.Style>
 
                     <TextBlock Text="مدیریت کانال"
-                               FontSize="19"
+                               FontSize="14"
                                FontWeight="Bold"
                                Foreground="White"
                                HorizontalAlignment="Center"/>
 
                     <TextBlock Text="سیستم مدیریت محتوا و تولیدات"
-                               FontSize="10"
+                               FontSize="12"
                                Margin="0,8,0,0"
                                Foreground="#AAB6C8"
                                HorizontalAlignment="Center"/>
@@ -222,7 +222,7 @@
                 <TextBlock Grid.Row="3"
                            Text="نسخه 1.0.0"
                            Foreground="#8491A5"
-                           FontSize="10"
+                           FontSize="12"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center">
                     <TextBlock.Style>
