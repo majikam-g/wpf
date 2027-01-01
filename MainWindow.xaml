@@ -17,13 +17,6 @@
 
     <Window.Resources>
 
-        <!-- رنگ‌های اصلی رابط کاربری -->
-        <SolidColorBrush x:Key="SidebarBackground" Color="#1C2A3E"/>
-        <SolidColorBrush x:Key="PrimaryColor" Color="#3478D4"/>
-        <SolidColorBrush x:Key="PageBackground" Color="#F4F6FA"/>
-        <SolidColorBrush x:Key="TextPrimary" Color="#253247"/>
-        <SolidColorBrush x:Key="TextSecondary" Color="#8491A5"/>
-
         <DataTemplate DataType="{x:Type vm:ContentsViewModel}">
             <views:ContentsView/>
         </DataTemplate>
@@ -136,6 +129,16 @@
                 <!-- عنوان برنامه -->
                 <Grid Grid.Row="0">
                     <StackPanel x:Name="SidebarBrand" VerticalAlignment="Center">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Visible"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsSidebarCollapsed}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
 
                     <TextBlock Text="مدیریت کانال"
                                FontSize="19"
@@ -191,7 +194,7 @@
                                     <!-- عنوان گزینه منو -->
                                     <TextBlock Grid.Column="1"
                                                Text="{Binding Title}"
-                                               FontSize="13"
+                                               FontSize="12"
                                                VerticalAlignment="Center"
                                                Foreground="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}">
                                         <TextBlock.Style>
@@ -221,7 +224,18 @@
                            Foreground="#8491A5"
                            FontSize="10"
                            HorizontalAlignment="Center"
-                           VerticalAlignment="Center"/>
+                           VerticalAlignment="Center">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsSidebarCollapsed}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
 
             </Grid>
 
@@ -251,7 +265,7 @@
                                    Foreground="{DynamicResource TextPrimary}"/>
 
                         <TextBlock Text="{Binding CurrentPageDescription}"
-                                   FontSize="11"
+                                   FontSize="12"
                                    Margin="0,5,0,0"
                                    Foreground="{DynamicResource TextSecondary}"/>
 
