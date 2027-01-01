@@ -171,48 +171,47 @@
 
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-
-                            <Button Style="{StaticResource NavigationButtonStyle}"
-                                    Command="{Binding DataContext.NavigateCommand,
-                                    RelativeSource={RelativeSource AncestorType=Window}}"
-                                    CommandParameter="{Binding}" ToolTip="{Binding Title}">
-
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="38"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-
-                                    <!-- نماد گزینه منو -->
-                                    <TextBlock Grid.Column="0"
-                                               Text="{Binding Symbol}"
-                                               FontSize="18"
-                                               Foreground="#AFC6E8"
-                                               VerticalAlignment="Center"
-                                               HorizontalAlignment="Center"/>
-
-                                    <!-- عنوان گزینه منو -->
-                                    <TextBlock Grid.Column="1"
-                                               Text="{Binding Title}"
-                                               FontSize="12"
-                                               VerticalAlignment="Center"
-                                               Foreground="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="Visibility" Value="Visible"/>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding DataContext.IsSidebarCollapsed, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
-                                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
-
-                                </Grid>
-
-                            </Button>
-
+                            <StackPanel>
+                                <Button Style="{StaticResource NavigationButtonStyle}"
+                                        Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        CommandParameter="{Binding}" ToolTip="{Binding Title}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="38"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Symbol}" FontSize="18"
+                                                   Foreground="#AFC6E8" VerticalAlignment="Center"
+                                                   HorizontalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Title}" FontSize="12"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding DataContext.IsSidebarCollapsed, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </Button>
+                                <Border Height="1" Background="#35465E" Margin="4,7,4,9">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsGroupEnd}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                </Border>
+                            </StackPanel>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
 
@@ -255,26 +254,39 @@
                     BorderBrush="{DynamicResource HeaderBorder}"
                     BorderThickness="0,0,0,1">
 
-                <Grid Margin="28,0">
-
-                    <StackPanel VerticalAlignment="Center">
-
-                        <TextBlock Text="{Binding CurrentPageTitle}"
-                                   FontSize="14"
-                                   FontWeight="SemiBold"
+                <Grid Margin="28,0" FlowDirection="LeftToRight">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="42"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="{Binding ThemeButtonText}"
+                            Command="{Binding ToggleThemeCommand}" Width="38" Height="38"
+                            HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="19"
+                            Foreground="{DynamicResource TextPrimary}"
+                            Background="{DynamicResource PageBackground}" BorderThickness="0"
+                            Cursor="Hand" ToolTip="تغییر تم روشن و تیره">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="ThemeButtonBorder" Background="{TemplateBinding Background}" CornerRadius="19">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="ThemeButtonBorder" Property="Background" Value="{DynamicResource HeaderBorder}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="ThemeButtonBorder" Property="Opacity" Value="0.7"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" FlowDirection="RightToLeft">
+                        <TextBlock Text="{Binding CurrentPageTitle}" FontSize="14" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextPrimary}"/>
-
-                        <TextBlock Text="{Binding CurrentPageDescription}"
-                                   FontSize="12"
-                                   Margin="0,5,0,0"
+                        <TextBlock Text="{Binding CurrentPageDescription}" FontSize="12" Margin="0,5,0,0"
                                    Foreground="{DynamicResource TextSecondary}"/>
-
                     </StackPanel>
-                    <Button Content="{Binding ThemeButtonText}" Command="{Binding ToggleThemeCommand}"
-                            HorizontalAlignment="Left" VerticalAlignment="Center" Width="42" Height="42"
-                            FontSize="20" Background="Transparent" Foreground="{DynamicResource TextPrimary}"
-                            BorderBrush="{DynamicResource HeaderBorder}" BorderThickness="1"
-                            Cursor="Hand" ToolTip="تغییر تم روشن و تیره"/>
                 </Grid>
 
             </Border>
