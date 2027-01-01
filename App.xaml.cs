@@ -38,6 +38,7 @@ public partial class App : Application
                     services.AddTransient<PublicationService>();
                     services.AddTransient<ProducerService>();
                     services.AddTransient<SettingsService>();
+                    services.AddSingleton<UserPreferencesService>();
                     services.AddTransient<DatabaseBackupService>();
                     services.AddTransient<LegacyDatabaseUpgradeService>();
                     services.AddTransient<TopicService>();
@@ -62,6 +63,10 @@ public partial class App : Application
                 .Build();
 
             await _host.StartAsync();
+
+            var userPreferences = _host.Services.GetRequiredService<UserPreferencesService>();
+            userPreferences.Load();
+            userPreferences.ApplyAppearance();
 
             var databaseService =
                 _host.Services.GetRequiredService<DatabaseConnectionService>();
