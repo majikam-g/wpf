@@ -58,9 +58,9 @@
                     Visibility="{Binding IsEditorVisible, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel>
                     <TextBlock Text="{Binding EditorTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,16"/>
-                    <TextBlock Text="عنوان قالب" Foreground="#586579" Margin="0,0,0,6"/>
+                    <TextBlock Text="عنوان قالب" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,6"/>
                     <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"/>
-                    <TextBlock Text="واحد مقدار" Foreground="#586579" Margin="0,14,0,6"/>
+                    <TextBlock Text="واحد مقدار" Foreground="{DynamicResource TextSecondary}" Margin="0,14,0,6"/>
                     <ComboBox SelectedValue="{Binding QuantityUnit}" SelectedValuePath="Tag" Height="36">
                         <ComboBoxItem Content="تعدادی" Tag="Count"/>
                         <ComboBoxItem Content="مدت‌زمان" Tag="Minute"/>
