@@ -68,7 +68,7 @@ public sealed class ReportsViewModel : ObservableObject
     public DateTime? FromDate { get => _fromDate; set => SetProperty(ref _fromDate, value); }
     public DateTime? ToDate { get => _toDate; set => SetProperty(ref _toDate, value); }
     public bool OnlySupplied { get => _onlySupplied; set { if (SetProperty(ref _onlySupplied, value)) { OnPropertyChanged(nameof(IsProducerFilterEnabled)); OnPropertyChanged(nameof(IsBranchFilterEnabled)); } } }
-    public bool UseProductionDate { get => _useProductionDate; set => SetProperty(ref _useProductionDate, value); }
+    public bool UseProductionDate { get => _useProductionDate; set { if (SetProperty(ref _useProductionDate, value)) OnPropertyChanged(nameof(UseDeliveryDate)); } }\n    public bool UseDeliveryDate { get => !_useProductionDate; set { if (value) UseProductionDate = false; } }
     public bool IsBusy { get => _isBusy; private set => SetProperty(ref _isBusy, value); }
     public string ErrorMessage { get => _errorMessage; private set => SetProperty(ref _errorMessage, value); }
     public string ReportTitle { get => _reportTitle; private set => SetProperty(ref _reportTitle, value); }
