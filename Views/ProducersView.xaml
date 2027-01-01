@@ -6,7 +6,7 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
         <Style x:Key="CardStyle" TargetType="Border">
-            <Setter Property="Background" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBackground}"/>
             <Setter Property="CornerRadius" Value="12"/>
             <Setter Property="Padding" Value="18"/>
         </Style>
@@ -90,9 +90,9 @@
                 <StackPanel>
                     <TextBlock Text="{Binding EditorTitle}" FontSize="14" FontWeight="SemiBold"
                                Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,18"/>
-                    <TextBlock Text="نام تولیدکننده" FontSize="12" Foreground="#586579" Margin="0,0,0,7"/>
+                    <TextBlock Text="نام تولیدکننده" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,7"/>
                     <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}"/>
-                    <TextBlock Text="مسیر پوشه (نمایشی)" FontSize="12" Foreground="#586579" Margin="0,14,0,7"/>
+                    <TextBlock Text="مسیر پوشه (نمایشی)" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,14,0,7"/>
                     <TextBox Text="{Binding FolderPath, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
                              Height="58" VerticalContentAlignment="Top"/>
                     <CheckBox Content="تولیدکننده فعال است" IsChecked="{Binding IsActive}"
