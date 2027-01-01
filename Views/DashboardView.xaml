@@ -8,7 +8,7 @@
 
         <!-- استایل عمومی کارت‌های داشبورد -->
         <Style x:Key="DashboardCardStyle" TargetType="Border">
-            <Setter Property="Background" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBackground}"/>
             <Setter Property="CornerRadius" Value="12"/>
             <Setter Property="Padding" Value="20"/>
             <Setter Property="Margin" Value="7"/>
