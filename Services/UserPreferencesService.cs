@@ -66,10 +66,10 @@ public sealed class UserPreferencesService
     {
         string familyName = NormalizeFontName(FontName);
 
-        // فونت‌ها به‌صورت Resource در پوشه Fonts همین اسمبلی قرار دارند.
-        // مسیر کامل Pack URI مانع تفسیر نادرست مسیر نسبی فونت می‌شود.
+        // مسیر نسبی به Resource اسمبلی است؛ نام خانواده باید با نام داخلی TTF تطابق داشته باشد.
         var fontFamily = new FontFamily(
-            $"pack://application:,,,/Fonts/#{familyName}");
+            new Uri("pack://application:,,,/", UriKind.Absolute),
+            $"./Fonts/#{familyName}");
 
         Application.Current.Resources["AppFontFamily"] = fontFamily;
         FontName = familyName;
