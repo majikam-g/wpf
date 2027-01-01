@@ -45,7 +45,7 @@
             <StackPanel>
                 <TextBlock Text="مدیریت انتشارها" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
                 <TextBlock Text="ثبت، مشاهده و ویرایش اطلاعات انتشار محتواها و آثار تأمینی"
-                           FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0"/>
+                           FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0"/>
             </StackPanel>
         </DockPanel>
 
@@ -96,7 +96,7 @@
         </Border>
 
         <TextBlock Grid.Row="2" Text="{Binding ErrorMessage}" Foreground="#C0392B"
-                   FontSize="11" TextWrapping="Wrap" Margin="7,8,7,0"/>
+                   FontSize="12" TextWrapping="Wrap" Margin="7,8,7,0"/>
 
         <Border Panel.ZIndex="5" Grid.RowSpan="3" Background="#990F1B2D" CornerRadius="12"
                 Visibility="{Binding IsEditorVisible, Converter={StaticResource BoolToVisibility}}">
@@ -107,7 +107,7 @@
                         <DockPanel Margin="0,0,0,16">
                             <TextBlock Text="{Binding PublicationCode}" DockPanel.Dock="Left"
                                        Foreground="#3478D4" FontSize="12" VerticalAlignment="Center"/>
-                            <TextBlock Text="{Binding EditorTitle}" FontSize="17" FontWeight="SemiBold"
+                            <TextBlock Text="{Binding EditorTitle}" FontSize="14" FontWeight="SemiBold"
                                        Foreground="{DynamicResource TextPrimary}"/>
                         </DockPanel>
 
@@ -237,7 +237,7 @@
                                  AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                                  MaxLength="2000"/>
                         <TextBlock Text="{Binding ErrorMessage}" Foreground="#C0392B"
-                                   TextWrapping="Wrap" FontSize="11" Margin="0,12,0,8"/>
+                                   TextWrapping="Wrap" FontSize="12" Margin="0,12,0,8"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,8,0,0">
                             <Button Content="ذخیره" Style="{StaticResource ActionButton}"
                                     Command="{Binding SaveCommand}" MinWidth="110"/>
