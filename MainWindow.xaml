@@ -64,8 +64,8 @@
 
         <!-- استایل دکمه‌های منوی کناری -->
         <Style x:Key="NavigationButtonStyle" TargetType="Button">
-            <Setter Property="Height" Value="48"/>
-            <Setter Property="Margin" Value="0,3"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Margin" Value="0,2"/>
             <Setter Property="Padding" Value="12,0"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="#D5DCE7"/>
@@ -120,10 +120,10 @@
             <Grid Margin="16">
 
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="90"/>
+                    <RowDefinition Height="78"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
-                    <RowDefinition Height="45"/>
+                    <RowDefinition Height="34"/>
                 </Grid.RowDefinitions>
 
                 <!-- عنوان برنامه -->
@@ -166,8 +166,11 @@
                         Margin="0,0,0,14"/>
 
                 <!-- گزینه‌های منو -->
-                <ItemsControl Grid.Row="2"
-                              ItemsSource="{Binding NavigationItems}">
+                <ScrollViewer Grid.Row="2"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              CanContentScroll="False">
+                    <ItemsControl ItemsSource="{Binding NavigationItems}">
 
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -199,7 +202,7 @@
                                         </TextBlock>
                                     </Grid>
                                 </Button>
-                                <Border Height="1" Background="#35465E" Margin="4,7,4,9">
+                                <Border Height="1" Background="#35465E" Margin="4,4,4,6">
                                     <Border.Style>
                                         <Style TargetType="Border">
                                             <Setter Property="Visibility" Value="Collapsed"/>
@@ -215,7 +218,8 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
 
-                </ItemsControl>
+                    </ItemsControl>
+                </ScrollViewer>
 
                 <!-- نسخه برنامه -->
                 <TextBlock Grid.Row="3"
