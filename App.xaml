@@ -4,7 +4,7 @@
              ShutdownMode="OnMainWindowClose">
 
     <Application.Resources>
-        <FontFamily x:Key="AppFontFamily">pack://application:,,,/Fonts/#Shabnam</FontFamily>
+        <FontFamily x:Key="AppFontFamily">pack://application:,,,/Fonts/#Shabnam Light FD</FontFamily>
         <SolidColorBrush x:Key="SidebarBackground" Color="#1C2A3E"/>
         <SolidColorBrush x:Key="PrimaryColor" Color="#3478D4"/>
         <SolidColorBrush x:Key="PageBackground" Color="#F4F6FA"/>
