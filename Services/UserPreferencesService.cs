@@ -65,11 +65,14 @@ public sealed class UserPreferencesService
 
     public void ApplyFont()
     {
+        // نام خانواده در جدول داخلی فونت شبنم «Shabnam» است؛ Light-FD نام فایل/سبک آن است.
+        // فونت یکان نیز با نام خانواده «B Yekan» در فایل TTF ثبت شده است.
         string fontUri = FontName == "BYekan"
             ? "pack://application:,,,/Fonts/#B Yekan"
-            : "pack://application:,,,/Fonts/#Shabnam Light FD";
+            : "pack://application:,,,/Fonts/#Shabnam";
 
-        Application.Current.Resources["AppFontFamily"] = new FontFamily(fontUri);
+        var fontFamily = new FontFamily(fontUri);
+        Application.Current.Resources["AppFontFamily"] = fontFamily;
     }
 
     public void ApplyTheme()
