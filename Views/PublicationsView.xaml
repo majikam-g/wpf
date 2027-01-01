@@ -1,7 +1,7 @@
 <UserControl x:Class="ChanelManagement.Views.PublicationsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             FlowDirection="RightToLeft" Background="#F4F6FA">
+             FlowDirection="RightToLeft" Background="{DynamicResource PageBackground}">
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
         <Style x:Key="ActionButton" TargetType="Button">
@@ -43,13 +43,13 @@
             <Button Content="+ ثبت انتشار جدید" DockPanel.Dock="Left"
                     Style="{StaticResource ActionButton}" Command="{Binding AddCommand}"/>
             <StackPanel>
-                <TextBlock Text="مدیریت انتشارها" FontSize="16" FontWeight="SemiBold" Foreground="#253247"/>
+                <TextBlock Text="مدیریت انتشارها" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
                 <TextBlock Text="ثبت، مشاهده و ویرایش اطلاعات انتشار محتواها و آثار تأمینی"
-                           FontSize="11" Foreground="#8491A5" Margin="0,5,0,0"/>
+                           FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0"/>
             </StackPanel>
         </DockPanel>
 
-        <Border Grid.Row="1" Background="White" CornerRadius="12" Padding="16" Margin="5">
+        <Border Grid.Row="1" Background="{DynamicResource SurfaceBackground}" CornerRadius="12" Padding="16" Margin="5">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -61,7 +61,7 @@
                             Command="{Binding RefreshCommand}" Background="#EEF3FA"
                             Foreground="#3478D4" BorderThickness="0"/>
                     <TextBlock Text="فهرست انتشارها" FontSize="14" FontWeight="SemiBold"
-                               Foreground="#253247" VerticalAlignment="Center"/>
+                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                 </DockPanel>
                 <TextBox Grid.Row="1" Height="36" Padding="10,7" Margin="0,12,0,12"
                          BorderBrush="#E1E7EF" Background="#FAFBFD"
@@ -71,7 +71,7 @@
                           AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
                           CanUserDeleteRows="False" SelectionMode="Single" HeadersVisibility="Column"
                           GridLinesVisibility="Horizontal" BorderThickness="0" RowHeight="40"
-                          Background="White" MouseDoubleClick="PublicationsGrid_MouseDoubleClick">
+                          Background="{DynamicResource SurfaceBackground}" MouseDoubleClick="PublicationsGrid_MouseDoubleClick">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="کد" Binding="{Binding Code}" Width="75"/>
                         <DataGridTextColumn Header="تاریخ انتشار" Binding="{Binding PublicationDate}" Width="105"/>
@@ -101,14 +101,14 @@
         <Border Panel.ZIndex="5" Grid.RowSpan="3" Background="#990F1B2D" CornerRadius="12"
                 Visibility="{Binding IsEditorVisible, Converter={StaticResource BoolToVisibility}}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <Border Width="850" MaxWidth="1000" Background="White" CornerRadius="14"
+                <Border Width="850" MaxWidth="1000" Background="{DynamicResource SurfaceBackground}" CornerRadius="14"
                         Padding="22" Margin="18" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <StackPanel>
                         <DockPanel Margin="0,0,0,16">
                             <TextBlock Text="{Binding PublicationCode}" DockPanel.Dock="Left"
                                        Foreground="#3478D4" FontSize="12" VerticalAlignment="Center"/>
                             <TextBlock Text="{Binding EditorTitle}" FontSize="17" FontWeight="SemiBold"
-                                       Foreground="#253247"/>
+                                       Foreground="{DynamicResource TextPrimary}"/>
                         </DockPanel>
 
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
@@ -156,25 +156,25 @@
                                     </Grid.RowDefinitions>
                                     <StackPanel Margin="8">
                                         <TextBlock Text="عنوان تولید" Style="{StaticResource FieldLabel}"/>
-                                        <TextBlock Text="{Binding ProductionTitle}" Foreground="#253247"/>
+                                        <TextBlock Text="{Binding ProductionTitle}" Foreground="{DynamicResource TextPrimary}"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="1" Margin="8">
                                         <TextBlock Text="قالب تولید" Style="{StaticResource FieldLabel}"/>
-                                        <TextBlock Text="{Binding ProductionFormatTitle}" Foreground="#253247"/>
+                                        <TextBlock Text="{Binding ProductionFormatTitle}" Foreground="{DynamicResource TextPrimary}"/>
                                     </StackPanel>
                                     <StackPanel Grid.Row="1" Margin="8">
                                         <TextBlock Text="موضوع اول" Style="{StaticResource FieldLabel}"/>
-                                        <TextBlock Text="{Binding ProductionPrimaryTopicTitle}" Foreground="#253247"/>
+                                        <TextBlock Text="{Binding ProductionPrimaryTopicTitle}" Foreground="{DynamicResource TextPrimary}"/>
                                     </StackPanel>
                                     <StackPanel Grid.Row="1" Grid.Column="1" Margin="8">
                                         <TextBlock Text="موضوع دوم" Style="{StaticResource FieldLabel}"/>
                                         <TextBlock Text="{Binding ProductionSecondaryTopicTitle, Mode=OneWay}"
-                                                   Foreground="#253247"/>
+                                                   Foreground="{DynamicResource TextPrimary}"/>
                                     </StackPanel>
                                     <StackPanel Grid.Row="2" Grid.Column="1" Margin="8">
                                         <TextBlock Text="مقدار" Style="{StaticResource FieldLabel}"/>
                                         <TextBlock Text="{Binding ProductionQuantityText, Mode=OneWay}"
-                                                   Foreground="#253247"/>
+                                                   Foreground="{DynamicResource TextPrimary}"/>
                                     </StackPanel>
                                 </Grid>
                             </StackPanel>
