@@ -159,11 +159,15 @@ public sealed class ReportsViewModel : ObservableObject
             ReportRows = table.DefaultView;
             ReportTitle = $"گزارش {SelectedReportType}";
             if (table.Rows.Count == 0) ErrorMessage = "موردی مطابق فیلترهای انتخاب‌شده یافت نشد.";
+        }
+        catch (Exception ex) { ErrorMessage = $"تهیه گزارش ناموفق بود: {ex.Message}"; }
+        finally
+        {
+            IsBusy = false;
+            GenerateReportCommand.RaiseCanExecuteChanged();
             ExportExcelCommand.RaiseCanExecuteChanged();
             PrintCommand.RaiseCanExecuteChanged();
         }
-        catch (Exception ex) { ErrorMessage = $"تهیه گزارش ناموفق بود: {ex.Message}"; }
-        finally { IsBusy = false; GenerateReportCommand.RaiseCanExecuteChanged(); }
     }
 
     private void ClearFilters()
