@@ -14,7 +14,7 @@
             <views:ProductionFormatsView/>
         </DataTemplate>
         <Style x:Key="CardBorder" TargetType="Border">
-            <Setter Property="Background" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBackground}"/>
             <Setter Property="CornerRadius" Value="12"/>
             <Setter Property="Padding" Value="18"/>
             <Setter Property="Margin" Value="6"/>
@@ -79,14 +79,14 @@
                             <TextBlock Text="مسیرهای ذخیره‌سازی" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
                             <TextBlock Text="این مسیرها برای ذخیره فایل‌های جدید محتوا و تولید استفاده می‌شوند. تغییر مسیر، فایل‌های قبلی را منتقل نمی‌کند." FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,14"/>
 
-                            <TextBlock Text="مسیر اصلی ذخیره تولیدات" FontSize="12" Foreground="#586579" Margin="0,0,0,6"/>
+                            <TextBlock Text="مسیر اصلی ذخیره تولیدات" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,6"/>
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                 <TextBox Text="{Binding ProductionRootPath, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PathTextBox}"/>
                                 <Button Grid.Column="1" Content="انتخاب پوشه" Command="{Binding BrowseProductionCommand}" Margin="8,0,0,0" Padding="12,7"/>
                             </Grid>
 
-                            <TextBlock Text="مسیر اصلی ذخیره محتوا" FontSize="12" Foreground="#586579" Margin="0,14,0,6"/>
+                            <TextBlock Text="مسیر اصلی ذخیره محتوا" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,14,0,6"/>
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                 <TextBox Text="{Binding ContentRootPath, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PathTextBox}"/>
@@ -100,7 +100,7 @@
                         <StackPanel>
                             <TextBlock Text="پشتیبان‌گیری و بازیابی دیتابیس" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
                             <TextBlock Text="نسخه پشتیبان شامل اطلاعات دیتابیس برنامه است. فایل‌های ذخیره‌شده در پوشه‌های محتوا و تولید در آن قرار نمی‌گیرند." FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,14"/>
-                            <TextBlock Text="پوشه ذخیره نسخه‌های پشتیبان" FontSize="12" Foreground="#586579" Margin="0,0,0,6"/>
+                            <TextBlock Text="پوشه ذخیره نسخه‌های پشتیبان" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,6"/>
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                 <TextBox Text="{Binding BackupFolderPath, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PathTextBox}"/>
