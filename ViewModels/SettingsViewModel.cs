@@ -4,6 +4,7 @@ using System.IO;
 using ChanelManagement.Services;
 using ChanelManagement.ViewModels.Base;
 using System.Windows;
+using System.Collections.ObjectModel;
 
 namespace ChanelManagement.ViewModels;
 
@@ -18,6 +19,8 @@ public sealed class SettingsViewModel : ObservableObject
     private readonly SettingsFileDialogService _fileDialog;
     private readonly BranchesViewModel _branchesViewModel;
     private readonly ProductionFormatsViewModel _formatsViewModel;
+    private readonly UserPreferencesService _preferencesService;
+    private string _selectedFontName = UserPreferencesService.DefaultFontName;
 
     private string _productionRootPath = string.Empty;
     private string _contentRootPath = string.Empty;
@@ -29,6 +32,8 @@ public sealed class SettingsViewModel : ObservableObject
     private bool _isInitialSetup;
     private object? _currentSectionViewModel;
 
+    public ObservableCollection<string> AvailableFonts { get; } = new() { "Shabnam-Light-FD", "BYekan" };
+    public string SelectedFontName { get => _selectedFontName; set => SetProperty(ref _selectedFontName, value); }
     public string ProductionRootPath { get => _productionRootPath; set => SetProperty(ref _productionRootPath, value); }
     public string ContentRootPath { get => _contentRootPath; set => SetProperty(ref _contentRootPath, value); }
     public string BackupFolderPath { get => _backupFolderPath; set => SetProperty(ref _backupFolderPath, value); }
@@ -66,13 +71,15 @@ public sealed class SettingsViewModel : ObservableObject
     public RelayCommand OpenBranchesCommand { get; }
     public RelayCommand OpenFormatsCommand { get; }
     public RelayCommand BackCommand { get; }
+    public RelayCommand SaveAppearanceCommand { get; }
 
     public SettingsViewModel(SettingsService settingsService,
         DatabaseBackupService backupService,
         LegacyDatabaseUpgradeService legacyUpgradeService,
         SettingsFileDialogService fileDialog,
         BranchesViewModel branchesViewModel,
-        ProductionFormatsViewModel formatsViewModel)
+        ProductionFormatsViewModel formatsViewModel,
+        UserPreferencesService preferencesService)
     {
         _settingsService = settingsService;
         _backupService = backupService;
@@ -80,6 +87,8 @@ public sealed class SettingsViewModel : ObservableObject
         _fileDialog = fileDialog;
         _branchesViewModel = branchesViewModel;
         _formatsViewModel = formatsViewModel;
+        _preferencesService = preferencesService;
+        SelectedFontName = _preferencesService.FontName;
 
         BrowseProductionCommand = new RelayCommand(_ => BrowseProduction());
         BrowseContentCommand = new RelayCommand(_ => BrowseContent());
@@ -92,8 +101,18 @@ public sealed class SettingsViewModel : ObservableObject
         OpenBranchesCommand = new RelayCommand(_ => OpenSection(_branchesViewModel), _ => !IsInitialSetup);
         OpenFormatsCommand = new RelayCommand(_ => OpenSection(_formatsViewModel), _ => !IsInitialSetup);
         BackCommand = new RelayCommand(_ => { IsHome = true; CurrentSectionViewModel = null; });
+        SaveAppearanceCommand = new RelayCommand(_ => SaveAppearance());
 
         _ = LoadAsync();
+    }
+
+    private void SaveAppearance()
+    {
+        _preferencesService.FontName = SelectedFontName;
+        _preferencesService.ApplyFont();
+        _preferencesService.Save();
+        StatusMessage = "تنظیمات ظاهری با موفقیت ذخیره شد.";
+        ErrorMessage = string.Empty;
     }
 
     private async Task LoadAsync()
