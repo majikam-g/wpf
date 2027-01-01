@@ -6,7 +6,7 @@ using System.Data;
 using System.Globalization;
 using System.Printing;
 using System.Windows;
-using System.Windows.Documents;
+using System.Windows.Documents;\nusing System.Windows.Controls;
 using System.Windows.Media;
 
 namespace ChanelManagement.ViewModels;
@@ -79,9 +79,9 @@ public sealed class ReportsViewModel : ObservableObject
     public bool ShowProducerFilter => SelectedReportType is ChanelManagement.Services.ReportTypes.Productions or ChanelManagement.Services.ReportTypes.Publications or ChanelManagement.Services.ReportTypes.Producers;
     public bool ShowContentProducerFilter => SelectedReportType is ChanelManagement.Services.ReportTypes.Contents or ChanelManagement.Services.ReportTypes.ContentProducers;
     public bool ShowBranchFilter => SelectedReportType is ChanelManagement.Services.ReportTypes.Productions or ChanelManagement.Services.ReportTypes.Publications or ChanelManagement.Services.ReportTypes.Producers;
-    public bool ShowFormatFilter => SelectedReportType is ChanelManagement.Services.ReportTypes.Productions or ChanelManagement.Services.ReportTypes.Publications or ChanelManagement.Services.ReportTypes.ProductionFormats or ChanelManagement.Services.ReportTypes.PublicationFormats;
+    public bool ShowFormatFilter => SelectedReportType is ChanelManagement.Services.ReportTypes.Productions or ChanelManagement.Services.ReportTypes.Publications or ChanelManagement.Services.ReportTypes.Topics or ChanelManagement.Services.ReportTypes.ProductionFormats or ChanelManagement.Services.ReportTypes.PublicationFormats;
     public bool ShowSuppliedFilter => SelectedReportType == ChanelManagement.Services.ReportTypes.Publications || SelectedReportType == ChanelManagement.Services.ReportTypes.PublicationFormats;
-    public bool ShowProductionDateMode => SelectedReportType is ChanelManagement.Services.ReportTypes.Productions or ChanelManagement.Services.ReportTypes.Producers or ChanelManagement.Services.ReportTypes.ProductionFormats;
+    public bool ShowProductionDateMode => SelectedReportType is ChanelManagement.Services.ReportTypes.Productions or ChanelManagement.Services.ReportTypes.Producers or ChanelManagement.Services.ReportTypes.Topics or ChanelManagement.Services.ReportTypes.ProductionFormats;
     public bool IsProducerFilterEnabled => !(ShowSuppliedFilter && OnlySupplied);
     public bool IsBranchFilterEnabled => !(ShowSuppliedFilter && OnlySupplied);
 
