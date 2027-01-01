@@ -78,6 +78,7 @@ public sealed class UserPreferencesService
         SetBrush(resources, "SidebarBackground", IsDarkTheme ? "#111827" : "#1C2A3E");
         SetBrush(resources, "PrimaryColor", IsDarkTheme ? "#6EA8FE" : "#3478D4");
         SetBrush(resources, "PageBackground", IsDarkTheme ? "#171E2B" : "#F4F6FA");
+        SetBrush(resources, "SurfaceBackground", IsDarkTheme ? "#202938" : "#FFFFFF");
         SetBrush(resources, "HeaderBackground", IsDarkTheme ? "#202938" : "#FFFFFF");
         SetBrush(resources, "HeaderBorder", IsDarkTheme ? "#344155" : "#E8ECF2");
         SetBrush(resources, "TextPrimary", IsDarkTheme ? "#F1F5F9" : "#253247");
