@@ -44,11 +44,11 @@
 
             <StackPanel>
                 <TextBlock Text="تهیه‌کنندگان محتوا"
-                           FontSize="17"
+                           FontSize="14"
                            FontWeight="SemiBold"
                            Foreground="{DynamicResource TextPrimary}"/>
                 <TextBlock Text="ثبت، جستجو و مدیریت تهیه‌کنندگان محتوا"
-                           FontSize="11"
+                           FontSize="12"
                            Foreground="{DynamicResource TextSecondary}"
                            Margin="0,6,0,0"/>
             </StackPanel>
@@ -138,14 +138,14 @@
                         <TextBlock Text="{Binding PageInfo}"
                                    VerticalAlignment="Center"
                                    Foreground="#68758A"
-                                   FontSize="11"/>
+                                   FontSize="12"/>
 
                         <TextBlock Grid.Column="1"
                                    Text="تعداد در صفحه:"
                                    VerticalAlignment="Center"
                                    Margin="0,0,8,0"
                                    Foreground="#68758A"
-                                   FontSize="11"/>
+                                   FontSize="12"/>
 
                         <ComboBox Grid.Column="2"
                                   Width="65"
@@ -186,7 +186,7 @@
                                Margin="0,0,0,18"/>
 
                     <TextBlock Text="نام تهیه‌کننده محتوا"
-                               FontSize="11"
+                               FontSize="12"
                                Foreground="#586579"
                                Margin="0,0,0,7"/>
 
