@@ -6,7 +6,8 @@ using System.Data;
 using System.Globalization;
 using System.Printing;
 using System.Windows;
-using System.Windows.Documents;\nusing System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Controls;
 using System.Windows.Media;
 
 namespace ChanelManagement.ViewModels;
@@ -178,6 +179,8 @@ public sealed class ReportsViewModel : ObservableObject
         ToDate = null;
         OnlySupplied = false;
         UseProductionDate = true;
+        ReportRows = null;
+        ReportTitle = string.Empty;
         ErrorMessage = string.Empty;
     }
 
