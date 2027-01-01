@@ -8,7 +8,7 @@
         <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
 
         <Style x:Key="CardStyle" TargetType="Border">
-            <Setter Property="Background" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBackground}"/>
             <Setter Property="CornerRadius" Value="12"/>
             <Setter Property="Padding" Value="18"/>
         </Style>
@@ -187,7 +187,7 @@
 
                     <TextBlock Text="نام تهیه‌کننده محتوا"
                                FontSize="12"
-                               Foreground="#586579"
+                               Foreground="{DynamicResource TextSecondary}"
                                Margin="0,0,0,7"/>
 
                     <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}"/>
