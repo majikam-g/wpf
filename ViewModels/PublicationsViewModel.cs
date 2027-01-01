@@ -124,7 +124,7 @@ public sealed class PublicationsViewModel : ObservableObject
                 return;
             }
             if (SetProperty(ref _selectedSecondaryTopic, value) && !_isRefreshingTopics)
-                RefreshSecondaryTopics();
+                RefreshTopicCollections();
         }
     }
 
@@ -239,7 +239,7 @@ public sealed class PublicationsViewModel : ObservableObject
             await LoadEditorLookupsAsync();
             SelectedPrimaryTopic = Topics.FirstOrDefault();
             SelectedSecondaryTopic = null;
-            RefreshSecondaryTopics();
+            RefreshTopicCollections();
             SelectedFormat = Formats.FirstOrDefault();
             SelectedProduction = null;
             ClearProductionDetails();
@@ -282,7 +282,7 @@ public sealed class PublicationsViewModel : ObservableObject
                 ? Topics.FirstOrDefault(x => x.Id == publication.PrimaryTopicId.Value) : null;
             SelectedSecondaryTopic = publication.SecondaryTopicId.HasValue
                 ? Topics.FirstOrDefault(x => x.Id == publication.SecondaryTopicId.Value) : null;
-            RefreshSecondaryTopics();
+            RefreshTopicCollections();
             SelectedFormat = publication.ProductionFormatId.HasValue
                 ? Formats.FirstOrDefault(x => x.Id == publication.ProductionFormatId.Value) : null;
             SelectedProduction = publication.ProductionId.HasValue
