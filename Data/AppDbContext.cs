@@ -48,7 +48,7 @@ public sealed class AppDbContext : DbContext
             Directory.CreateDirectory(DatabaseFolder);
 
             optionsBuilder.UseSqlite(
-                $"Data Source={DatabasePath};Foreign Keys=True");
+                $"Data Source={DatabasePath};Foreign Keys=True;Pooling=False");
         }
     }
 
