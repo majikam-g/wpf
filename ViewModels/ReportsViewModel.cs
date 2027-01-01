@@ -68,7 +68,8 @@ public sealed class ReportsViewModel : ObservableObject
     public DateTime? FromDate { get => _fromDate; set => SetProperty(ref _fromDate, value); }
     public DateTime? ToDate { get => _toDate; set => SetProperty(ref _toDate, value); }
     public bool OnlySupplied { get => _onlySupplied; set { if (SetProperty(ref _onlySupplied, value)) { OnPropertyChanged(nameof(IsProducerFilterEnabled)); OnPropertyChanged(nameof(IsBranchFilterEnabled)); } } }
-    public bool UseProductionDate { get => _useProductionDate; set { if (SetProperty(ref _useProductionDate, value)) OnPropertyChanged(nameof(UseDeliveryDate)); } }\n    public bool UseDeliveryDate { get => !_useProductionDate; set { if (value) UseProductionDate = false; } }
+    public bool UseProductionDate { get => _useProductionDate; set { if (SetProperty(ref _useProductionDate, value)) OnPropertyChanged(nameof(UseDeliveryDate)); } }
+    public bool UseDeliveryDate { get => !_useProductionDate; set { if (value) UseProductionDate = false; } }
     public bool IsBusy { get => _isBusy; private set => SetProperty(ref _isBusy, value); }
     public string ErrorMessage { get => _errorMessage; private set => SetProperty(ref _errorMessage, value); }
     public string ReportTitle { get => _reportTitle; private set => SetProperty(ref _reportTitle, value); }
@@ -76,11 +77,11 @@ public sealed class ReportsViewModel : ObservableObject
     public bool HasReport => ReportRows is not null && ReportRows.Count > 0;
 
     public bool ShowProducerFilter => SelectedReportType is ChanelManagement.Services.ReportTypes.Productions or ChanelManagement.Services.ReportTypes.Publications or ChanelManagement.Services.ReportTypes.Producers;
-    public bool ShowContentProducerFilter => SelectedReportType is ReportTypes.Contents or ChanelManagement.Services.ReportTypes.ContentProducers;
-    public bool ShowBranchFilter => SelectedReportType is ReportTypes.Productions or ReportTypes.Publications or ReportTypes.Producers;
-    public bool ShowFormatFilter => SelectedReportType is ReportTypes.Productions or ReportTypes.Publications or ChanelManagement.Services.ReportTypes.ProductionFormats or ChanelManagement.Services.ReportTypes.PublicationFormats;
-    public bool ShowSuppliedFilter => SelectedReportType == ReportTypes.Publications || SelectedReportType == ReportTypes.PublicationFormats;
-    public bool ShowProductionDateMode => SelectedReportType is ReportTypes.Productions or ReportTypes.Producers or ReportTypes.ProductionFormats;
+    public bool ShowContentProducerFilter => SelectedReportType is ChanelManagement.Services.ReportTypes.Contents or ChanelManagement.Services.ReportTypes.ContentProducers;
+    public bool ShowBranchFilter => SelectedReportType is ChanelManagement.Services.ReportTypes.Productions or ChanelManagement.Services.ReportTypes.Publications or ChanelManagement.Services.ReportTypes.Producers;
+    public bool ShowFormatFilter => SelectedReportType is ChanelManagement.Services.ReportTypes.Productions or ChanelManagement.Services.ReportTypes.Publications or ChanelManagement.Services.ReportTypes.ProductionFormats or ChanelManagement.Services.ReportTypes.PublicationFormats;
+    public bool ShowSuppliedFilter => SelectedReportType == ChanelManagement.Services.ReportTypes.Publications || SelectedReportType == ChanelManagement.Services.ReportTypes.PublicationFormats;
+    public bool ShowProductionDateMode => SelectedReportType is ChanelManagement.Services.ReportTypes.Productions or ChanelManagement.Services.ReportTypes.Producers or ChanelManagement.Services.ReportTypes.ProductionFormats;
     public bool IsProducerFilterEnabled => !(ShowSuppliedFilter && OnlySupplied);
     public bool IsBranchFilterEnabled => !(ShowSuppliedFilter && OnlySupplied);
 
