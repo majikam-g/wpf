@@ -40,8 +40,8 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="مدیریت شعب" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
-                <TextBlock Text="مشاهده، جستجو و مدیریت شعب ثبت‌شده" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,6,0,0"/>
+                <TextBlock Text="مدیریت شعب" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                <TextBlock Text="مشاهده، جستجو و مدیریت شعب ثبت‌شده" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,6,0,0"/>
             </StackPanel>
             <Button Grid.Column="1" Content="+ ثبت شعبه جدید" Style="{StaticResource ActionButtonStyle}"
                     Command="{Binding AddCommand}" VerticalAlignment="Center"/>
@@ -92,7 +92,7 @@
                 <StackPanel>
                     <TextBlock Text="{Binding EditorTitle}" FontSize="14" FontWeight="SemiBold"
                                Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,18"/>
-                    <TextBlock Text="نام شعبه" FontSize="11" Foreground="#586579" Margin="0,0,0,7"/>
+                    <TextBlock Text="نام شعبه" FontSize="12" Foreground="#586579" Margin="0,0,0,7"/>
                     <TextBox Text="{Binding BranchTitle, UpdateSourceTrigger=PropertyChanged}"/>
                     <CheckBox Content="شعبه فعال است" IsChecked="{Binding BranchIsActive}"
                               Margin="0,16,0,12" Foreground="#46546A"/>
