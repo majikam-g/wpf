@@ -33,6 +33,7 @@ public sealed class ProductionsViewModel : ObservableObject
     private bool _isEditorVisible;
     private bool _isBusy;
     private bool _isRefreshing;
+    private bool _isRefreshingTopics;
     private int? _editingId;
     private decimal _countQuantity;
     private decimal _minutes;
@@ -51,6 +52,7 @@ public sealed class ProductionsViewModel : ObservableObject
     public ObservableCollection<ProductionFormat> Formats { get; } = new();
     public ObservableCollection<Branch> Branches { get; } = new();
     public ObservableCollection<Topic> Topics { get; } = new();
+    public ObservableCollection<Topic> SecondaryTopics { get; } = new();
     public ObservableCollection<ProductionCollection> Collections { get; } = new();
 
     public string SearchText
@@ -80,6 +82,7 @@ public sealed class ProductionsViewModel : ObservableObject
                 if (value) SelectedCollection = null;
                 OnPropertyChanged(nameof(IsIndependentContent));
                 OnPropertyChanged(nameof(IsTopicEditable));
+                ClearSecondaryTopicCommand.RaiseCanExecuteChanged();
                 UpdateTopicSelection();
             }
         }
@@ -156,8 +159,32 @@ public sealed class ProductionsViewModel : ObservableObject
         }
     }
     public Branch? SelectedBranch { get => _selectedBranch; set => SetProperty(ref _selectedBranch, value); }
-    public Topic? SelectedPrimaryTopic { get => _selectedPrimaryTopic; set { if (SetProperty(ref _selectedPrimaryTopic, value)) UpdateTopicSelection(); } }
-    public Topic? SelectedSecondaryTopic { get => _selectedSecondaryTopic; set => SetProperty(ref _selectedSecondaryTopic, value); }
+    public Topic? SelectedPrimaryTopic
+    {
+        get => _selectedPrimaryTopic;
+        set
+        {
+            if (SetProperty(ref _selectedPrimaryTopic, value))
+            {
+                RefreshSecondaryTopics();
+                UpdateTopicSelection();
+            }
+        }
+    }
+    public Topic? SelectedSecondaryTopic
+    {
+        get => _selectedSecondaryTopic;
+        set
+        {
+            if (value is not null && SelectedPrimaryTopic?.Id == value.Id)
+            {
+                ErrorMessage = "موضوع اول و دوم نمی‌توانند یکسان باشند.";
+                return;
+            }
+            if (SetProperty(ref _selectedSecondaryTopic, value) && !_isRefreshingTopics)
+                RefreshSecondaryTopics();
+        }
+    }
     public ProductionCollection? SelectedCollection { get => _selectedCollection; set => SetProperty(ref _selectedCollection, value); }
 
     public RelayCommand RefreshCommand { get; }
@@ -167,6 +194,7 @@ public sealed class ProductionsViewModel : ObservableObject
     public RelayCommand CancelCommand { get; }
     public RelayCommand OpenFolderCommand { get; }
     public RelayCommand AddCollectionCommand { get; }
+    public RelayCommand ClearSecondaryTopicCommand { get; }
 
     public ProductionsViewModel(ProductionService service)
     {
@@ -178,6 +206,7 @@ public sealed class ProductionsViewModel : ObservableObject
         CancelCommand = new RelayCommand(_ => { IsEditorVisible = false; ErrorMessage = string.Empty; });
         OpenFolderCommand = new RelayCommand(_ => OpenFolder());
         AddCollectionCommand = new RelayCommand(_ => _ = AddCollectionAsync());
+        ClearSecondaryTopicCommand = new RelayCommand(_ => SelectedSecondaryTopic = null, _ => IsTopicEditable);
         _ = LoadAsync();
     }
 
@@ -343,6 +372,34 @@ public sealed class ProductionsViewModel : ObservableObject
         }
         catch (Exception ex) { ErrorMessage = ex.Message; }
         finally { IsBusy = false; }
+    }
+
+    private void RefreshSecondaryTopics()
+    {
+        if (_isRefreshingTopics) return;
+
+        _isRefreshingTopics = true;
+        try
+        {
+            int? secondaryId = SelectedSecondaryTopic?.Id;
+            int? primaryId = SelectedPrimaryTopic?.Id;
+            SecondaryTopics.Clear();
+            foreach (var topic in Topics.Where(x =>
+                         (x.IsActive || x.Id == secondaryId) && x.Id != primaryId)
+                     .OrderBy(x => x.Title))
+                SecondaryTopics.Add(topic);
+
+            var selected = SecondaryTopics.FirstOrDefault(x => x.Id == secondaryId);
+            if (!ReferenceEquals(_selectedSecondaryTopic, selected))
+            {
+                _selectedSecondaryTopic = selected;
+                OnPropertyChanged(nameof(SelectedSecondaryTopic));
+            }
+        }
+        finally
+        {
+            _isRefreshingTopics = false;
+        }
     }
 
     private void UpdateTopicSelection()
