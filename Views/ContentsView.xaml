@@ -63,7 +63,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource CardBorder}"
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceBackground}" BorderBrush="{StaticResource CardBorder}"
                 BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,14">
             <StackPanel>
                 <TextBlock Text="مدیریت محتوا" FontSize="18" FontWeight="SemiBold"
@@ -73,7 +73,7 @@
             </StackPanel>
         </Border>
 
-        <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource CardBorder}"
+        <Border Grid.Row="1" Background="{DynamicResource SurfaceBackground}" BorderBrush="{StaticResource CardBorder}"
                 BorderThickness="1" CornerRadius="12" Padding="16">
             <Grid>
                 <Grid.RowDefinitions>
@@ -132,7 +132,7 @@
         <Border Panel.ZIndex="5" Background="#990F1B2D" CornerRadius="12"
                 Visibility="{Binding IsEditorVisible, Converter={StaticResource BoolToVisibilityConverter}}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <Border Width="760" MaxWidth="900" Background="White" CornerRadius="14"
+                <Border Width="760" MaxWidth="900" Background="{DynamicResource SurfaceBackground}" CornerRadius="14"
                         Padding="24" Margin="20" HorizontalAlignment="Center"
                         VerticalAlignment="Center">
                     <StackPanel>
