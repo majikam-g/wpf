@@ -8,6 +8,7 @@
         <SolidColorBrush x:Key="SidebarBackground" Color="#1C2A3E"/>
         <SolidColorBrush x:Key="PrimaryColor" Color="#3478D4"/>
         <SolidColorBrush x:Key="PageBackground" Color="#F4F6FA"/>
+        <SolidColorBrush x:Key="SurfaceBackground" Color="#FFFFFF"/>
         <SolidColorBrush x:Key="HeaderBackground" Color="#FFFFFF"/>
         <SolidColorBrush x:Key="HeaderBorder" Color="#E8ECF2"/>
         <SolidColorBrush x:Key="TextPrimary" Color="#253247"/>
