@@ -83,7 +83,6 @@ public partial class ReportPrintPreviewWindow : Window
             PageWidth = pageWidth,
             PageHeight = pageHeight,
             PagePadding = new Thickness(margin),
-            PageBackground = Brushes.White,
             ColumnWidth = pageWidth - (margin * 2),
             IsColumnWidthFlexible = false
         };
@@ -160,14 +159,14 @@ public partial class ReportPrintPreviewWindow : Window
             if (dialog.ShowDialog() != true)
                 return;
 
-            // اندازه فیزیکی کاغذ در تنظیمات چاپ portrait است و جهت جداگانه اعمال می‌شود.
+            // اندازه فیزیکی کاغذ و جهت انتخاب‌شده به تنظیمات چاپگر اعمال می‌شود.
             var (width, height) = GetPaperDimensions();
             var ticket = dialog.PrintTicket ?? new PrintTicket();
             ticket.PageMediaSize = new PageMediaSize(width, height);
             ticket.PageOrientation = GetOrientation();
             dialog.PrintTicket = ticket;
 
-            // اندازه صفحه‌بندی paginator باید با کاغذی که در پیش‌نمایش ساخته شده یکسان باشد.
+            // صفحه‌بندی چاپ باید دقیقاً از ابعاد سند پیش‌نمایش استفاده کند.
             var paginator = ((IDocumentPaginatorSource)_document).DocumentPaginator;
             paginator.PageSize = new Size(_document.PageWidth, _document.PageHeight);
             dialog.PrintDocument(paginator, _reportTitle);
