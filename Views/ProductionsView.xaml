@@ -191,9 +191,16 @@
                             </StackPanel>
                             <StackPanel Grid.Row="3" Grid.Column="1" Margin="9,0,0,12">
                                 <TextBlock Text="موضوع دوم (اختیاری)" Style="{StaticResource FieldLabel}"/>
-                                <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding Topics}"
-                                          SelectedItem="{Binding SelectedSecondaryTopic}" DisplayMemberPath="Title"
-                                          IsEnabled="{Binding IsTopicEditable}"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Left" Content="پاک‌کردن"
+                                            Command="{Binding ClearSecondaryTopicCommand}"
+                                            Padding="10,0" Height="36" Margin="8,0,0,0"
+                                            Background="#EEF3FA" Foreground="#3478D4"
+                                            BorderThickness="0" IsEnabled="{Binding IsTopicEditable}"/>
+                                    <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding SecondaryTopics}"
+                                              SelectedItem="{Binding SelectedSecondaryTopic}" DisplayMemberPath="Title"
+                                              IsEnabled="{Binding IsTopicEditable}"/>
+                                </DockPanel>
                             </StackPanel>
 
                             <StackPanel Grid.Row="4" Grid.Column="0" Margin="0,0,9,12">
