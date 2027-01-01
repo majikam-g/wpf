@@ -53,6 +53,18 @@
 
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
+                            <TextBlock Text="تنظیمات ظاهری" FontSize="14" FontWeight="SemiBold" Foreground="#253247"/>
+                            <TextBlock Text="انتخاب فونت مورد استفاده در محیط برنامه" FontSize="12" Foreground="#8491A5" Margin="0,5,0,12"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <ComboBox ItemsSource="{Binding AvailableFonts}" SelectedItem="{Binding SelectedFontName, UpdateSourceTrigger=PropertyChanged}" Height="36" VerticalContentAlignment="Center"/>
+                                <Button Grid.Column="1" Content="ذخیره تنظیمات ظاهری" Command="{Binding SaveAppearanceCommand}" Margin="8,0,0,0" Padding="14,7" Background="#3478D4" Foreground="White" BorderThickness="0"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
                             <TextBlock Text="اطلاعات پایه" FontSize="14" FontWeight="SemiBold" Foreground="#253247"/>
                             <TextBlock Text="مدیریت داده‌های پایه مورد استفاده در ثبت تولیدات" FontSize="11" Foreground="#8491A5" Margin="0,5,0,14"/>
                             <WrapPanel>
