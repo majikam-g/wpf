@@ -10,7 +10,7 @@ namespace ChanelManagement.Services;
 /// </summary>
 public sealed class UserPreferencesService
 {
-    public const string DefaultFontName = "Shabnam-Light-FD";
+    public const string DefaultFontName = "Shabnam Light FD";
 
     private readonly string _filePath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -31,9 +31,7 @@ public sealed class UserPreferencesService
             if (preferences is null)
                 return;
 
-            FontName = preferences.FontName is "BYekan" or DefaultFontName
-                ? preferences.FontName
-                : DefaultFontName;
+            FontName = NormalizeFontName(preferences.FontName);
             IsDarkTheme = preferences.IsDarkTheme;
         }
         catch
@@ -65,14 +63,24 @@ public sealed class UserPreferencesService
 
     public void ApplyFont()
     {
-        // نام خانواده در جدول داخلی فونت شبنم «Shabnam» است؛ Light-FD نام فایل/سبک آن است.
-        // فونت یکان نیز با نام خانواده «B Yekan» در فایل TTF ثبت شده است.
-        string fontUri = FontName == "BYekan"
-            ? "pack://application:,,,/Fonts/#B Yekan"
-            : "pack://application:,,,/Fonts/#Shabnam";
+        // نام خانواده‌ها دقیقاً مطابق FontManager نسخه WinForms انتخاب شده‌اند.
+        string familyName = NormalizeFontName(FontName);
+        Application.Current.Resources["AppFontFamily"] =
+            new FontFamily($"pack://application:,,,/Fonts/#{familyName}");
+    }
 
-        var fontFamily = new FontFamily(fontUri);
-        Application.Current.Resources["AppFontFamily"] = fontFamily;
+    private static string NormalizeFontName(string? fontName)
+    {
+        // سازگاری با نام‌هایی که در نسخه‌های قبلی تنظیمات ذخیره شده‌اند.
+        return fontName switch
+        {
+            "BYekan" or "B Yekan" => "B Yekan",
+            "Shabnam-FD" or "Shabnam FD" => "Shabnam FD",
+            "Shabnam-Medium-FD" or "Shabnam Medium FD" => "Shabnam Medium FD",
+            "Shabnam-Thin-FD" or "Shabnam Thin FD" => "Shabnam Thin FD",
+            "Shabnam-Light-FD" or "Shabnam Light FD" => "Shabnam Light FD",
+            _ => DefaultFontName
+        };
     }
 
     public void ApplyTheme()

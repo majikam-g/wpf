@@ -9,7 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Resource Include="Fonts\Shabnam-FD.ttf" />
+    <Resource Include="Fonts\Shabnam-Medium-FD.ttf" />
     <Resource Include="Fonts\Shabnam-Light-FD.ttf" />
+    <Resource Include="Fonts\Shabnam-Thin-FD.ttf" />
     <Resource Include="Fonts\BYekan.ttf" />
   </ItemGroup>
 

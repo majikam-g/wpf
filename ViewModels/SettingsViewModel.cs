@@ -32,7 +32,14 @@ public sealed class SettingsViewModel : ObservableObject
     private bool _isInitialSetup;
     private object? _currentSectionViewModel;
 
-    public ObservableCollection<string> AvailableFonts { get; } = new() { "Shabnam-Light-FD", "BYekan" };
+    public ObservableCollection<string> AvailableFonts { get; } = new()
+    {
+        "Shabnam Light FD",
+        "Shabnam FD",
+        "Shabnam Medium FD",
+        "Shabnam Thin FD",
+        "B Yekan"
+    };
     public string SelectedFontName { get => _selectedFontName; set => SetProperty(ref _selectedFontName, value); }
     public string ProductionRootPath { get => _productionRootPath; set => SetProperty(ref _productionRootPath, value); }
     public string ContentRootPath { get => _contentRootPath; set => SetProperty(ref _contentRootPath, value); }
