@@ -102,6 +102,7 @@ public sealed class ProductionsViewModel : ObservableObject
             if (SetProperty(ref _useContentTopics, value))
             {
                 OnPropertyChanged(nameof(IsTopicEditable));
+                ClearSecondaryTopicCommand.RaiseCanExecuteChanged();
                 UpdateTopicSelection();
             }
         }
