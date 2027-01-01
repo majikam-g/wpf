@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
@@ -66,10 +67,28 @@ public sealed class UserPreferencesService
     {
         string familyName = NormalizeFontName(FontName);
 
-        // مسیر نسبی به Resource اسمبلی است؛ نام خانواده باید با نام داخلی TTF تطابق داشته باشد.
+        // فونت‌ها در اسمبلی اصلی به‌صورت WPF Resource بسته‌بندی شده‌اند.
+        // URI صریح اسمبلی، وابستگی به مسیر کاری یا تفسیر مسیر نسبی را حذف می‌کند.
         var fontFamily = new FontFamily(
-            new Uri("pack://application:,,,/", UriKind.Absolute),
+            new Uri("pack://application:,,,/ChanelManagement;component/"),
             $"./Fonts/#{familyName}");
+
+        // بررسی واقعی resolve شدن فونت توسط موتور تایپوگرافی WPF.
+        bool isLoaded = false;
+        foreach (Typeface typeface in fontFamily.GetTypefaces())
+        {
+            if (typeface.TryGetGlyphTypeface(out GlyphTypeface glyphTypeface))
+            {
+                isLoaded = true;
+                Debug.WriteLine(
+                    $"Font loaded: {familyName}; URI: {glyphTypeface.FontUri}; " +
+                    $"Family: {string.Join(", ", glyphTypeface.Win32FamilyNames.Values)}");
+                break;
+            }
+        }
+
+        if (!isLoaded)
+            Debug.WriteLine($"Font could not be resolved by WPF: {familyName}");
 
         Application.Current.Resources["AppFontFamily"] = fontFamily;
         FontName = familyName;
