@@ -263,7 +263,7 @@ public sealed class ReportService
                 Format = x.ProductionFormat.Title, Unit = x.ProductionFormat.QuantityUnit, x.Quantity,
                 x.DeliveryDate, x.ProductionDate, x.PrimaryTopicId, x.SecondaryTopicId,
                 Primary = x.PrimaryTopic == null ? "" : x.PrimaryTopic.Title,
-                Secondary = x.ContentId.HasValue ? (x.Content!.SecondaryTopic == null ? "" : x.Content.SecondaryTopic.Title) : (x.SecondaryTopic == null ? "" : x.SecondaryTopic.Title) })
+                Secondary = x.SecondaryTopic == null ? "" : x.SecondaryTopic.Title })
             .ToListAsync(ct);
         var t = Table("تولیدکننده", "کد تولید", "عنوان", "شعبه", "موضوع اول", "موضوع دوم", "قالب", "مقدار", "تاریخ تحویل", "تاریخ تولید", "وضعیت");
         foreach (var x in rows) t.Rows.Add(x.Producer, x.Code, x.Title, x.Branch, x.Primary, x.Secondary, x.Format,
