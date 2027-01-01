@@ -4,6 +4,7 @@
              ShutdownMode="OnMainWindowClose">
 
     <Application.Resources>
+        <!-- نام خانواده مطابق FontManager نسخه WinForms -->
         <FontFamily x:Key="AppFontFamily">pack://application:,,,/Fonts/#Shabnam Light FD</FontFamily>
         <SolidColorBrush x:Key="SidebarBackground" Color="#1C2A3E"/>
         <SolidColorBrush x:Key="PrimaryColor" Color="#3478D4"/>
