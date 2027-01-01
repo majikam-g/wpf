@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
 using ChanelManagement.ViewModels.Base;
+using ChanelManagement.Services;
+using System.Windows;
 
 namespace ChanelManagement.ViewModels;
 
@@ -17,12 +19,20 @@ public sealed class MainWindowViewModel : ObservableObject
     private readonly SettingsViewModel _settingsViewModel;
     private readonly TopicsViewModel _topicsViewModel;
     private readonly ReportsViewModel _reportsViewModel;
+    private readonly UserPreferencesService _preferencesService;
+    private bool _isSidebarCollapsed;
 
     private NavigationItem? _selectedItem;
     private object? _currentPageViewModel;
 
     public ObservableCollection<NavigationItem> NavigationItems { get; }
     public RelayCommand NavigateCommand { get; }
+    public RelayCommand ToggleSidebarCommand { get; }
+    public RelayCommand ToggleThemeCommand { get; }
+    public bool IsSidebarCollapsed { get => _isSidebarCollapsed; private set { if (SetProperty(ref _isSidebarCollapsed, value)) OnPropertyChanged(nameof(SidebarWidth)); } }
+    public GridLength SidebarWidth => IsSidebarCollapsed ? new GridLength(76) : new GridLength(245);
+    public bool IsDarkTheme => _preferencesService.IsDarkTheme;
+    public string ThemeButtonText => IsDarkTheme ? "☀" : "☾";
 
     public NavigationItem? SelectedItem
     {
@@ -48,7 +58,8 @@ public sealed class MainWindowViewModel : ObservableObject
         ProducersViewModel producersViewModel,
         SettingsViewModel settingsViewModel,
         TopicsViewModel topicsViewModel,
-        ReportsViewModel reportsViewModel)
+        ReportsViewModel reportsViewModel,
+        UserPreferencesService preferencesService)
     {
         _dashboardViewModel = dashboardViewModel;
         _contentProducersViewModel = contentProducersViewModel;
@@ -59,6 +70,7 @@ public sealed class MainWindowViewModel : ObservableObject
         _settingsViewModel = settingsViewModel;
         _topicsViewModel = topicsViewModel;
         _reportsViewModel = reportsViewModel;
+        _preferencesService = preferencesService;
 
         NavigationItems = new ObservableCollection<NavigationItem>
         {
@@ -72,6 +84,9 @@ public sealed class MainWindowViewModel : ObservableObject
             new("تنظیمات", "تنظیم مسیرها، اطلاعات پایه و پشتیبان‌گیری", "⚙"),
             new("گزارش‌ها", "مشاهده و تهیه گزارش‌های برنامه", "▥")
         };
+
+        ToggleSidebarCommand = new RelayCommand(_ => IsSidebarCollapsed = !IsSidebarCollapsed);
+        ToggleThemeCommand = new RelayCommand(_ => ToggleTheme());
 
         NavigateCommand = new RelayCommand(parameter =>
         {
@@ -95,6 +110,15 @@ public sealed class MainWindowViewModel : ObservableObject
         }
 
         NavigateTo(settingsItem);
+    }
+
+    private void ToggleTheme()
+    {
+        _preferencesService.IsDarkTheme = !_preferencesService.IsDarkTheme;
+        _preferencesService.ApplyTheme();
+        _preferencesService.Save();
+        OnPropertyChanged(nameof(IsDarkTheme));
+        OnPropertyChanged(nameof(ThemeButtonText));
     }
 
     private void NavigateTo(NavigationItem item)
