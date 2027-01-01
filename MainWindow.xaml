@@ -64,6 +64,10 @@
             <views:TopicsView/>
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:ReportsViewModel}">
+            <views:ReportsView/>
+        </DataTemplate>
+
         <!-- استایل دکمه‌های منوی کناری -->
         <Style x:Key="NavigationButtonStyle" TargetType="Button">
             <Setter Property="Height" Value="48"/>
