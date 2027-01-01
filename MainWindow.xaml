@@ -10,8 +10,9 @@
         MinHeight="650"
         WindowStartupLocation="CenterScreen"
         FlowDirection="RightToLeft"
-        Background="#F4F6FA"
-        FontFamily="Segoe UI"
+        Background="{DynamicResource PageBackground}"
+        FontFamily="{DynamicResource AppFontFamily}"
+        FontSize="12"
         UseLayoutRounding="True">
 
     <Window.Resources>
@@ -115,13 +116,13 @@
     <Grid>
 
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="245"/>
+            <ColumnDefinition Width="{Binding SidebarWidth}"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <!-- منوی کناری -->
         <Border Grid.Column="0"
-                Background="{StaticResource SidebarBackground}">
+                Background="{DynamicResource SidebarBackground}">
 
             <Grid Margin="16">
 
@@ -133,8 +134,8 @@
                 </Grid.RowDefinitions>
 
                 <!-- عنوان برنامه -->
-                <StackPanel Grid.Row="0"
-                            VerticalAlignment="Center">
+                <Grid Grid.Row="0">
+                    <StackPanel x:Name="SidebarBrand" VerticalAlignment="Center">
 
                     <TextBlock Text="مدیریت کانال"
                                FontSize="19"
@@ -148,7 +149,12 @@
                                Foreground="#AAB6C8"
                                HorizontalAlignment="Center"/>
 
-                </StackPanel>
+                    </StackPanel>
+                    <Button Content="☰" Command="{Binding ToggleSidebarCommand}"
+                            Width="34" Height="34" HorizontalAlignment="Left" VerticalAlignment="Top"
+                            Background="Transparent" Foreground="#D5DCE7" BorderThickness="0"
+                            FontSize="18" Cursor="Hand" ToolTip="جمع یا باز کردن منو"/>
+                </Grid>
 
                 <!-- جداکننده -->
                 <Border Grid.Row="1"
@@ -166,7 +172,7 @@
                             <Button Style="{StaticResource NavigationButtonStyle}"
                                     Command="{Binding DataContext.NavigateCommand,
                                     RelativeSource={RelativeSource AncestorType=Window}}"
-                                    CommandParameter="{Binding}">
+                                    CommandParameter="{Binding}" ToolTip="{Binding Title}">
 
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -187,8 +193,18 @@
                                                Text="{Binding Title}"
                                                FontSize="13"
                                                VerticalAlignment="Center"
-                                               Foreground="{Binding RelativeSource={RelativeSource AncestorType=Button},
-                                               Path=Foreground}"/>
+                                               Foreground="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.IsSidebarCollapsed, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
 
                                 </Grid>
 
@@ -221,8 +237,8 @@
 
             <!-- سربرگ صفحه -->
             <Border Grid.Row="0"
-                    Background="White"
-                    BorderBrush="#E8ECF2"
+                    Background="{DynamicResource HeaderBackground}"
+                    BorderBrush="{DynamicResource HeaderBorder}"
                     BorderThickness="0,0,0,1">
 
                 <Grid Margin="28,0">
@@ -230,24 +246,28 @@
                     <StackPanel VerticalAlignment="Center">
 
                         <TextBlock Text="{Binding CurrentPageTitle}"
-                                   FontSize="19"
+                                   FontSize="14"
                                    FontWeight="SemiBold"
-                                   Foreground="{StaticResource TextPrimary}"/>
+                                   Foreground="{DynamicResource TextPrimary}"/>
 
                         <TextBlock Text="{Binding CurrentPageDescription}"
                                    FontSize="11"
                                    Margin="0,5,0,0"
-                                   Foreground="{StaticResource TextSecondary}"/>
+                                   Foreground="{DynamicResource TextSecondary}"/>
 
                     </StackPanel>
-
+                    <Button Content="{Binding ThemeButtonText}" Command="{Binding ToggleThemeCommand}"
+                            HorizontalAlignment="Left" VerticalAlignment="Center" Width="42" Height="42"
+                            FontSize="20" Background="Transparent" Foreground="{DynamicResource TextPrimary}"
+                            BorderBrush="{DynamicResource HeaderBorder}" BorderThickness="1"
+                            Cursor="Hand" ToolTip="تغییر تم روشن و تیره"/>
                 </Grid>
 
             </Border>
 
             <!-- ناحیه نمایش صفحات -->
             <Grid Grid.Row="1"
-                  Background="{StaticResource PageBackground}">
+                  Background="{DynamicResource PageBackground}">
 
                 <!-- نمایش صفحه جاری بر اساس ViewModel -->
                 <ContentControl Content="{Binding CurrentPageViewModel}"
