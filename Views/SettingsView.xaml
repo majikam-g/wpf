@@ -4,7 +4,7 @@
              xmlns:vm="clr-namespace:ChanelManagement.ViewModels"
              xmlns:views="clr-namespace:ChanelManagement.Views"
              FlowDirection="RightToLeft"
-             Background="#F4F6FA">
+             Background="{DynamicResource PageBackground}">
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
         <DataTemplate DataType="{x:Type vm:BranchesViewModel}">
@@ -48,13 +48,13 @@
             </Grid.Style>
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="10">
-                    <TextBlock Text="تنظیمات عمومی برنامه" FontSize="17" FontWeight="SemiBold" Foreground="#253247" Margin="8,5,8,3"/>
-                    <TextBlock Text="مدیریت مسیرهای ذخیره‌سازی، اطلاعات پایه و پشتیبان‌گیری" FontSize="11" Foreground="#8491A5" Margin="8,0,8,12"/>
+                    <TextBlock Text="تنظیمات عمومی برنامه" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="8,5,8,3"/>
+                    <TextBlock Text="مدیریت مسیرهای ذخیره‌سازی، اطلاعات پایه و پشتیبان‌گیری" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="8,0,8,12"/>
 
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="تنظیمات ظاهری" FontSize="14" FontWeight="SemiBold" Foreground="#253247"/>
-                            <TextBlock Text="انتخاب فونت مورد استفاده در محیط برنامه" FontSize="12" Foreground="#8491A5" Margin="0,5,0,12"/>
+                            <TextBlock Text="تنظیمات ظاهری" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="انتخاب فونت مورد استفاده در محیط برنامه" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,12"/>
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                 <ComboBox ItemsSource="{Binding AvailableFonts}" SelectedItem="{Binding SelectedFontName, UpdateSourceTrigger=PropertyChanged}" Height="36" VerticalContentAlignment="Center"/>
@@ -65,8 +65,8 @@
 
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="اطلاعات پایه" FontSize="14" FontWeight="SemiBold" Foreground="#253247"/>
-                            <TextBlock Text="مدیریت داده‌های پایه مورد استفاده در ثبت تولیدات" FontSize="11" Foreground="#8491A5" Margin="0,5,0,14"/>
+                            <TextBlock Text="اطلاعات پایه" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="مدیریت داده‌های پایه مورد استفاده در ثبت تولیدات" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,14"/>
                             <WrapPanel>
                                 <Button Content="مدیریت شعب" Command="{Binding OpenBranchesCommand}" Style="{StaticResource ActionButton}" Margin="0,0,8,0"/>
                                 <Button Content="مدیریت قالب‌های تولید" Command="{Binding OpenFormatsCommand}" Style="{StaticResource ActionButton}" Background="#EDF4FF" Foreground="#3478D4"/>
@@ -76,8 +76,8 @@
 
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="مسیرهای ذخیره‌سازی" FontSize="14" FontWeight="SemiBold" Foreground="#253247"/>
-                            <TextBlock Text="این مسیرها برای ذخیره فایل‌های جدید محتوا و تولید استفاده می‌شوند. تغییر مسیر، فایل‌های قبلی را منتقل نمی‌کند." FontSize="11" Foreground="#8491A5" TextWrapping="Wrap" Margin="0,5,0,14"/>
+                            <TextBlock Text="مسیرهای ذخیره‌سازی" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="این مسیرها برای ذخیره فایل‌های جدید محتوا و تولید استفاده می‌شوند. تغییر مسیر، فایل‌های قبلی را منتقل نمی‌کند." FontSize="11" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,14"/>
 
                             <TextBlock Text="مسیر اصلی ذخیره تولیدات" FontSize="11" Foreground="#586579" Margin="0,0,0,6"/>
                             <Grid>
@@ -98,8 +98,8 @@
 
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="پشتیبان‌گیری و بازیابی دیتابیس" FontSize="14" FontWeight="SemiBold" Foreground="#253247"/>
-                            <TextBlock Text="نسخه پشتیبان شامل اطلاعات دیتابیس برنامه است. فایل‌های ذخیره‌شده در پوشه‌های محتوا و تولید در آن قرار نمی‌گیرند." FontSize="11" Foreground="#8491A5" TextWrapping="Wrap" Margin="0,5,0,14"/>
+                            <TextBlock Text="پشتیبان‌گیری و بازیابی دیتابیس" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="نسخه پشتیبان شامل اطلاعات دیتابیس برنامه است. فایل‌های ذخیره‌شده در پوشه‌های محتوا و تولید در آن قرار نمی‌گیرند." FontSize="11" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,14"/>
                             <TextBlock Text="پوشه ذخیره نسخه‌های پشتیبان" FontSize="11" Foreground="#586579" Margin="0,0,0,6"/>
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -117,8 +117,8 @@
 
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="انتقال اطلاعات از نرم‌افزار قبلی" FontSize="14" FontWeight="SemiBold" Foreground="#253247"/>
-                            <TextBlock Text="این عملیات برای راه‌اندازی اولیه است. اطلاعات دیتابیس WinForms به ساختار جدید تبدیل می‌شود؛ اطلاعات جدیدی با آن ادغام نمی‌شود. فایل ورودی دست‌نخورده باقی می‌ماند و دیتابیس فعلی پس از تهیه نسخه اضطراری جایگزین می‌شود." FontSize="11" Foreground="#8491A5" TextWrapping="Wrap" Margin="0,5,0,14"/>
+                            <TextBlock Text="انتقال اطلاعات از نرم‌افزار قبلی" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="این عملیات برای راه‌اندازی اولیه است. اطلاعات دیتابیس WinForms به ساختار جدید تبدیل می‌شود؛ اطلاعات جدیدی با آن ادغام نمی‌شود. فایل ورودی دست‌نخورده باقی می‌ماند و دیتابیس فعلی پس از تهیه نسخه اضطراری جایگزین می‌شود." FontSize="11" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,14"/>
                             <Button Content="انتقال دیتابیس نرم‌افزار قبلی" Command="{Binding ImportLegacyDatabaseCommand}"
                                     Style="{StaticResource ActionButton}" HorizontalAlignment="Right"/>
                         </StackPanel>
@@ -144,7 +144,7 @@
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
             <DockPanel Margin="10,4,10,8">
                 <Button Content="بازگشت به تنظیمات" Command="{Binding BackCommand}" Padding="14,8" Background="#E9EDF3" Foreground="#46546A" BorderThickness="0" DockPanel.Dock="Right"/>
-                <TextBlock Text="مدیریت اطلاعات پایه" FontSize="14" FontWeight="SemiBold" Foreground="#253247" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <TextBlock Text="مدیریت اطلاعات پایه" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,12,0"/>
             </DockPanel>
             <ContentControl Grid.Row="1" Content="{Binding CurrentSectionViewModel}"/>
         </Grid>
