@@ -46,7 +46,7 @@ public partial class ReportPrintPreviewWindow : Window
 
         _document = CreatePrintDocument(width, height);
         PreviewViewer.Document = _document;
-        PageInfoText.Text = $"{GetPaperName()} - {(landscape ? "افقی" : "عمودی")} - {_table.Rows.Count} ردیف";
+        PageInfoText.Text = $"«{GetPaperName()}» - {(landscape ? "افقی" : "عمودی")} - {_table.Rows.Count} ردیف";
     }
 
     private (double Width, double Height) GetPaperDimensions()
@@ -165,7 +165,9 @@ public partial class ReportPrintPreviewWindow : Window
             ticket.PageOrientation = GetOrientation();
             dialog.PrintTicket = ticket;
 
-            dialog.PrintDocument(_document.DocumentPaginator, _reportTitle);
+            // FlowDocument مستقیماً DocumentPaginator ندارد؛ باید از رابط استاندارد WPF استفاده شود.
+            var paginator = ((IDocumentPaginatorSource)_document).DocumentPaginator;
+            dialog.PrintDocument(paginator, _reportTitle);
         }
         catch (Exception ex)
         {
