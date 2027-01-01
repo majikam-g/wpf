@@ -95,6 +95,7 @@ public sealed class ReportsViewModel : ObservableObject
     public bool IsProducerFilterEnabled => !(ShowSuppliedFilter && OnlySupplied);
     public bool IsBranchFilterEnabled => !(ShowSuppliedFilter && OnlySupplied);
 
+    public RelayCommand RefreshCommand { get; }
     public RelayCommand GenerateReportCommand { get; }
     public RelayCommand ExportExcelCommand { get; }
     public RelayCommand PrintCommand { get; }
@@ -103,11 +104,11 @@ public sealed class ReportsViewModel : ObservableObject
     public ReportsViewModel(ReportService reportService)
     {
         _reportService = reportService;
+        RefreshCommand = new RelayCommand(_ => _ = LoadFiltersAsync(), _ => !IsBusy);
         GenerateReportCommand = new RelayCommand(async _ => await GenerateReportAsync(), _ => !IsBusy);
         ExportExcelCommand = new RelayCommand(_ => ExportExcel(), _ => HasReport && !IsBusy);
         PrintCommand = new RelayCommand(_ => PrintReport(), _ => HasReport && !IsBusy);
         ClearFiltersCommand = new RelayCommand(_ => ClearFilters(), _ => !IsBusy);
-        _ = LoadFiltersAsync();
     }
 
     private async Task LoadFiltersAsync()
