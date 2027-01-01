@@ -4,7 +4,6 @@ using Microsoft.Win32;
 using System.Collections.ObjectModel;
 using System.Data;
 using System.Globalization;
-using System.Printing;
 using System.Windows;
 using System.Windows.Documents;
 using System.Windows.Controls;
