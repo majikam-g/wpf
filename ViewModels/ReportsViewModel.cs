@@ -17,7 +17,7 @@ namespace ChanelManagement.ViewModels;
 public sealed class ReportsViewModel : ObservableObject
 {
     private readonly ReportService _reportService;
-    private string _selectedReportType = ReportTypes.Contents;
+    private string _selectedReportType = ChanelManagement.Services.ReportTypes.Contents;
     private ReportFilterItem? _selectedPrimaryTopic;
     private ReportFilterItem? _selectedSecondaryTopic;
     private ReportFilterItem? _selectedProducer;
@@ -33,7 +33,7 @@ public sealed class ReportsViewModel : ObservableObject
     private string _reportTitle = string.Empty;
     private DataView? _reportRows;
 
-    public ObservableCollection<string> ReportTypes { get; } = new(Services.ReportTypes.All);
+    public ObservableCollection<string> ReportTypeOptions { get; } = new(ChanelManagement.Services.ReportTypes.All);
     public ObservableCollection<ReportFilterItem> Topics { get; } = new();
     public ObservableCollection<ReportFilterItem> Producers { get; } = new();
     public ObservableCollection<ReportFilterItem> ContentProducers { get; } = new();
@@ -75,10 +75,10 @@ public sealed class ReportsViewModel : ObservableObject
     public DataView? ReportRows { get => _reportRows; private set { if (SetProperty(ref _reportRows, value)) OnPropertyChanged(nameof(HasReport)); } }
     public bool HasReport => ReportRows is not null && ReportRows.Count > 0;
 
-    public bool ShowProducerFilter => SelectedReportType is ReportTypes.Productions or ReportTypes.Publications or ReportTypes.Producers;
-    public bool ShowContentProducerFilter => SelectedReportType is ReportTypes.Contents or ReportTypes.ContentProducers;
+    public bool ShowProducerFilter => SelectedReportType is ChanelManagement.Services.ReportTypes.Productions or ChanelManagement.Services.ReportTypes.Publications or ChanelManagement.Services.ReportTypes.Producers;
+    public bool ShowContentProducerFilter => SelectedReportType is ReportTypes.Contents or ChanelManagement.Services.ReportTypes.ContentProducers;
     public bool ShowBranchFilter => SelectedReportType is ReportTypes.Productions or ReportTypes.Publications or ReportTypes.Producers;
-    public bool ShowFormatFilter => SelectedReportType is ReportTypes.Productions or ReportTypes.Publications or ReportTypes.ProductionFormats or ReportTypes.PublicationFormats;
+    public bool ShowFormatFilter => SelectedReportType is ReportTypes.Productions or ReportTypes.Publications or ChanelManagement.Services.ReportTypes.ProductionFormats or ChanelManagement.Services.ReportTypes.PublicationFormats;
     public bool ShowSuppliedFilter => SelectedReportType == ReportTypes.Publications || SelectedReportType == ReportTypes.PublicationFormats;
     public bool ShowProductionDateMode => SelectedReportType is ReportTypes.Productions or ReportTypes.Producers or ReportTypes.ProductionFormats;
     public bool IsProducerFilterEnabled => !(ShowSuppliedFilter && OnlySupplied);
