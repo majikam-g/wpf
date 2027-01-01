@@ -107,7 +107,6 @@ public sealed class SettingsViewModel : ObservableObject
         BackCommand = new RelayCommand(_ => { IsHome = true; CurrentSectionViewModel = null; });
         SaveAppearanceCommand = new RelayCommand(_ => SaveAppearance());
 
-        _ = LoadAsync();
     }
 
     private void SaveAppearance()
@@ -298,6 +297,10 @@ public sealed class SettingsViewModel : ObservableObject
     {
         IsHome = true;
         CurrentSectionViewModel = null;
+
+        // در حالت انتقال دیتابیس نباید اتصال دیگری به فایل مقصد باز شود.
+        if (!IsInitialSetup)
+            _ = LoadAsync();
     }
 
     private void OpenSection(object viewModel)
