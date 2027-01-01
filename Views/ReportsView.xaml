@@ -38,7 +38,7 @@
             <Setter Property="GridLinesVisibility" Value="Horizontal"/>
             <Setter Property="RowHeaderWidth" Value="0"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Background" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBackground}"/>
             <Setter Property="RowBackground" Value="White"/>
             <Setter Property="AlternatingRowBackground" Value="#FAFBFD"/>
             <Setter Property="SelectionMode" Value="Single"/>
