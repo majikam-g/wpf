@@ -16,6 +16,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private readonly ProducersViewModel _producersViewModel;
     private readonly SettingsViewModel _settingsViewModel;
     private readonly TopicsViewModel _topicsViewModel;
+    private readonly ReportsViewModel _reportsViewModel;
 
     private NavigationItem? _selectedItem;
     private object? _currentPageViewModel;
@@ -46,7 +47,7 @@ public sealed class MainWindowViewModel : ObservableObject
         PublicationsViewModel publicationsViewModel,
         ProducersViewModel producersViewModel,
         SettingsViewModel settingsViewModel,
-        TopicsViewModel topicsViewModel)
+        TopicsViewModel topicsViewModel,\n        ReportsViewModel reportsViewModel)
     {
         _dashboardViewModel = dashboardViewModel;
         _contentProducersViewModel = contentProducersViewModel;
@@ -55,7 +56,7 @@ public sealed class MainWindowViewModel : ObservableObject
         _publicationsViewModel = publicationsViewModel;
         _producersViewModel = producersViewModel;
         _settingsViewModel = settingsViewModel;
-        _topicsViewModel = topicsViewModel;
+        _topicsViewModel = topicsViewModel;\n        _reportsViewModel = reportsViewModel;
 
         NavigationItems = new ObservableCollection<NavigationItem>
         {
@@ -110,7 +111,7 @@ public sealed class MainWindowViewModel : ObservableObject
             "تهیه‌کنندگان محتوا" => _contentProducersViewModel,
             "تولیدکنندگان" => _producersViewModel,
             "تنظیمات" => _settingsViewModel,
-            "موضوعات" => _topicsViewModel,
+            "موضوعات" => _topicsViewModel,\n            "گزارش‌ها" => _reportsViewModel,
             _ => null
         };
 
