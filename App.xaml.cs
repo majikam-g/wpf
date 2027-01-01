@@ -26,7 +26,7 @@ public partial class App : Application
                     {
                         Directory.CreateDirectory(AppDbContext.DatabaseFolder);
                         options.UseSqlite(
-                            $"Data Source={AppDbContext.DatabasePath};Foreign Keys=True");
+                            $"Data Source={AppDbContext.DatabasePath};Foreign Keys=True;Pooling=False");
                     });
 
                     services.AddTransient<DatabaseConnectionService>();
