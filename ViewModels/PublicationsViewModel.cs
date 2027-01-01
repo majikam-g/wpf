@@ -33,11 +33,13 @@ public sealed class PublicationsViewModel : ObservableObject
     private decimal _seconds;
     private Topic? _selectedPrimaryTopic;
     private Topic? _selectedSecondaryTopic;
+    private bool _isRefreshingTopics;
     private ProductionFormat? _selectedFormat;
     private Production? _selectedProduction;
 
     public ObservableCollection<PublicationListItem> Publications { get; } = new();
     public ObservableCollection<Topic> Topics { get; } = new();
+    public ObservableCollection<Topic> SecondaryTopics { get; } = new();
     public ObservableCollection<ProductionFormat> Formats { get; } = new();
     public ObservableCollection<Production> ProductionsLookup { get; } = new();
 
@@ -105,9 +107,8 @@ public sealed class PublicationsViewModel : ObservableObject
         get => _selectedPrimaryTopic;
         set
         {
-            if (SetProperty(ref _selectedPrimaryTopic, value) &&
-                value is not null && SelectedSecondaryTopic?.Id == value.Id)
-                SelectedSecondaryTopic = null;
+            if (SetProperty(ref _selectedPrimaryTopic, value))
+                RefreshSecondaryTopics();
         }
     }
 
@@ -118,11 +119,11 @@ public sealed class PublicationsViewModel : ObservableObject
         {
             if (value is not null && SelectedPrimaryTopic?.Id == value.Id)
             {
-                SetProperty(ref _selectedSecondaryTopic, null);
                 ErrorMessage = "موضوع اول و دوم نمی‌توانند یکسان باشند.";
                 return;
             }
-            SetProperty(ref _selectedSecondaryTopic, value);
+            if (SetProperty(ref _selectedSecondaryTopic, value) && !_isRefreshingTopics)
+                RefreshSecondaryTopics();
         }
     }
 
@@ -160,6 +161,7 @@ public sealed class PublicationsViewModel : ObservableObject
     public RelayCommand EditCommand { get; }
     public RelayCommand SaveCommand { get; }
     public RelayCommand CancelCommand { get; }
+    public RelayCommand ClearSecondaryTopicCommand { get; }
 
     public PublicationsViewModel(PublicationService service)
     {
@@ -169,6 +171,7 @@ public sealed class PublicationsViewModel : ObservableObject
         EditCommand = new RelayCommand(p => { if (p is PublicationListItem item) _ = BeginEditAsync(item.Id); });
         SaveCommand = new RelayCommand(_ => _ = SaveAsync(), _ => !IsBusy);
         CancelCommand = new RelayCommand(_ => { IsEditorVisible = false; ErrorMessage = string.Empty; });
+        ClearSecondaryTopicCommand = new RelayCommand(_ => SelectedSecondaryTopic = null);
         _ = LoadAsync();
     }
 
@@ -235,6 +238,7 @@ public sealed class PublicationsViewModel : ObservableObject
             await LoadEditorLookupsAsync();
             SelectedPrimaryTopic = Topics.FirstOrDefault();
             SelectedSecondaryTopic = null;
+            RefreshSecondaryTopics();
             SelectedFormat = Formats.FirstOrDefault();
             SelectedProduction = null;
             ClearProductionDetails();
@@ -277,6 +281,7 @@ public sealed class PublicationsViewModel : ObservableObject
                 ? Topics.FirstOrDefault(x => x.Id == publication.PrimaryTopicId.Value) : null;
             SelectedSecondaryTopic = publication.SecondaryTopicId.HasValue
                 ? Topics.FirstOrDefault(x => x.Id == publication.SecondaryTopicId.Value) : null;
+            RefreshSecondaryTopics();
             SelectedFormat = publication.ProductionFormatId.HasValue
                 ? Formats.FirstOrDefault(x => x.Id == publication.ProductionFormatId.Value) : null;
             SelectedProduction = publication.ProductionId.HasValue
@@ -334,6 +339,34 @@ public sealed class PublicationsViewModel : ObservableObject
         catch (Exception ex)
         {
             ErrorMessage = $"خطا در دریافت مشخصات تولید: {ex.Message}";
+        }
+    }
+
+    private void RefreshSecondaryTopics()
+    {
+        if (_isRefreshingTopics) return;
+
+        _isRefreshingTopics = true;
+        try
+        {
+            int? secondaryId = SelectedSecondaryTopic?.Id;
+            int? primaryId = SelectedPrimaryTopic?.Id;
+            SecondaryTopics.Clear();
+            foreach (var topic in Topics.Where(x =>
+                         (x.IsActive || x.Id == secondaryId) && x.Id != primaryId)
+                     .OrderBy(x => x.Title))
+                SecondaryTopics.Add(topic);
+
+            var selected = SecondaryTopics.FirstOrDefault(x => x.Id == secondaryId);
+            if (!ReferenceEquals(_selectedSecondaryTopic, selected))
+            {
+                _selectedSecondaryTopic = selected;
+                OnPropertyChanged(nameof(SelectedSecondaryTopic));
+            }
+        }
+        finally
+        {
+            _isRefreshingTopics = false;
         }
     }
 
