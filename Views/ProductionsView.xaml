@@ -185,7 +185,7 @@
 
                             <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,9,12">
                                 <TextBlock Text="موضوع اول *" Style="{StaticResource FieldLabel}"/>
-                                <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding Topics}"
+                                <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding PrimaryTopics}"
                                           SelectedItem="{Binding SelectedPrimaryTopic}" DisplayMemberPath="Title"
                                           IsEnabled="{Binding IsTopicEditable}"/>
                             </StackPanel>
