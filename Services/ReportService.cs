@@ -275,7 +275,7 @@ public sealed class ReportService
     private static async Task<DataTable> TopicsReportAsync(AppDbContext db, ReportFilter f, CancellationToken ct)
     {
         var topics = await db.Topics.AsNoTracking()
-            .Where(x => !f.PrimaryTopicId.HasValue || x.Id == f.PrimaryTopicId.Value)
+            .Where(x => !f.PrimaryTopicId.HasValue || x.Id == f.PrimaryTopicId.Value || (f.SecondaryTopicId.HasValue && x.Id == f.SecondaryTopicId.Value))
             .OrderBy(x => x.Title).Select(x => new { x.Id, x.Title }).ToListAsync(ct);
         var t = Table("موضوع", "جایگاه", "تعداد محتوا", "تعداد تولید", "تعداد انتشار");
         foreach (var topic in topics)
