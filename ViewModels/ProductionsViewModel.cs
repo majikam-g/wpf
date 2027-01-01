@@ -184,7 +184,7 @@ public sealed class ProductionsViewModel : ObservableObject
                 return;
             }
             if (SetProperty(ref _selectedSecondaryTopic, value) && !_isRefreshingTopics)
-                RefreshSecondaryTopics();
+                RefreshTopicCollections();
         }
     }
     public ProductionCollection? SelectedCollection { get => _selectedCollection; set => SetProperty(ref _selectedCollection, value); }
