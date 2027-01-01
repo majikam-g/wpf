@@ -74,12 +74,14 @@ public sealed class DatabaseBackupService
             using var source = new SqliteConnection(new SqliteConnectionStringBuilder
             {
                 DataSource = temporaryPath,
-                Mode = SqliteOpenMode.ReadOnly
+                Mode = SqliteOpenMode.ReadOnly,
+            Pooling = false
             }.ToString());
             using var destination = new SqliteConnection(new SqliteConnectionStringBuilder
             {
                 DataSource = databasePath,
-                Mode = SqliteOpenMode.ReadWrite
+                Mode = SqliteOpenMode.ReadWrite,
+            Pooling = false
             }.ToString());
 
             source.Open();
@@ -111,12 +113,14 @@ public sealed class DatabaseBackupService
         using var source = new SqliteConnection(new SqliteConnectionStringBuilder
         {
             DataSource = AppDbContext.DatabasePath,
-            Mode = SqliteOpenMode.ReadOnly
+            Mode = SqliteOpenMode.ReadOnly,
+            Pooling = false
         }.ToString());
         using var destination = new SqliteConnection(new SqliteConnectionStringBuilder
         {
             DataSource = backupPath,
-            Mode = SqliteOpenMode.ReadWriteCreate
+            Mode = SqliteOpenMode.ReadWriteCreate,
+            Pooling = false
         }.ToString());
 
         source.Open();
@@ -130,12 +134,14 @@ public sealed class DatabaseBackupService
         using var source = new SqliteConnection(new SqliteConnectionStringBuilder
         {
             DataSource = sourcePath,
-            Mode = SqliteOpenMode.ReadOnly
+            Mode = SqliteOpenMode.ReadOnly,
+            Pooling = false
         }.ToString());
         using var destination = new SqliteConnection(new SqliteConnectionStringBuilder
         {
             DataSource = destinationPath,
-            Mode = SqliteOpenMode.ReadWriteCreate
+            Mode = SqliteOpenMode.ReadWriteCreate,
+            Pooling = false
         }.ToString());
 
         source.Open();
@@ -148,7 +154,8 @@ public sealed class DatabaseBackupService
         using var connection = new SqliteConnection(new SqliteConnectionStringBuilder
         {
             DataSource = path,
-            Mode = SqliteOpenMode.ReadOnly
+            Mode = SqliteOpenMode.ReadOnly,
+            Pooling = false
         }.ToString());
 
         connection.Open();
