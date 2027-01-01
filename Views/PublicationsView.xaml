@@ -182,7 +182,7 @@
                             <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,9,12"
                                         Visibility="{Binding IsAcquired, Converter={StaticResource BoolToVisibility}}">
                                 <TextBlock Text="موضوع اول *" Style="{StaticResource FieldLabel}"/>
-                                <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding Topics}"
+                                <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding PrimaryTopics}"
                                           SelectedItem="{Binding SelectedPrimaryTopic}" DisplayMemberPath="Title"/>
                             </StackPanel>
                             <StackPanel Grid.Row="1" Grid.Column="1" Margin="9,0,0,12"
