@@ -43,6 +43,7 @@ public partial class App : Application
                     services.AddTransient<TopicService>();
                     services.AddSingleton<SettingsFileDialogService>();
                     services.AddTransient<ProductionFormatService>();
+                    services.AddSingleton<ReportService>();
 
                     services.AddSingleton<DashboardViewModel>();
                     services.AddSingleton<BranchesViewModel>();
@@ -53,6 +54,7 @@ public partial class App : Application
                     services.AddSingleton<ProducersViewModel>();
                     services.AddSingleton<ProductionFormatsViewModel>();
                     services.AddSingleton<TopicsViewModel>();
+                    services.AddSingleton<ReportsViewModel>();
                     services.AddSingleton<SettingsViewModel>();
                     services.AddSingleton<MainWindowViewModel>();
                     services.AddSingleton<MainWindow>();
