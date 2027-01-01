@@ -1,13 +1,10 @@
 using ChanelManagement.Services;
 using ChanelManagement.ViewModels.Base;
+using ChanelManagement.Views;
 using Microsoft.Win32;
 using System.Collections.ObjectModel;
 using System.Data;
-using System.Globalization;
 using System.Windows;
-using System.Windows.Documents;
-using System.Windows.Controls;
-using System.Windows.Media;
 
 namespace ChanelManagement.ViewModels;
 
@@ -209,80 +206,18 @@ public sealed class ReportsViewModel : ObservableObject
     private void PrintReport()
     {
         if (ReportRows?.Table is not { } table || ReportRows.Count == 0) return;
+
         try
         {
-            var dialog = new PrintDialog();
-            if (dialog.ShowDialog() != true) return;
-            var document = CreatePrintDocument(table, dialog);
-            dialog.PrintDocument(((IDocumentPaginatorSource)document).DocumentPaginator, ReportTitle);
+            var preview = new ReportPrintPreviewWindow(table, ReportTitle)
+            {
+                Owner = Application.Current.MainWindow
+            };
+            preview.ShowDialog();
         }
-        catch (Exception ex) { ErrorMessage = $"چاپ گزارش ناموفق بود: {ex.Message}"; }
-    }
-
-    private FlowDocument CreatePrintDocument(DataTable table, PrintDialog dialog)
-    {
-        double width = dialog.PrintableAreaWidth;
-        double height = dialog.PrintableAreaHeight;
-        var document = new FlowDocument
+        catch (Exception ex)
         {
-            FlowDirection = FlowDirection.RightToLeft,
-            FontFamily = new FontFamily("Segoe UI"),
-            FontSize = 9,
-            PageWidth = width,
-            PageHeight = height,
-            PagePadding = new Thickness(28),
-            ColumnWidth = width
-        };
-        document.Blocks.Add(new Paragraph(new Run(ReportTitle))
-        {
-            FontSize = 16, FontWeight = FontWeights.Bold,
-            TextAlignment = TextAlignment.Center,
-            Margin = new Thickness(0, 0, 0, 8)
-        });
-        document.Blocks.Add(new Paragraph(new Run($"تاریخ تهیه گزارش: {DateTime.Now:yyyy/MM/dd HH:mm}"))
-        {
-            FontSize = 8, TextAlignment = TextAlignment.Left,
-            Margin = new Thickness(0, 0, 0, 12)
-        });
-
-        var reportTable = new Table { CellSpacing = 0 };
-        int columnCount = Math.Max(1, table.Columns.Count);
-        double columnWidth = Math.Max(45, (width - 56) / columnCount);
-        for (int i = 0; i < columnCount; i++)
-            reportTable.Columns.Add(new TableColumn { Width = new GridLength(columnWidth) });
-
-        var group = new TableRowGroup();
-        var header = new TableRow();
-        foreach (DataColumn column in table.Columns)
-            header.Cells.Add(PrintCell(column.ColumnName, true));
-        group.Rows.Add(header);
-
-        foreach (DataRow dataRow in table.Rows)
-        {
-            var row = new TableRow();
-            foreach (DataColumn column in table.Columns)
-                row.Cells.Add(PrintCell(Convert.ToString(dataRow[column], CultureInfo.CurrentCulture) ?? string.Empty, false));
-            group.Rows.Add(row);
+            ErrorMessage = $"بازکردن پیش‌نمایش چاپ ناموفق بود: {ex.Message}";
         }
-        reportTable.RowGroups.Add(group);
-        document.Blocks.Add(reportTable);
-        return document;
-    }
-
-    private static TableCell PrintCell(string value, bool header)
-    {
-        var paragraph = new Paragraph(new Run(value))
-        {
-            Margin = new Thickness(2),
-            FontWeight = header ? FontWeights.Bold : FontWeights.Normal,
-            TextAlignment = TextAlignment.Right
-        };
-        return new TableCell(paragraph)
-        {
-            Padding = new Thickness(4),
-            BorderBrush = Brushes.Gray,
-            BorderThickness = new Thickness(0.5),
-            Background = header ? new SolidColorBrush(Color.FromRgb(226, 234, 245)) : Brushes.White
-        };
     }
 }
