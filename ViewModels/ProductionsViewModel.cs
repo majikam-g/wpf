@@ -52,6 +52,7 @@ public sealed class ProductionsViewModel : ObservableObject
     public ObservableCollection<ProductionFormat> Formats { get; } = new();
     public ObservableCollection<Branch> Branches { get; } = new();
     public ObservableCollection<Topic> Topics { get; } = new();
+    public ObservableCollection<Topic> PrimaryTopics { get; } = new();
     public ObservableCollection<Topic> SecondaryTopics { get; } = new();
     public ObservableCollection<ProductionCollection> Collections { get; } = new();
 
@@ -166,7 +167,7 @@ public sealed class ProductionsViewModel : ObservableObject
         {
             if (SetProperty(ref _selectedPrimaryTopic, value))
             {
-                RefreshSecondaryTopics();
+                RefreshTopicCollections();
                 UpdateTopicSelection();
             }
         }
@@ -374,25 +375,40 @@ public sealed class ProductionsViewModel : ObservableObject
         finally { IsBusy = false; }
     }
 
-    private void RefreshSecondaryTopics()
+    private void RefreshTopicCollections()
     {
         if (_isRefreshingTopics) return;
 
         _isRefreshingTopics = true;
         try
         {
-            int? secondaryId = SelectedSecondaryTopic?.Id;
             int? primaryId = SelectedPrimaryTopic?.Id;
+            int? secondaryId = SelectedSecondaryTopic?.Id;
+
+            PrimaryTopics.Clear();
+            foreach (var topic in Topics.Where(x =>
+                         (x.IsActive || x.Id == primaryId) && x.Id != secondaryId)
+                     .OrderBy(x => x.Title))
+                PrimaryTopics.Add(topic);
+
             SecondaryTopics.Clear();
             foreach (var topic in Topics.Where(x =>
                          (x.IsActive || x.Id == secondaryId) && x.Id != primaryId)
                      .OrderBy(x => x.Title))
                 SecondaryTopics.Add(topic);
 
-            var selected = SecondaryTopics.FirstOrDefault(x => x.Id == secondaryId);
-            if (!ReferenceEquals(_selectedSecondaryTopic, selected))
+            var primary = PrimaryTopics.FirstOrDefault(x => x.Id == primaryId);
+            var secondary = SecondaryTopics.FirstOrDefault(x => x.Id == secondaryId);
+
+            if (!ReferenceEquals(_selectedPrimaryTopic, primary))
             {
-                _selectedSecondaryTopic = selected;
+                _selectedPrimaryTopic = primary;
+                OnPropertyChanged(nameof(SelectedPrimaryTopic));
+            }
+
+            if (!ReferenceEquals(_selectedSecondaryTopic, secondary))
+            {
+                _selectedSecondaryTopic = secondary;
                 OnPropertyChanged(nameof(SelectedSecondaryTopic));
             }
         }
