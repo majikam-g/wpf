@@ -227,10 +227,10 @@ public sealed class ReportService
                 Source = x.ProductionId.HasValue ? "تولید خودمان" : "اثر تأمینی",
                 Producer = x.ProductionId.HasValue ? x.Production!.Producer.FullName : "",
                 Primary = x.ProductionId.HasValue
-                    ? (x.Production.PrimaryTopic == null ? "" : x.Production.PrimaryTopic.Title)
+                    ? (x.Production!.PrimaryTopic == null ? "" : x.Production.PrimaryTopic.Title)
                     : (x.PrimaryTopic == null ? "" : x.PrimaryTopic.Title),
                 Secondary = x.ProductionId.HasValue
-                    ? (x.Production.SecondaryTopic == null ? "" : x.Production.SecondaryTopic.Title)
+                    ? (x.Production!.SecondaryTopic == null ? "" : x.Production.SecondaryTopic.Title)
                     : (x.SecondaryTopic == null ? "" : x.SecondaryTopic.Title),
                 Format = x.ProductionId.HasValue ? x.Production!.ProductionFormat.Title : (x.ProductionFormat == null ? "" : x.ProductionFormat.Title),
                 Unit = x.ProductionId.HasValue ? x.Production!.ProductionFormat.QuantityUnit : (x.ProductionFormat == null ? "" : x.ProductionFormat.QuantityUnit),
