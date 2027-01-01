@@ -185,7 +185,7 @@ public sealed class ReportsViewModel : ObservableObject
 
     private void ExportExcel()
     {
-        if (ReportRows is null || ReportRows.Count == 0) return;
+        if (ReportRows?.Table is not { } table || ReportRows.Count == 0) return;
         var dialog = new SaveFileDialog
         {
             Filter = "Excel Workbook (*.xlsx)|*.xlsx",
@@ -196,7 +196,7 @@ public sealed class ReportsViewModel : ObservableObject
         if (dialog.ShowDialog() != true) return;
         try
         {
-            ExcelReportExportService.Export(ReportRows.Table, dialog.FileName, ReportTitle);
+            ExcelReportExportService.Export(table, dialog.FileName, ReportTitle);
             ErrorMessage = $"فایل اکسل ذخیره شد: {dialog.FileName}";
         }
         catch (Exception ex) { ErrorMessage = $"ایجاد فایل اکسل ناموفق بود: {ex.Message}"; }
@@ -204,13 +204,13 @@ public sealed class ReportsViewModel : ObservableObject
 
     private void PrintReport()
     {
-        if (ReportRows is null || ReportRows.Count == 0) return;
+        if (ReportRows?.Table is not { } table || ReportRows.Count == 0) return;
         try
         {
             var dialog = new PrintDialog();
             if (dialog.ShowDialog() != true) return;
-            var document = CreatePrintDocument(ReportRows.Table, dialog);
-            dialog.PrintDocument(document.DocumentPaginator, ReportTitle);
+            var document = CreatePrintDocument(table, dialog);
+            dialog.PrintDocument(((IDocumentPaginatorSource)document).DocumentPaginator, ReportTitle);
         }
         catch (Exception ex) { ErrorMessage = $"چاپ گزارش ناموفق بود: {ex.Message}"; }
     }
