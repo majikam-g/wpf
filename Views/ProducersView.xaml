@@ -38,8 +38,8 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="مدیریت تولیدکنندگان" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
-                <TextBlock Text="مشاهده، جستجو و مدیریت تولیدکنندگان ثبت‌شده" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,6,0,0"/>
+                <TextBlock Text="مدیریت تولیدکنندگان" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                <TextBlock Text="مشاهده، جستجو و مدیریت تولیدکنندگان ثبت‌شده" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,6,0,0"/>
             </StackPanel>
             <Button Grid.Column="1" Content="+ افزودن تولیدکننده" Style="{StaticResource PrimaryButtonStyle}"
                     Command="{Binding AddCommand}" VerticalAlignment="Center"/>
@@ -90,9 +90,9 @@
                 <StackPanel>
                     <TextBlock Text="{Binding EditorTitle}" FontSize="14" FontWeight="SemiBold"
                                Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,18"/>
-                    <TextBlock Text="نام تولیدکننده" FontSize="11" Foreground="#586579" Margin="0,0,0,7"/>
+                    <TextBlock Text="نام تولیدکننده" FontSize="12" Foreground="#586579" Margin="0,0,0,7"/>
                     <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}"/>
-                    <TextBlock Text="مسیر پوشه (نمایشی)" FontSize="11" Foreground="#586579" Margin="0,14,0,7"/>
+                    <TextBlock Text="مسیر پوشه (نمایشی)" FontSize="12" Foreground="#586579" Margin="0,14,0,7"/>
                     <TextBox Text="{Binding FolderPath, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
                              Height="58" VerticalContentAlignment="Top"/>
                     <CheckBox Content="تولیدکننده فعال است" IsChecked="{Binding IsActive}"
