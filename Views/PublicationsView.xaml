@@ -167,12 +167,14 @@
                                         <TextBlock Text="{Binding ProductionPrimaryTopicTitle}" Foreground="#253247"/>
                                     </StackPanel>
                                     <StackPanel Grid.Row="1" Grid.Column="1" Margin="8">
-                                        <TextBlock Text="موضوع دوم / مقدار" Style="{StaticResource FieldLabel}"/>
-                                        <TextBlock Foreground="#253247">
-                                            <Run Text="{Binding ProductionSecondaryTopicTitle, Mode=OneWay}"/>
-                                            <Run Text="  |  "/>
-                                            <Run Text="{Binding ProductionQuantityText, Mode=OneWay}"/>
-                                        </TextBlock>
+                                        <TextBlock Text="موضوع دوم" Style="{StaticResource FieldLabel}"/>
+                                        <TextBlock Text="{Binding ProductionSecondaryTopicTitle, Mode=OneWay}"
+                                                   Foreground="#253247"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="2" Grid.Column="1" Margin="8">
+                                        <TextBlock Text="مقدار" Style="{StaticResource FieldLabel}"/>
+                                        <TextBlock Text="{Binding ProductionQuantityText, Mode=OneWay}"
+                                                   Foreground="#253247"/>
                                     </StackPanel>
                                 </Grid>
                             </StackPanel>
@@ -186,8 +188,15 @@
                             <StackPanel Grid.Row="1" Grid.Column="1" Margin="9,0,0,12"
                                         Visibility="{Binding IsAcquired, Converter={StaticResource BoolToVisibility}}">
                                 <TextBlock Text="موضوع دوم (اختیاری)" Style="{StaticResource FieldLabel}"/>
-                                <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding Topics}"
-                                          SelectedItem="{Binding SelectedSecondaryTopic}" DisplayMemberPath="Title"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Left" Content="پاک‌کردن"
+                                            Command="{Binding ClearSecondaryTopicCommand}"
+                                            Padding="10,0" Height="36" Margin="8,0,0,0"
+                                            Background="#EEF3FA" Foreground="#3478D4"
+                                            BorderThickness="0"/>
+                                    <ComboBox Style="{StaticResource EditorComboBox}" ItemsSource="{Binding SecondaryTopics}"
+                                              SelectedItem="{Binding SelectedSecondaryTopic}" DisplayMemberPath="Title"/>
+                                </DockPanel>
                             </StackPanel>
 
                             <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,9,12"
