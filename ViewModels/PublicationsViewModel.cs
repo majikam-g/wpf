@@ -173,7 +173,7 @@ public sealed class PublicationsViewModel : ObservableObject
         SaveCommand = new RelayCommand(_ => _ = SaveAsync(), _ => !IsBusy);
         CancelCommand = new RelayCommand(_ => { IsEditorVisible = false; ErrorMessage = string.Empty; });
         ClearSecondaryTopicCommand = new RelayCommand(_ => SelectedSecondaryTopic = null);
-        _ = LoadAsync();
+
     }
 
     private async Task LoadAsync()

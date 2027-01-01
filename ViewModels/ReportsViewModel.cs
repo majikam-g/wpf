@@ -67,7 +67,20 @@ public sealed class ReportsViewModel : ObservableObject
     public bool OnlySupplied { get => _onlySupplied; set { if (SetProperty(ref _onlySupplied, value)) { OnPropertyChanged(nameof(IsProducerFilterEnabled)); OnPropertyChanged(nameof(IsBranchFilterEnabled)); } } }
     public bool UseProductionDate { get => _useProductionDate; set { if (SetProperty(ref _useProductionDate, value)) OnPropertyChanged(nameof(UseDeliveryDate)); } }
     public bool UseDeliveryDate { get => !_useProductionDate; set { if (value) UseProductionDate = false; } }
-    public bool IsBusy { get => _isBusy; private set => SetProperty(ref _isBusy, value); }
+    public bool IsBusy
+    {
+        get => _isBusy;
+        private set
+        {
+            if (SetProperty(ref _isBusy, value))
+            {
+                RefreshCommand.RaiseCanExecuteChanged();
+                GenerateReportCommand.RaiseCanExecuteChanged();
+                ExportExcelCommand.RaiseCanExecuteChanged();
+                PrintCommand.RaiseCanExecuteChanged();
+            }
+        }
+    }
     public string ErrorMessage { get => _errorMessage; private set => SetProperty(ref _errorMessage, value); }
     public string ReportTitle { get => _reportTitle; private set => SetProperty(ref _reportTitle, value); }
     public DataView? ReportRows { get => _reportRows; private set { if (SetProperty(ref _reportRows, value)) OnPropertyChanged(nameof(HasReport)); } }

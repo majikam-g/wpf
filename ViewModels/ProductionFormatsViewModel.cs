@@ -63,7 +63,7 @@ public sealed class ProductionFormatsViewModel : ObservableObject
         EditCommand = new RelayCommand(p => { if (p is ProductionFormatListItem item) BeginEdit(item); });
         SaveCommand = new RelayCommand(_ => _ = SaveAsync(), _ => !IsBusy);
         CancelCommand = new RelayCommand(_ => IsEditorVisible = false);
-        _ = LoadAsync();
+
     }
 
     private async Task LoadAsync()

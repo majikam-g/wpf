@@ -2,6 +2,8 @@ using System.Collections.ObjectModel;
 using ChanelManagement.ViewModels.Base;
 using ChanelManagement.Services;
 using System.Windows;
+using System.IO;
+using ChanelManagement.Data;
 
 namespace ChanelManagement.ViewModels;
 
@@ -144,5 +146,38 @@ public sealed class MainWindowViewModel : ObservableObject
 
         OnPropertyChanged(nameof(CurrentPageTitle));
         OnPropertyChanged(nameof(CurrentPageDescription));
+
+        // بارگذاری هر صفحه فقط هنگام ورود به آن انجام می‌شود تا شروع برنامه سبک بماند.
+        if (!File.Exists(AppDbContext.DatabasePath) ||
+            LegacyDatabaseUpgradeService.RequiresInitialSetup(AppDbContext.DatabasePath))
+            return;
+
+        switch (item.Title)
+        {
+            case "داشبورد":
+                _dashboardViewModel.RefreshCommand.Execute(null);
+                break;
+            case "مدیریت محتوا":
+                _contentsViewModel.RefreshCommand.Execute(null);
+                break;
+            case "تولیدات":
+                _productionsViewModel.RefreshCommand.Execute(null);
+                break;
+            case "انتشارها":
+                _publicationsViewModel.RefreshCommand.Execute(null);
+                break;
+            case "تهیه‌کنندگان محتوا":
+                _contentProducersViewModel.RefreshCommand.Execute(null);
+                break;
+            case "تولیدکنندگان":
+                _producersViewModel.RefreshCommand.Execute(null);
+                break;
+            case "موضوعات":
+                _topicsViewModel.RefreshCommand.Execute(null);
+                break;
+            case "گزارش‌ها":
+                _reportsViewModel.RefreshCommand.Execute(null);
+                break;
+        }
     }
 }

@@ -209,7 +209,7 @@ public sealed class ProductionsViewModel : ObservableObject
         OpenFolderCommand = new RelayCommand(_ => OpenFolder());
         AddCollectionCommand = new RelayCommand(_ => _ = AddCollectionAsync());
         ClearSecondaryTopicCommand = new RelayCommand(_ => SelectedSecondaryTopic = null, _ => IsTopicEditable);
-        _ = LoadAsync();
+
     }
 
     private async Task LoadAsync()

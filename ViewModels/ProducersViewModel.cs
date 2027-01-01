@@ -107,7 +107,7 @@ public sealed class ProducersViewModel : ObservableObject
         SaveCommand = new RelayCommand(_ => _ = SaveAsync(), _ => !IsBusy);
         CancelCommand = new RelayCommand(_ => CloseEditor());
 
-        _ = LoadAsync();
+
     }
 
     private async Task LoadAsync()

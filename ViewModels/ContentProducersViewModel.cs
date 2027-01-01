@@ -313,7 +313,7 @@ public sealed class ContentProducersViewModel : ObservableObject
             return;
 
         _pageNumber = nextPage;
-        _ = LoadAsync();
+
         UpdatePagingCommands();
     }
 

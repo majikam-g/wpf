@@ -215,7 +215,7 @@ public sealed class ContentsViewModel : ObservableObject
             if (_reloadRequested)
             {
                 _reloadRequested = false;
-                _ = LoadAsync();
+        
             }
         }
     }
