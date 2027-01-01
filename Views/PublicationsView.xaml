@@ -169,9 +169,9 @@
                                     <StackPanel Grid.Row="1" Grid.Column="1" Margin="8">
                                         <TextBlock Text="موضوع دوم / مقدار" Style="{StaticResource FieldLabel}"/>
                                         <TextBlock Foreground="#253247">
-                                            <Run Text="{Binding ProductionSecondaryTopicTitle}"/>
+                                            <Run Text="{Binding ProductionSecondaryTopicTitle, Mode=OneWay}"/>
                                             <Run Text="  |  "/>
-                                            <Run Text="{Binding ProductionQuantityText}"/>
+                                            <Run Text="{Binding ProductionQuantityText, Mode=OneWay}"/>
                                         </TextBlock>
                                     </StackPanel>
                                 </Grid>
