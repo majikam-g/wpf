@@ -36,7 +36,7 @@
 
         <Border Grid.Row="1" Background="#DCE3EC" CornerRadius="10" Padding="12">
             <FlowDocumentReader x:Name="PreviewViewer" ViewingMode="Page"
-                                IsToolBarVisible="True" Background="#DCE3EC"/>
+                                Background="#DCE3EC"/>
         </Border>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,12,0,0">
