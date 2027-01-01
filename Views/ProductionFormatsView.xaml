@@ -24,7 +24,7 @@
             <Button Content="+ قالب جدید" DockPanel.Dock="Left" Style="{StaticResource ActionButton}" Command="{Binding AddCommand}"/>
             <StackPanel>
                 <TextBlock Text="مدیریت قالب‌های تولید" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
-                <TextBlock Text="تعریف عنوان قالب، واحد مقدار و وضعیت فعال بودن" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0"/>
+                <TextBlock Text="تعریف عنوان قالب، واحد مقدار و وضعیت فعال بودن" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0"/>
             </StackPanel>
         </DockPanel>
         <Grid Grid.Row="1">
