@@ -67,7 +67,7 @@ public sealed class UserPreferencesService
     {
         string fontUri = FontName == "BYekan"
             ? "pack://application:,,,/Fonts/#B Yekan"
-            : "pack://application:,,,/Fonts/#Shabnam";
+            : "pack://application:,,,/Fonts/#Shabnam Light FD";
 
         Application.Current.Resources["AppFontFamily"] = new FontFamily(fontUri);
     }
