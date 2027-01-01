@@ -35,9 +35,6 @@ public sealed class SettingsViewModel : ObservableObject
     public ObservableCollection<string> AvailableFonts { get; } = new()
     {
         "Shabnam Light FD",
-        "Shabnam FD",
-        "Shabnam Medium FD",
-        "Shabnam Thin FD",
         "B Yekan"
     };
     public string SelectedFontName { get => _selectedFontName; set => SetProperty(ref _selectedFontName, value); }

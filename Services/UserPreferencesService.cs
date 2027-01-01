@@ -2,6 +2,7 @@ using System.IO;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Controls;
 
 namespace ChanelManagement.Services;
 
@@ -63,21 +64,27 @@ public sealed class UserPreferencesService
 
     public void ApplyFont()
     {
-        // نام خانواده‌ها دقیقاً مطابق FontManager نسخه WinForms انتخاب شده‌اند.
         string familyName = NormalizeFontName(FontName);
-        Application.Current.Resources["AppFontFamily"] =
-            new FontFamily($"pack://application:,,,/Fonts/#{familyName}");
+
+        // مسیر نسبی به Resource اسمبلی است؛ نام خانواده باید با نام داخلی TTF تطابق داشته باشد.
+        var fontFamily = new FontFamily(
+            new Uri("pack://application:,,,/", UriKind.Absolute),
+            $"./Fonts/#{familyName}");
+
+        Application.Current.Resources["AppFontFamily"] = fontFamily;
+        FontName = familyName;
+
+        // ارجاع پویا را روی پنجره‌های باز نیز اعمال می‌کنیم تا تغییر فونت فوراً منتشر شود.
+        foreach (Window window in Application.Current.Windows)
+            window.SetResourceReference(Control.FontFamilyProperty, "AppFontFamily");
     }
 
     private static string NormalizeFontName(string? fontName)
     {
-        // سازگاری با نام‌هایی که در نسخه‌های قبلی تنظیمات ذخیره شده‌اند.
-        return fontName switch
+        // فقط دو خانواده فونت پشتیبانی می‌شوند؛ نام‌های قدیمی نیز به همین دو نگاشت می‌شوند.
+        return fontName?.Trim() switch
         {
             "BYekan" or "B Yekan" => "B Yekan",
-            "Shabnam-FD" or "Shabnam FD" => "Shabnam FD",
-            "Shabnam-Medium-FD" or "Shabnam Medium FD" => "Shabnam Medium FD",
-            "Shabnam-Thin-FD" or "Shabnam Thin FD" => "Shabnam Thin FD",
             "Shabnam-Light-FD" or "Shabnam Light FD" => "Shabnam Light FD",
             _ => DefaultFontName
         };
