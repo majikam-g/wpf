@@ -153,9 +153,9 @@ public sealed class ReportService
         if (f.BranchId.HasValue) q = q.Where(x => x.BranchId == f.BranchId.Value);
         if (f.FormatId.HasValue) q = q.Where(x => x.ProductionFormatId == f.FormatId.Value);
         if (f.PrimaryTopicId.HasValue) q = q.Where(x =>
-            (x.ContentId.HasValue ? x.Content!.PrimaryTopicId : x.PrimaryTopicId) == f.PrimaryTopicId.Value);
+            x.PrimaryTopicId == f.PrimaryTopicId.Value);
         if (f.SecondaryTopicId.HasValue) q = q.Where(x =>
-            (x.ContentId.HasValue ? x.Content!.SecondaryTopicId : x.SecondaryTopicId) == f.SecondaryTopicId.Value);
+            x.SecondaryTopicId == f.SecondaryTopicId.Value);
         return q;
     }
 
@@ -176,13 +176,13 @@ public sealed class ReportService
         if (f.PrimaryTopicId.HasValue)
             q = q.Where(x => x.ProductionId.HasValue
                 ? (x.Production!.ContentId.HasValue
-                    ? x.Production.Content!.PrimaryTopicId == f.PrimaryTopicId.Value
+                    ? x.Production.PrimaryTopicId == f.PrimaryTopicId.Value
                     : x.Production.PrimaryTopicId == f.PrimaryTopicId.Value)
                 : x.PrimaryTopicId == f.PrimaryTopicId.Value);
         if (f.SecondaryTopicId.HasValue)
             q = q.Where(x => x.ProductionId.HasValue
                 ? (x.Production!.ContentId.HasValue
-                    ? x.Production.Content!.SecondaryTopicId == f.SecondaryTopicId.Value
+                    ? x.Production.SecondaryTopicId == f.SecondaryTopicId.Value
                     : x.Production.SecondaryTopicId == f.SecondaryTopicId.Value)
                 : x.SecondaryTopicId == f.SecondaryTopicId.Value);
         return q;
@@ -206,8 +206,8 @@ public sealed class ReportService
         var rows = await FilterProductions(db.Productions.AsNoTracking(), f)
             .OrderByDescending(x => x.ProductionDate).ThenByDescending(x => x.DeliveryDate)
             .Select(x => new { x.Code, x.Title, Producer = x.Producer.FullName, Branch = x.Branch.Title,
-                Primary = x.ContentId.HasValue ? x.Content!.PrimaryTopic.Title : (x.PrimaryTopic == null ? "" : x.PrimaryTopic.Title),
-                Secondary = x.ContentId.HasValue ? (x.Content!.SecondaryTopic == null ? "" : x.Content.SecondaryTopic.Title) : (x.SecondaryTopic == null ? "" : x.SecondaryTopic.Title),
+                Primary = x.PrimaryTopic == null ? "" : x.PrimaryTopic.Title,
+                Secondary = x.SecondaryTopic == null ? "" : x.SecondaryTopic.Title,
                 Format = x.ProductionFormat.Title, Unit = x.ProductionFormat.QuantityUnit, x.Quantity,
                 x.DeliveryDate, x.ProductionDate, Source = x.ContentId.HasValue ? x.Content!.Title : "مستقل از محتوا",
                 x.Description, x.Notes, x.HasLogoFile, x.HasNoLogoFile })
@@ -227,10 +227,10 @@ public sealed class ReportService
                 Source = x.ProductionId.HasValue ? "تولید خودمان" : "اثر تأمینی",
                 Producer = x.ProductionId.HasValue ? x.Production!.Producer.FullName : "",
                 Primary = x.ProductionId.HasValue
-                    ? (x.Production!.ContentId.HasValue ? x.Production.Content!.PrimaryTopic.Title : (x.Production.PrimaryTopic == null ? "" : x.Production.PrimaryTopic.Title))
+                    ? (x.Production.PrimaryTopic == null ? "" : x.Production.PrimaryTopic.Title)
                     : (x.PrimaryTopic == null ? "" : x.PrimaryTopic.Title),
                 Secondary = x.ProductionId.HasValue
-                    ? (x.Production!.ContentId.HasValue ? (x.Production.Content!.SecondaryTopic == null ? "" : x.Production.Content.SecondaryTopic.Title) : (x.Production.SecondaryTopic == null ? "" : x.Production.SecondaryTopic.Title))
+                    ? (x.Production.SecondaryTopic == null ? "" : x.Production.SecondaryTopic.Title)
                     : (x.SecondaryTopic == null ? "" : x.SecondaryTopic.Title),
                 Format = x.ProductionId.HasValue ? x.Production!.ProductionFormat.Title : (x.ProductionFormat == null ? "" : x.ProductionFormat.Title),
                 Unit = x.ProductionId.HasValue ? x.Production!.ProductionFormat.QuantityUnit : (x.ProductionFormat == null ? "" : x.ProductionFormat.QuantityUnit),
@@ -262,7 +262,7 @@ public sealed class ReportService
             .Select(x => new { Producer = x.Producer.FullName, x.Code, x.Title, Branch = x.Branch.Title,
                 Format = x.ProductionFormat.Title, Unit = x.ProductionFormat.QuantityUnit, x.Quantity,
                 x.DeliveryDate, x.ProductionDate, x.PrimaryTopicId, x.SecondaryTopicId,
-                Primary = x.ContentId.HasValue ? x.Content!.PrimaryTopic.Title : (x.PrimaryTopic == null ? "" : x.PrimaryTopic.Title),
+                Primary = x.PrimaryTopic == null ? "" : x.PrimaryTopic.Title,
                 Secondary = x.ContentId.HasValue ? (x.Content!.SecondaryTopic == null ? "" : x.Content.SecondaryTopic.Title) : (x.SecondaryTopic == null ? "" : x.SecondaryTopic.Title) })
             .ToListAsync(ct);
         var t = Table("تولیدکننده", "کد تولید", "عنوان", "شعبه", "موضوع اول", "موضوع دوم", "قالب", "مقدار", "تاریخ تحویل", "تاریخ تولید", "وضعیت");
@@ -283,18 +283,18 @@ public sealed class ReportService
             int primaryContents = await FilterContents(db.Contents.AsNoTracking(), f)
                 .CountAsync(x => x.PrimaryTopicId == topic.Id, ct);
             int primaryProductions = await FilterProductions(db.Productions.AsNoTracking(), f)
-                .CountAsync(x => (x.ContentId.HasValue ? x.Content!.PrimaryTopicId : x.PrimaryTopicId) == topic.Id, ct);
+                .CountAsync(x => x.PrimaryTopicId == topic.Id, ct);
             int primaryPublications = await FilterPublications(db.Publications.AsNoTracking(), f)
                 .CountAsync(x => x.ProductionId.HasValue
-                    ? (x.Production!.ContentId.HasValue ? x.Production.Content!.PrimaryTopicId : x.Production.PrimaryTopicId) == topic.Id
+                    ? x.Production!.PrimaryTopicId == topic.Id
                     : x.PrimaryTopicId == topic.Id, ct);
             int secondaryContents = await FilterContents(db.Contents.AsNoTracking(), f)
                 .CountAsync(x => x.SecondaryTopicId == topic.Id, ct);
             int secondaryProductions = await FilterProductions(db.Productions.AsNoTracking(), f)
-                .CountAsync(x => (x.ContentId.HasValue ? x.Content!.SecondaryTopicId : x.SecondaryTopicId) == topic.Id, ct);
+                .CountAsync(x => x.SecondaryTopicId == topic.Id, ct);
             int secondaryPublications = await FilterPublications(db.Publications.AsNoTracking(), f)
                 .CountAsync(x => x.ProductionId.HasValue
-                    ? (x.Production!.ContentId.HasValue ? x.Production.Content!.SecondaryTopicId : x.Production.SecondaryTopicId) == topic.Id
+                    ? x.Production!.SecondaryTopicId == topic.Id
                     : x.SecondaryTopicId == topic.Id, ct);
             t.Rows.Add(topic.Title, "موضوع اول", primaryContents, primaryProductions, primaryPublications);
             t.Rows.Add(topic.Title, "موضوع دوم", secondaryContents, secondaryProductions, secondaryPublications);
