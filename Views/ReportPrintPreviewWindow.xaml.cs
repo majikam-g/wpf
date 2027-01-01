@@ -51,7 +51,7 @@ public partial class ReportPrintPreviewWindow : Window
 
     private (double Width, double Height) GetPaperDimensions()
     {
-        // ابعاد کاغذ بر حسب میلی‌متر به واحد WPF (یک‌نودوششم اینچ) تبدیل می‌شود.
+        // ابعاد استاندارد کاغذ بر حسب میلی‌متر به واحد WPF تبدیل می‌شود.
         const double factor = 96d / 25.4d;
         string paper = GetPaperName();
         return paper switch
@@ -73,7 +73,8 @@ public partial class ReportPrintPreviewWindow : Window
 
     private FlowDocument CreatePrintDocument(double pageWidth, double pageHeight)
     {
-        const double margin = 32;
+        // حاشیه ۴۰ واحدی برای نمایش و چاپ در نظر گرفته می‌شود.
+        const double margin = 40;
         var document = new FlowDocument
         {
             FlowDirection = FlowDirection.RightToLeft,
@@ -82,6 +83,7 @@ public partial class ReportPrintPreviewWindow : Window
             PageWidth = pageWidth,
             PageHeight = pageHeight,
             PagePadding = new Thickness(margin),
+            PageBackground = Brushes.White,
             ColumnWidth = pageWidth - (margin * 2),
             IsColumnWidthFlexible = false
         };
@@ -158,15 +160,16 @@ public partial class ReportPrintPreviewWindow : Window
             if (dialog.ShowDialog() != true)
                 return;
 
-            // تنظیمات انتخاب‌شده در پیش‌نمایش روی درخواست چاپ اعمال می‌شود.
+            // اندازه فیزیکی کاغذ در تنظیمات چاپ portrait است و جهت جداگانه اعمال می‌شود.
             var (width, height) = GetPaperDimensions();
             var ticket = dialog.PrintTicket ?? new PrintTicket();
             ticket.PageMediaSize = new PageMediaSize(width, height);
             ticket.PageOrientation = GetOrientation();
             dialog.PrintTicket = ticket;
 
-            // FlowDocument مستقیماً DocumentPaginator ندارد؛ باید از رابط استاندارد WPF استفاده شود.
+            // اندازه صفحه‌بندی paginator باید با کاغذی که در پیش‌نمایش ساخته شده یکسان باشد.
             var paginator = ((IDocumentPaginatorSource)_document).DocumentPaginator;
+            paginator.PageSize = new Size(_document.PageWidth, _document.PageHeight);
             dialog.PrintDocument(paginator, _reportTitle);
         }
         catch (Exception ex)
